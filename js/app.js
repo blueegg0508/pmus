@@ -10,7 +10,7 @@
  * =========================================================================
  */
 
-import { initFaceLandmarker, detectFaceGeometry, detectLipLandmarks, detectLipByColor, detectBrowByColor, flipSingleBrow, standardLipLandmarks, detectPose, engineStatus } from "./face-detect.js?v=217";
+import { initFaceLandmarker, detectFaceGeometry, detectLipLandmarks, detectLipByColor, standardLipLandmarks, detectPose, engineStatus } from "./face-detect.js?v=217";
 import { buildEyebrowConfig, lastCanvasRequest } from "./prepare-eyebrow.js?v=217";
 import * as License from "./license.js?v=217";
 import * as Custom from "./custom-designs.js?v=217";
@@ -656,15 +656,6 @@ window.addEventListener("message", (e) => {
 
     if (d.type === "mui:resetAll") {
         resetEverything();
-        return;
-    }
-
-    // 눈썹 한쪽 사진: 앞머리 · 꼬리 방향을 뒤집어 다시 얹는다
-    if (d.type === "mui:flipBrow") {
-        if (state.brows && state.brows.single && state.mode === "brow") {
-            state.brows = flipSingleBrow(state.brows);
-            renderBrow();
-        }
         return;
     }
 
@@ -1505,7 +1496,6 @@ async function shrinkPhotoForRetry(maxEdge) {
     const geo = await detectFaceGeometry(img);
     state.eyes = geo ? geo.eyes : null;
     state.brows = geo ? geo.brows : null;
-    if (!geo) singleBrowFallback(img);
 
     $("preview-img").src = url;
     $("photo-size").textContent = `${img.naturalWidth} × ${img.naturalHeight}`;
@@ -1685,20 +1675,7 @@ async function renderBrow(retried) {
         if (cfg.bg_b64 !== state.photoDataUrl) cfg.orig_b64 = state.photoDataUrl;
         // 원래 눈썹 자리 — '기존 눈썹 진하기' 로 흐리게 할 때 덮을 곳.
         // 잰 사진 크기를 같이 보내 배경 크기가 달라도 맞춰 쓴다.
-        if (state.brows && state.brows.single) {
-            const one = state.brows.single;
-            cfg.single_side = one;
-            if (state.brows[one] && state.brows[one].pts) {
-                cfg.nat_brows = { w: state.photo.naturalWidth, eyes: null };
-                cfg.nat_brows[one] = state.brows[one].pts;
-                // 흐리게 할 때 눈꺼풀까지 내려가지 않게 — 눈이 보였으면 그 자리, 눈 사이 거리는 눈썹 길이로 어림
-                if (state.brows.eye) {
-                    cfg.nat_brows.eyes = {};
-                    cfg.nat_brows.eyes[one] = state.brows.eye;
-                    cfg.nat_brows.eyeDist = state.brows[one].width * 0.95;
-                }
-            }
-        } else if (state.brows && state.brows.left && state.brows.left.pts && state.brows.right && state.brows.right.pts) {
+        if (state.brows && state.brows.left && state.brows.left.pts && state.brows.right && state.brows.right.pts) {
             cfg.nat_brows = {
                 left: state.brows.left.pts,
                 right: state.brows.right.pts,
@@ -1722,9 +1699,6 @@ async function renderBrow(retried) {
         cfg.design_tabs = DESIGN_TABS;
         if (my !== renderToken) return;      // 그 사이에 화면을 벗어났다
         await mountSimulator("brow", cfg);
-        if (cfg.single_side && !retried) {
-            toast("눈썹 한쪽만 찍은 사진으로 보고 그 눈썹에 맞췄습니다. 앞머리 방향이 반대면 [↔ 앞머리 방향] 을 눌러 주세요.", 5200);
-        }
     } catch (err) {
         console.error(err, memReport());
         // 메모리가 모자라면 사진을 줄여 딱 한 번 다시 해본다
@@ -1968,7 +1942,6 @@ async function usePhoto(img, dataUrl) {
 
         state.eyes = geo ? geo.eyes : null;
         state.brows = geo ? geo.brows : null;
-        if (!geo) singleBrowFallback(img);
         if (state.eyes) {
             badge.textContent = leveled
                 ? `얼굴 인식 완료 · 수평 ${Math.abs(leveled.deg).toFixed(1)}° 맞춤`
@@ -1993,10 +1966,6 @@ async function usePhoto(img, dataUrl) {
                 ? "얼굴 미검출 — 수동 배치"
                 : "인식 엔진 사용 불가 — 수동 배치";
             badge.className = "badge badge-warn";
-            if (state.brows && state.brows.single) {
-                badge.textContent = "부분 사진 — 눈썹 · 입술을 색으로 찾음";
-                badge.className = "badge badge-ok";
-            }
         }
 
         // 사진만 올렸다고 바로 편집으로 넘기지 않는다.
@@ -2810,9 +2779,7 @@ async function runSelfTest() {
             const pt = (p) => (p ? Math.round(p.x) + "," + Math.round(p.y) : "없음");
             L.push("잰 눈 자리  : 왼 " + pt(state.eyes && state.eyes.left)
                    + " / 오 " + pt(state.eyes && state.eyes.right));
-            L.push("잰 눈썹     : " + (state.brows && state.brows.single
-                   ? "한쪽(" + state.brows.single + ") 폭 " + Math.round(state.brows[state.brows.single].width)
-                   : state.brows
+            L.push("잰 눈썹     : " + (state.brows
                    ? "왼 " + pt(state.brows.left) + "(폭 " + Math.round(state.brows.left.width) + ")"
                      + " / 오 " + pt(state.brows.right) + "(폭 " + Math.round(state.brows.right.width) + ")"
                    : "없음"));
@@ -3694,17 +3661,3 @@ function bindShopSettings() {
     // 화면이 다 뜬 뒤에 조용히 확인한다. 새 판이 있을 때만 알린다.
     setTimeout(() => { checkUpdate(true); }, 2500);
 })();
-
-/**
- * 눈썹 한쪽만 찍은 사진 (2026-11-30 원장님) — 얼굴 전체가 안 보여 인식이 실패하면
- * 주변 피부보다 어두운 가로 띠를 눈썹으로 찾는다. 찾으면 state.brows 에 한쪽만 담는다.
- */
-function singleBrowFallback(img) {
-    try {
-        const one = detectBrowByColor(img);
-        if (one) { state.brows = one; state.eyes = null; }
-        window.__browSource = one ? "color:" + one.single : "none";
-    } catch (e) {
-        console.warn("눈썹 색 인식 실패", e);
-    }
-}

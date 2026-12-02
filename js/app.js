@@ -10,13 +10,13 @@
  * =========================================================================
  */
 
-import { initFaceLandmarker, detectFaceGeometry, detectLipLandmarks, detectLipByColor, detectBrowByColor, flipSingleBrow, standardLipLandmarks, detectPose, engineStatus } from "./face-detect.js?v=221";
-import { buildEyebrowConfig, lastCanvasRequest } from "./prepare-eyebrow.js?v=221";
-import * as License from "./license.js?v=221";
-import * as Custom from "./custom-designs.js?v=221";
-import * as Update from "./update.js?v=221";
+import { initFaceLandmarker, detectFaceGeometry, detectLipLandmarks, detectLipByColor, detectBrowByColor, flipSingleBrow, standardLipLandmarks, detectPose, engineStatus } from "./face-detect.js?v=222";
+import { buildEyebrowConfig, lastCanvasRequest } from "./prepare-eyebrow.js?v=222";
+import * as License from "./license.js?v=222";
+import * as Custom from "./custom-designs.js?v=222";
+import * as Update from "./update.js?v=222";
 
-const BUILD = "221";                   // 에셋 캐시 무효화용 (수정 시 올릴 것)
+const BUILD = "222";                   // 에셋 캐시 무효화용 (수정 시 올릴 것)
 /**
  * 작업용 사진의 최대 변 길이.
  *

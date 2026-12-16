@@ -1,0 +1,948 @@
+<meta name="google" content="notranslate">
+<title>PMUS 사용 메뉴얼</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>:root{--ground:#FAF8FA;--surface:#FFFFFF;--sunken:#F2EEF4;--line:#E0D8E4;--line-2:#EEE8F0;--ink:#1F1A26;--ink-2:#4B4256;--ink-3:#786E84;--gold:#8A6D18;--gold-bg:#F8F1DC;--plum:#4A3A5C;--plum-bg:#F1ECF5;--warn:#9A3A12;--warn-bg:#FCEEE6;--safe:#22604A;--safe-bg:#E4F1EB;--mark:#C2185B;--serif:"Gowun Batang","Apple SD Gothic Neo",serif;--sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ground:#1A1625;--surface:#241E31;--sunken:#2C2540;--line:#423857;--line-2:#322A44;--ink:#F0EBF6;--ink-2:#C6BCD4;--ink-3:#968BA6;--gold:#D4AF37;--gold-bg:#362B13;--plum:#BCA7D2;--plum-bg:#2E2640;--warn:#F0A97F;--warn-bg:#3A2317;--safe:#8AD3B0;--safe-bg:#17332A;--mark:#FF6392}}:root[data-theme=dark]{--ground:#1A1625;--surface:#241E31;--sunken:#2C2540;--line:#423857;--line-2:#322A44;--ink:#F0EBF6;--ink-2:#C6BCD4;--ink-3:#968BA6;--gold:#D4AF37;--gold-bg:#362B13;--plum:#BCA7D2;--plum-bg:#2E2640;--warn:#F0A97F;--warn-bg:#3A2317;--safe:#8AD3B0;--safe-bg:#17332A;--mark:#FF6392}*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.8;-webkit-font-smoothing:antialiased}:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}.topbar{position:sticky;top:0;z-index:20;background:var(--ground);border-bottom:1px solid var(--line)}.topbar-in{max-width:1240px;margin:0 auto;padding-inline:20px;padding-block:10px;display:flex;flex-direction:column;gap:9px}.brandline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.brandline .mark{font-family:var(--serif);font-weight:700;font-size:17px}.brandline .build{font-family:var(--mono);font-size:11px;color:var(--ink-3);padding:1px 7px;border:1px solid var(--line);border-radius:999px}.search-wrap{position:relative;display:flex}#q{width:100%;font-family:var(--sans);font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:9px 12px 9px 36px}#q::placeholder{color:var(--ink-3)}.search-wrap:before{content:"🔍";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.6;pointer-events:none}.navrow{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.navrow::-webkit-scrollbar{display:none}.navrow a{flex:0 0 auto;font-size:13px;font-weight:500;text-decoration:none;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}.navrow a.on{background:var(--gold-bg);border-color:var(--gold);color:var(--gold);font-weight:700}.page{max-width:1240px;margin:0 auto;padding-inline:20px;padding-block:36px 100px;display:grid;grid-template-columns:minmax(0,1fr);gap:44px}@media(min-width:980px){.page{grid-template-columns:190px minmax(0,1fr);gap:52px;align-items:start}.toc{position:sticky;top:118px}.navrow{display:none}}.toc{display:none;flex-direction:column;gap:3px;font-size:13.5px}@media(min-width:980px){.toc{display:flex}}.toc a{text-decoration:none;color:var(--ink-3);padding:4px 10px;border-left:2px solid var(--line-2)}.toc a.on{color:var(--gold);border-left-color:var(--gold);font-weight:700}main{display:flex;flex-direction:column;gap:52px;min-width:0}.hero{display:flex;flex-direction:column;gap:14px}h1{font-family:var(--serif);font-weight:700;font-size:clamp(28px,6.5vw,40px);line-height:1.3;margin:0;text-wrap:balance}.hero p{margin:0;color:var(--ink-2);max-width:60ch}.hero .where{font-size:13.5px;color:var(--ink-2);background:var(--plum-bg);border-radius:6px;padding:12px 15px;max-width:62ch}.hero .where b{color:var(--ink)}section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:130px}h2{font-family:var(--serif);font-weight:700;font-size:25px;line-height:1.35;margin:0;padding-bottom:10px;border-bottom:2px solid var(--ink);text-wrap:balance}h3{font-size:16px;font-weight:700;margin:0}p{margin:0;max-width:66ch}.lede{color:var(--ink-2)}.k{display:inline-block;font-family:var(--sans);font-weight:700;font-size:.92em;color:var(--gold);background:var(--gold-bg);border:1.5px solid var(--gold);border-radius:999px;padding:1px 11px;white-space:nowrap;line-height:1.6;vertical-align:baseline}.fig{display:flex;flex-direction:column;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}.fig-title{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.4;color:var(--ink);padding-bottom:12px;border-bottom:2px solid var(--gold);text-wrap:balance}@media(min-width:620px){.fig-title{font-size:22px}}.fig-body{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}@media(min-width:620px){.fig-body{grid-template-columns:minmax(210px,282px) minmax(0,1fr);gap:26px}}.fig .shot{position:relative;width:100%;max-width:282px;margin-inline:auto;border-radius:9px;overflow:hidden;border:1px solid var(--line);background:#1a1625}.fig .shot img{display:block;width:100%;height:auto}.fig .shot svg{position:absolute;inset:0;width:100%;height:100%}.fig .legend{display:flex;flex-direction:column;gap:14px;min-width:0}.fig ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}.fig ol li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start}.fig ol li .n{width:24px;height:24px;border-radius:50%;background:var(--mark);color:#fff;font-family:var(--mono);font-size:13px;font-weight:600;display:grid;place-items:center;margin-top:3px}.fig ol li b{display:block;font-size:15px}.fig ol li span{display:block;font-size:14px;color:var(--ink-2);line-height:1.7}.clip{display:flex;flex-direction:column;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}.clip .fig-title{margin:0}.clip-body{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}@media(min-width:620px){.clip-body{grid-template-columns:minmax(240px,332px) minmax(0,1fr);gap:28px}}.clip video{display:block;width:100%;max-width:332px;margin-inline:auto;border-radius:9px;border:1px solid var(--line);background:#0c0912}.clip .steps{display:flex;flex-direction:column;gap:10px;min-width:0}.clip .steps p{font-size:14.5px;color:var(--ink-2)}.clip ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.clip ol li{font-size:14.5px;color:var(--ink-2)}.clip ol li b{color:var(--ink)}.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}.card p{font-size:14.5px;color:var(--ink-2)}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px}ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px}ul.plain li{color:var(--ink-2);font-size:14.5px}ul.plain li b{color:var(--ink)}.pills{display:flex;flex-wrap:wrap;gap:6px}.pills span{font-size:13px;background:var(--sunken);border:1px solid var(--line-2);border-radius:999px;padding:3px 11px;color:var(--ink-2)}.note,.warn,.tip{border-radius:6px;padding:13px 16px;font-size:14.5px;line-height:1.85}.note .h,.warn .h,.tip .h{display:block;margin-bottom:5px;font-size:15px}.note{background:var(--plum-bg);color:var(--ink-2)}.warn{background:var(--warn-bg);color:var(--ink-2);border-left:3px solid var(--warn)}.tip{background:var(--safe-bg);color:var(--ink-2);border-left:3px solid var(--safe)}.note b,.warn b,.tip b{color:var(--ink)}.warn .h{color:var(--warn);font-weight:700}.tip .h{color:var(--safe);font-weight:700}.chips{display:flex;flex-direction:column}.chiprow{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:4px 18px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:14.5px}.chiprow:last-child{border-bottom:none}.chiprow .c{font-family:var(--mono);font-size:13px;background:var(--sunken);border:1px solid var(--line-2);border-radius:999px;padding:2px 10px;justify-self:start;white-space:nowrap}.chiprow span:last-child{color:var(--ink-2)}@media(max-width:600px){.chiprow{grid-template-columns:minmax(0,1fr)}}.dial{display:grid;grid-template-columns:minmax(130px,210px) minmax(0,1fr);gap:4px 18px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:14.5px}.dial:last-child{border-bottom:none}.dial dt{font-family:var(--mono);font-size:13.5px;color:var(--ink)}.dial dd{margin:0;color:var(--ink-2)}@media(max-width:600px){.dial{grid-template-columns:minmax(0,1fr);gap:2px}}.gh{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-bottom:4px;border-bottom:1px solid var(--line-2)}details.qa{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}details.qa+details.qa{margin-top:10px}details.qa summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:15px;list-style:none;display:flex;gap:10px;align-items:baseline}details.qa summary::-webkit-details-marker{display:none}details.qa summary:before{content:"▸";color:var(--gold);flex:0 0 auto}details.qa[open] summary:before{content:"▾"}.qa-body{padding:0 18px 16px 40px;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:var(--ink-2)}.qa-body b{color:var(--ink)}[data-hit="0"]{display:none!important}#noresult{background:var(--sunken);border-radius:8px;padding:26px;text-align:center;color:var(--ink-2);font-size:15px}footer{border-top:1px solid var(--line);padding-top:20px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3);line-height:1.9}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+
+<div class="topbar">
+    <div class="topbar-in">
+        <div class="brandline">
+            <span class="mark">PMUS 사용 메뉴얼</span>
+            <span class="build" id="buildtag">—</span>
+        </div>
+        <div class="search-wrap">
+            <input id="q" type="search" placeholder="찾으실 내용을 적으세요 — 예: 재추출, 꼬리, 저장, 인식" autocomplete="off">
+        </div>
+        <nav class="navrow" id="navrow"></nav>
+    </div>
+</div>
+
+<div class="page">
+    <nav class="toc" id="toc"></nav>
+    <main>
+
+        <div class="hero">
+            <h1>눈썹과 입술, 고객 앞에서 바로 보여드리기</h1>
+            <p class="lede">
+                화면 그림에 <b>번호</b>를 붙여 두었습니다. 그림에서 번호를 찾고, 옆의 같은 번호를 읽으시면 됩니다.
+                그림은 <b>갤럭시 기준 실제 앱 화면</b>이며 앱을 고칠 때마다 다시 찍습니다.
+            </p>
+            <div class="where">
+                <b>PMUS 는 아이폰 · 아이패드 · 갤럭시 모두에서 씁니다.</b> 인터넷 주소로 여는 <b>웹앱</b>이라
+                앱 스토어 없이 <b>홈 화면에 추가</b>해 두고 앱처럼 쓰시면 됩니다. 이 메뉴얼도 어디서나 열립니다.
+            </div>
+        </div>
+
+        <section id="s-start" data-sec="시작하기">
+            <h2>시작하기</h2>
+
+            
+            <div class="card" data-search="튜토리얼 따라 하기 처음 연습 예시 사진 눈썹 입술 건너뛰기">
+                <h3>튜토리얼 — 따라 하며 배우기</h3>
+                <p>처음 켜면 <b>「튜토리얼을 진행하겠습니까?」</b> 창이 뜹니다. <b>눈썹 튜토리얼</b> · <b>입술 튜토리얼</b> 중 하나를 고르면, 빛나는 버튼을 직접 눌러 따라 하며 결과물을 만들고 저장까지 해 봅니다 (각 19단계 · 약 3분).</p>
+                <p>고객 사진이 없으면 <b>「예시 사진으로 하기」</b>로 연습할 수 있고, 오른쪽 위 <b>「건너뛰기」</b>로 언제든 그만둘 수 있습니다. 다시 보려면 <b>[버전] → 「튜토리얼 진행하기」</b>를 누르세요.</p>
+            </div>
+
+            <div class="card" data-search="설치 앱 설치 화면 홈 화면에 추가 아이폰 아이패드 사파리 갤럭시 크롬 삼성 인터넷 카카오톡 웹앱 전체 화면">
+                <h3>앱 설치하기 — 처음 한 번만</h3>
+                <p>폰 · 태블릿에서 PMUS 주소를 열면 <b>앱 설치 화면</b>이 나옵니다. 브라우저 탭에서는 쓰지 않고, 설치한 앱으로만 엽니다.
+                   PMUS 가 기기와 브라우저를 알아보고 맞는 방법을 알려 줍니다.</p>
+                <div class="chips">
+                    <div class="chiprow"><span class="c">갤럭시 (안드로이드)</span>
+                        <span><span class="k">PMUS 앱 설치하기</span> → 뜨는 창에서 <span class="k">설치</span>. 끝입니다.
+                              삼성 인터넷 · 카카오톡 · 네이버 앱 안에서 열었다면 버튼을 누르면 <b>크롬으로 옮겨</b> 열립니다. 거기서 한 번 더 누르세요.</span></div>
+                    <div class="chiprow"><span class="c">아이폰 · 아이패드</span>
+                        <span>설치 화면의 노란 화살표가 가리키는 <span class="k">공유</span> → <span class="k">홈 화면에 추가</span> → <span class="k">추가</span>.
+                              (아이폰 최신 사파리는 아래 <span class="k">⋯</span> → 공유) 애플은 웹에서 설치 창을 띄울 수 없게 막아 두어 세 번 누르셔야 합니다.</span></div>
+                </div>
+                <p>설치가 끝나면 <b>홈 화면의 PMUS 아이콘</b>으로 여세요. 라이선스 등록도 그 앱 안에서 합니다.
+                   아이폰 · 아이패드는 사파리 탭과 홈 화면 앱이 따로라서, 예전에 사파리 탭에서 등록하셨다면 앱의 새 기기 코드로 등록 키를 다시 받으세요 (남은 기간은 그대로).</p>
+                <p>설치하면 주소창 없이 한 화면을 다 쓰고, 저장한 사진은 <b>사진첩(갤러리)</b>에 바로 들어갑니다.</p>
+            </div>
+
+            <div class="fig" data-shot="01k-kakao" data-cap="처음 열면 — 체험 신청 후 카카오로 30일 무료 체험 시작"
+                 data-search="카카오 로그인 30일 무료 체험 시작 신청 상호 성함 연락처 동의 한 분당 한 번 등록 키"></div>
+
+            <div class="card" data-search="체험 신청 상호 성함 연락처 개인정보 동의 필수 선택 판매처 제공 카카오 로그인 한 번 기기 브라우저 바꿔도 이어짐">
+                <h3>체험 신청 — 상호 · 성함 · 연락처</h3>
+                <p>처음 열면 <b>상호 · 원장님 성함 · 연락처</b>(소개해 주신 곳은 선택)를 적고 동의에 체크한 뒤
+                   <span class="k">카카오로 30일 무료 시작하기</span>를 누릅니다. 설치한(처음 연) 날부터 <b>30일 동안 모든 기능</b>을 무료로 쓰실 수 있습니다.</p>
+                <p>동의는 <b>[필수] 개인정보 수집 · 이용</b> 하나만 꼭 필요합니다.
+                   <b>[선택] 판매처 제공 · 구매 · 업데이트 안내 연락</b>은 동의하지 않아도 체험을 그대로 쓰실 수 있습니다.
+                   각 항목의 <b>내용 보기</b>와 <b>개인정보처리방침 전문</b>도 같은 화면에서 볼 수 있습니다.</p>
+                <p>체험은 <b>한 분당 한 번</b>(같은 연락처로 다른 카카오 계정을 써도 처음 시작한 날을 따릅니다)이며, 시작한 날은 서버에 기록되어
+                   <b>휴대폰 · 태블릿 · 브라우저를 바꾸거나 다시 설치해도 남은 기간이 그대로</b> 이어집니다.</p>
+                <p>등록 키를 이미 받으신 분은 체험 신청 없이 아래 칸에 <b>등록 키</b>를 넣으시면 됩니다.</p>
+            </div>
+
+            <div class="fig" data-shot="01a-trial" data-cap="로그인하면 — 30일 무료 체험 시작"
+                 data-search="30일 무료 체험 처음 시작하기 체험 기간 무료 모든 기능"></div>
+
+            <div class="card" data-search="체험 D-30 배지 체험 중 등록 남은 기간">
+                <h3>체험 중에는</h3>
+                <p>화면 맨 위 오른쪽에 <span class="k">체험 D-30</span> 처럼 <b>남은 날</b>이 보입니다.
+                   하루 안쪽이 되면 <b>남은 시간</b>으로 바뀝니다.</p>
+                <p>30일이 지나면 무료(광고 포함) · 라이트 · 스탠다드 · 프로 중에서 고르실 수 있습니다. 버전별 기능과 가격은 곧 안내해 드립니다.</p>
+            </div>
+
+            <div class="fig" data-shot="01c-policy" data-cap="결제 · 환불 규정"
+                 data-search="결제 환불 규정 청약철회 위약금 유료 이용권 중도 해지 30일 무료 문의"></div>
+
+            <div class="warn" data-search="환불 규정 요약 키 등록 후 단순 변심 유료 이용권 위약금 10% 30일 무료">
+                <span class="h">구매 전에 꼭 읽어 주세요</span>
+                라이선스 키를 <b>등록하기 전</b>이면 키를 받은 날부터 <b>7일 안에 전액 환불</b>됩니다.
+                키를 <b>등록해 이용을 시작한 뒤</b>에는 단순 변심 환불이 되지 않습니다 —
+                그래서 구매 전에 <b>30일 무료 체험</b>으로 충분히 써 보시게 했습니다.
+                <b>유료 이용권</b>은 언제든 중도 해지할 수 있고, 쓴 날만큼의 이용료와 <b>결제 금액의 10%</b>를 빼고 돌려드립니다.
+                전체 규정은 체험 안내 · 등록 화면 · 버전 화면의 <span class="k">📄 결제 · 환불 규정</span>에 있습니다.
+            </div>
+
+            <div class="fig" data-shot="01-license" data-cap="무료 기간이 끝나면 — 라이선스 등록"
+                 data-search="라이선스 등록 기기 코드 등록 키 판매처 활성화 체험 끝 무료 기간 끝"></div>
+
+            <div class="card" data-search="라이선스 등록 순서 기기 코드 카톡 등록 키 붙여넣기">
+                <h3>등록하는 순서</h3>
+                <ul class="plain">
+                    <li><b>1.</b> <span class="k">복사</span>를 눌러 <b>기기 코드</b>를 복사합니다.</li>
+                    <li><b>2.</b> 카카오톡으로 판매처에 보냅니다.</li>
+                    <li><b>3.</b> 받은 <b>등록 키</b>를 칸에 붙여넣고 <span class="k">등록하기</span>.</li>
+                </ul>
+                <p>기기 코드는 <b>기기(폰 · 태블릿)마다</b> 다릅니다. 기기를 바꾸시면 새 기기의 코드로 다시 받으셔야 합니다.</p>
+                <div class="note" data-search="묶음 할인 여러 대 등록 키 카카오 로그인 구매자 같은 사업자">
+                    <b>여러 대 묶음 할인 키</b>는 등록할 때 <b>구매하신 원장님 카카오 로그인</b>을 한 번 거칩니다.
+                    등록하기를 누르면 카카오 로그인 단추가 나오니 로그인하시면 이어서 등록됩니다. 같은 사업자 매장에서만 쓰실 수 있습니다.
+                </div>
+            </div>
+
+            <div class="grid2">
+                <div class="card" data-search="라이선스 정보 남은 기간 등록 키 변경 배지">
+                    <h3>내 라이선스 확인</h3>
+                    <p>화면 맨 위 오른쪽의 라이선스 표시(<span class="k">영구</span> · <span class="k">D-120</span> 등)를 누르면
+                       등록 정보와 남은 기간이 보이고, <span class="k">등록 키 변경</span>으로 새 키를 넣을 수 있습니다.</p>
+                </div>
+                <div class="card" data-search="인터넷 연결 7일 라이선스 확인 와이파이 데이터">
+                    <h3>7일에 한 번은 인터넷에</h3>
+                    <p>라이선스 확인을 위해 <b>7일에 한 번 이상</b> 인터넷(와이파이 · 데이터)에 연결된 상태로 열어 주세요.
+                       인터넷이 없어도 7일 동안은 그대로 쓰실 수 있습니다.</p>
+                </div>
+                <div class="card" data-search="자동 업데이트 새 버전 적용 첫 화면">
+                    <h3>업데이트는 저절로</h3>
+                    <p>새 버전이 나오면 <b>사진을 고르기 전 첫 화면</b>에서 저절로 적용됩니다.
+                       편집 중에는 끝날 때까지 기다렸다가 바뀝니다. 따로 받으실 것이 없습니다.</p>
+                </div>
+                <div class="card" data-search="교육용 무료 1일 체험 무료판 하루 교육">
+                    <h3>교육용 무료판</h3>
+                    <p>교육에서 나눠 드리는 판은 등록 없이 <b>하루 동안</b> 모든 기능을 써 보실 수 있습니다.
+                       맨 위에 <span class="k">무료</span> 라고 표시됩니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="s-clip" data-sec="예시 영상">
+            <h2>예시 작업 영상</h2>
+            <p class="lede">
+                실제 앱을 조작하면서 찍은 영상입니다. <b>음성 설명이 함께 나오고</b>,
+                화면 위에도 같은 내용이 자막으로 뜹니다.
+                <b>한 번 보시고</b> 아래 설명을 읽으시면 훨씬 빨리 익히실 수 있습니다.
+                영상이 작으면 <b>오른쪽 아래 전체 화면 단추</b>를 누르세요.
+            </p>
+
+            <div class="clip" data-search="눈썹 예시 영상 시연 굵기 길이 간격 각도 색상 꼬리 상단 두께 저장">
+                <div class="fig-title">눈썹 — 디자인 고르기부터 저장까지</div>
+                <div class="clip-body">
+                    <video controls playsinline preload="metadata"
+                           poster="shots/07-brow-quick.webp">
+                        <source src="clips/brow.mp4" type="video/mp4">
+                        영상을 재생할 수 없는 화면입니다.
+                    </video>
+                    <div class="steps">
+                        <p>약 3분 20초. 나오는 순서는 이렇습니다.</p>
+                        <ol>
+                            <li><b>디자인 고르기</b> — 아치 · 콤보</li>
+                            <li><b>퀵 화면 설명</b> — 어떤 값이 어디 있는지</li>
+                            <li><b>굵기 · 길이 · 눈썹 간격 · 각도</b></li>
+                            <li><b>색상</b> — 리얼블랙 · 라이트브라운 · 다크브라운</li>
+                            <li><b>눈썹 투명도</b> — 정착 후와 시술 직후</li>
+                            <li><b>메뉴얼로 전환</b> → 꼬리 상단 두께</li>
+                            <li><b>시술 전 · 예상 디자인 · 비교</b> 로 견주어 보기</li>
+                            <li><b>저장</b> — 저장 탭 &gt; 고화질 저장 (PNG)</li>
+                            <li><b>상담 히스토리</b>에 쌓이는 모습</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clip" data-search="입술 예시 영상 시연 색상 도톰하게 시술선 틴트 투명도 기법 이어서">
+                <div class="fig-title">입술 — 눈썹에 이어서 한 장에 담기</div>
+                <div class="clip-body">
+                    <video controls playsinline preload="metadata"
+                           poster="shots/08-lip-quick.webp">
+                        <source src="clips/lip.mp4" type="video/mp4">
+                        영상을 재생할 수 없는 화면입니다.
+                    </video>
+                    <div class="steps">
+                        <p>약 2분 50초. 눈썹 작업에 이어서 진행합니다.</p>
+                        <ol>
+                            <li><b>사진 · 디자인 변경</b> 으로 나가 입술 고르기</li>
+                            <li><b>밑그림 고르기</b> — 눈썹이 얹힌 사진을 그대로</li>
+                            <li><b>퀵 화면 설명</b> — 색상 여덟 가지와 볼륨 세 줄</li>
+                            <li><b>색상</b> — 쿨톤(리얼레드 · 체리핑크 · 베이비핑크) · 웜톤(오렌지레드 · 코랄피치 · 로즈핑크)</li>
+                            <li>윗입술 · 아랫입술 볼륨 따로</li>
+                            <li><b>틴트 투명도</b> — 정착 후 느낌</li>
+                            <li><b>전문 기법</b> — 풀립 · 그라데이션 · 내추럴</li>
+                            <li><b>원본복원</b> — 처음 잡아 준 입술선으로 되돌리기</li>
+                            <li><b>시술선 지우기</b> — 결과만 깔끔하게</li>
+                            <li><b>눈썹과 입술이 한 화면에</b></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note" data-search="영상 소리 없음 데이터 전체 화면 크게 보기">
+                <b>소리를 켜고</b> 보시면 설명을 들으면서 따라오실 수 있습니다.
+                조용한 곳이 아니면 소리를 끄셔도 됩니다 — 같은 내용이 화면 위에 자막으로 나옵니다.
+                두 편 합쳐 <b>6MB 안팎</b>이니 가급적 와이파이에서 보시는 편이 좋습니다.
+            </div>
+        </section>
+
+        <section id="s-photo" data-sec="사진 넣기">
+            <h2>사진 넣기</h2>
+            <div class="fig" data-shot="02-photo-empty" data-cap="1단계 — 고객 사진"
+                 data-search="카메라 촬영 앨범 선택 사진 버전 버튼"></div>
+
+            <div class="fig" data-shot="02b-camera" data-cap="카메라로 촬영 — 직접 찍으면 수평은 자동으로"
+                 data-search="촬영 가이드 격자 타원 구도 앞뒤 전환 촬영 닫기 수동 촬영 자동 수평"></div>
+
+            <div class="card" data-search="프로그램 설정 매장 로고 화면 색 배색 스킨 테마 글꼴 폰트 글자 크기 시작 방식 커스터마이징 꾸미기">
+                <h3>프로그램 설정 — 우리 매장에 맞게 꾸미기</h3>
+                <p>첫 화면 위쪽 <span class="k">설정</span>을 누르면 매장에 맞게 바꿀 수 있습니다. 설정은 이 기기에 저장됩니다.</p>
+                <ul class="plain">
+                    <li><b>매장 로고</b> — <span class="k">로고 고르기</span>로 그림을 고르면 위쪽 PMUS 로고 자리에 들어갑니다. <b>정사각형(1:1) 그림, 512 × 512px 이상</b>을 권장하며 배경이 투명한 PNG 가 가장 깔끔합니다. 길쭉한 그림은 잘리지 않고 틀 안에 작게 들어갑니다. 로고를 넣으면 <b>저장하는 사진에도 로고가 찍힙니다</b> — 자리(왼쪽 위 · 오른쪽 위 · 왼쪽 아래 · 오른쪽 아래)를 고르거나 <span class="k">넣지 않기</span>로 끕니다. <span class="k">기본 로고로</span>를 누르면 되돌아갑니다.</li>
+                    <li><b>화면 색</b> — 배색 12가지(검은 바탕부터 흰 바탕까지) 가운데 고르거나, <b>배경 색</b>과 <b>버튼 색</b> 두 가지를 직접 고릅니다. 나머지 색은 거기에 맞춰 정해집니다.</li>
+                    <li><b>글꼴 · 글자 크기</b> — 무료 글꼴 8가지, 크기 4단계. 단추마다 그 글꼴로 적혀 있고, 고르면 바로 아래 <b>미리 보기</b>에서 메뉴가 어떤 모양이 될지 볼 수 있습니다. 기본 말고는 인터넷에서 받아 오므로 연결이 필요합니다.</li>
+                    <li><b>시작 방식</b> — 사진을 넣었을 때 먼저 열리는 편집 방식 (퀵 / 메뉴얼).</li>
+                </ul>
+                <p>맨 아래 <span class="k">모든 설정 기본값으로</span>를 누르면 로고 · 화면 색 · 글꼴 · 글자 크기 · 시작 방식이 한 번에 처음 상태로 돌아갑니다. 등록 키와 작업 내용, 내 디자인은 그대로입니다.</p>
+                <p><b>등록 키 변경을 잘못 눌렀다면</b> — 바로 뜨는 화면(체험 시작 화면 포함) 맨 위의 <span class="k">이전 등록 키로 계속 쓰기</span>를 누르면 키를 다시 넣지 않고 바로 돌아옵니다. 이용 기한이 지났거나 사용 중지된 키는 나오지 않습니다.</p>
+                <div class="note">편집 화면의 색 · 글꼴은 편집 화면을 다시 열 때 바뀝니다. 화면 색 · 글꼴은 저장되는 사진에 영향이 없고, 매장 로고만 찍힙니다.</div>
+            </div>
+
+            <div class="card" data-search="촬영 거리 50cm 가까이 얼굴 둥글게 왜곡 렌즈 확대">
+                <h3>촬영 거리 — 50cm 쯤 떨어져서</h3>
+                <p>너무 가까이(30cm 안팎) 찍으면 렌즈 때문에 얼굴이 둥글게 부풀어 보입니다. 이제 촬영 화면이 자동으로 당겨져 있어,
+                   <b>50cm 쯤 떨어져서</b> 얼굴을 타원에 맞추면 됩니다. 찍는 사람 · 찍히는 사람 모두 편합니다.</p>
+            </div>
+
+            <div class="card" data-search="즐겨찾기 별 자주 쓰는 조절 모아 보기 나만의 메뉴">
+                <h3>즐겨찾기 — 자주 쓰는 조절만 모아 쓰기</h3>
+                <p>편집 화면 아래쪽 <span class="k">퀵</span> · <span class="k">메뉴얼</span> 옆에 <span class="k">즐겨찾기</span>가 있습니다.</p>
+                <ul class="plain">
+                    <li><b>1.</b> 메뉴얼(또는 퀵)에서 자주 쓰는 조절바 이름 줄의 <b>☆</b> 를 누르면 <b>★</b> 로 바뀌며 즐겨찾기에 담깁니다.</li>
+                    <li><b>2.</b> <span class="k">즐겨찾기</span>를 누르면 담은 조절바만 담은 차례대로 모여 보입니다. 값은 퀵 · 메뉴얼과 같은 값입니다.</li>
+                    <li><b>3.</b> ★ 를 다시 누르면 즐겨찾기에서 빠집니다.</li>
+                </ul>
+                <p>눈썹과 입술은 따로 담기고, 이 기기에 저장되어 앱을 껐다 켜도 남습니다.</p>
+            </div>
+
+            <div class="card" data-search="작업 이어하기 다른 앱 카톡 전화 다녀오면 초기화 처음 화면 되돌아감 복원 이어서 전체 초기화">
+                <h3>작업 이어하기 — 다른 앱에 다녀와도 그대로</h3>
+                <p>작업하다 카톡 · 전화 같은 다른 앱에 다녀오면 폰이 앱을 처음부터 다시 띄울 때가 있습니다.
+                   이때도 <b>하던 사진 · 부위 · 디자인 · 조절값</b>을 그 자리로 되돌리고 <span class="k">하던 작업을 이어서 엽니다</span>라고 알려 줍니다.</p>
+                <ul class="plain">
+                    <li>작업 내용은 <b>이 기기 안에만</b> 적어 둡니다. 밖으로 보내지 않습니다.</li>
+                    <li><b>다음 손님</b>을 시작할 때는 사진을 새로 찍거나 <span class="k">초기화</span>(전체 초기화)를 누르면 앞 작업이 지워집니다.</li>
+                    <li>시간 제한은 없습니다. 언제 돌아와도 하던 작업에서 이어집니다.</li>
+                </ul>
+                <div class="note">되돌리기 기록과 화면 확대 상태는 이어지지 않습니다. 조절값과 색, 지운 자리는 그대로입니다.</div>
+            </div>
+
+            <div class="card" data-search="대칭 수동 촬영 자동 수평 기울기 고개 돌림 수평 맞춤 다시 찍기 짝짝이 자동 촬영 없어짐">
+                <h3>처음부터 좌우 대칭으로 — 직접 찍고, 수평은 자동으로</h3>
+                <p>찍고 나서 눈썹이 짝짝이로 얹히는 건 대부분 <b>고개가 기울었거나 옆으로 살짝 돌아간 사진</b> 때문입니다.
+                   기울기는 앱이 찍은 뒤에 바로잡습니다.</p>
+                <ul class="plain">
+                    <li><b>1.</b> 코를 <b>가운데 세로선</b>에 맞추고 얼굴이 <b>타원 안에 꽉 차게</b> 한 뒤, 아래 <b>둥근 단추</b>를 눌러 직접 찍습니다.</li>
+                    <li><b>2.</b> 찍은 사진과 앨범에서 고른 사진은 <b>두 눈이 수평이 되게 저절로 돌려</b> 맞춥니다 (빈 모서리가 안 생기게 살짝 확대).
+                        인식 표시에 <span class="k">수평 3.0° 맞춤</span>처럼 나옵니다.</li>
+                    <li><b>3.</b> 12°보다 많이 기울면 얼굴이 많이 잘려서 돌리지 않고, <span class="k">고개가 20° 기울어짐</span>과 함께 다시 찍기를 권합니다.</li>
+                </ul>
+                <p>눈썹 디자인은 얼굴 가운데를 기준으로 좌우 같은 높이 · 같은 거리에서 시작합니다. 예전의 자세 안내 띠와 자동 촬영은 Build 164 에서 뺐습니다.</p>
+                <div class="note"><b>고개가 옆으로 돌아간 사진</b>은 돌려서 펼 수 없습니다. 이때는 "정면으로 다시 찍으면 더 정확합니다" 가 뜨니 다시 찍어 주세요.</div>
+            </div>
+
+            <div class="tip" data-search="재방문 같은 구도 편집값 상담 빠르게">
+                <span class="h">재방문 손님이라면</span>
+                <b>매번 같은 구도</b>로 찍어두시면 지난번 편집값이 거의 그대로 맞습니다. 상담 시간이 크게 줄어듭니다.
+            </div>
+
+            <div class="fig" data-shot="03-photo-loaded" data-cap="사진을 넣은 뒤 — 인식 상태 확인"
+                 data-search="얼굴 인식 완료 인식 대기 실패 사진 크기 다른 사진"></div>
+        </section>
+
+        <section id="s-mode" data-sec="부위와 방식">
+            <h2>부위와 편집 방식</h2>
+            <div class="fig" data-shot="04-mode" data-cap="2단계 — 시술 부위 · 편집 방식"
+                 data-search="눈썹 입술 퀵 메뉴얼 부위 선택"></div>
+
+            <div class="note" data-search="아이라인 헤어라인 준비 중 추가 예정">
+                <b>아이라인 · 헤어라인</b> 탭은 <b>준비 중</b>입니다. 누르면 안내만 나오고,
+                시뮬레이터가 완성되면 업데이트로 바로 열립니다.
+            </div>
+
+            <h3 style="margin-top:6px">두 화면은 이렇게 다릅니다</h3>
+
+            <div class="fig" data-shot="07-brow-quick" data-cap="퀵 — 고객님 앞에서 바로"
+                 data-search="퀵 편집 화면 디자인 넘겨 고르기 대표 색상 빠른 상담"></div>
+
+            <div class="fig" data-shot="06-brow-manual" data-cap="메뉴얼 — 세부까지"
+                 data-search="메뉴얼 편집 화면 탭 형태 색상 좌우 가이드 사진 저장"></div>
+
+            <div class="note" data-search="퀵 메뉴얼 순서 빠르게 디테일 전환 값 유지">
+                <b>퀵으로 빠르게 잡고, 디테일은 메뉴얼에서.</b>
+                고객님 앞에서는 퀵으로 굵기 · 길이 · 색만 바꿔 대략을 먼저 보여드리고,
+                방향이 정해지면 메뉴얼로 넘어가 세부를 맞추시면 됩니다.
+                <b>편집 중에도 조절 창 위의</b> <span class="k">퀵</span> · <span class="k">메뉴얼</span>
+                <b>버튼으로 언제든 오갈 수 있고, 맞춰 둔 값은 그대로 이어집니다.</b>
+            </div>
+
+            <div class="tip" data-search="아이패드 태블릿 가로 눕히기 가로 화면 왼쪽 사진 오른쪽 조절">
+                <span class="h">아이패드 · 태블릿을 가로로 눕히면</span>
+                <b>왼쪽에 얼굴 사진, 오른쪽에 조절판</b>이 붙어 나옵니다. 조절판을 끌어 올리지 않아도
+                사진과 조절바를 함께 보며 맞추실 수 있습니다. 세로로 세우면 다시 아래 조절판으로 바뀝니다.
+                세로로 긴 사진도 <b>처음부터 얼굴 전체</b>가 보입니다.
+            </div>
+
+            <div class="fig" data-shot="04b-standard-lip" data-cap="입술 인식이 안 될 때 켜는 선택"
+                 data-search="입술 인식 안 되는 기기 기본 입술선 표준 입술 선택 어디"></div>
+
+            <div class="warn" data-search="기본 입술선 켜는 자리 순서 퀵 상관없이 입술 인식">
+                <span class="h">켜는 자리를 헷갈리지 마세요</span>
+                <b>2단계 시술 부위 화면</b>에서 <span class="k">입술</span> 과 <span class="k">메뉴얼</span> 을
+                차례로 고르시면 화면 <b>아래쪽에 이 선택이 나타납니다.</b>
+                눈썹을 고르셨거나 퀵을 고르셨을 때는 보이지 않습니다.
+                표준 입술선을 얼굴 위에 올려놓고 끌어서 맞추시면 되고,
+                <b>퀵은 이 설정과 상관없이</b> 언제나 실제 입술을 따라갑니다.
+            </div>
+        </section>
+
+        <section id="s-brow" data-sec="눈썹">
+            <h2>눈썹</h2>
+            <div class="fig" data-shot="05-brow-designs" data-cap="3단계 — 눈썹 디자인 고르기 (탭)"
+                 data-search="디자인 탭 인덱스 아치 세미아치 일자 자연결 그라데이션 콤보 헤어스트록 남성 내 디자인"></div>
+
+            <div class="card chips" data-search="디자인 종류 자연결 그라데이션 콤보 헤어스트록 남성 일자 세미아치 아치 탭">
+                <h3>디자인은 탭으로 나뉘어 있습니다</h3>
+                <div class="chiprow"><span class="c">자연결</span><span>털 한 올 한 올이 보이는 결. <b>일자 · 세미아치 · 아치</b></span></div>
+                <div class="chiprow"><span class="c">그라데이션</span><span>앞머리는 옅고 꼬리로 갈수록 진해지는 파우더. <b>일자 · 세미아치 · 아치</b></span></div>
+                <div class="chiprow"><span class="c">콤보</span><span>옅은 파우더 바탕 위에 결을 얹은 것. <b>일자 · 세미아치 · 아치</b></span></div>
+                <div class="chiprow"><span class="c">헤어스트록</span><span>한 올씩 그린 결만으로 된 디자인. <b>헤어스트록1 · 2 · 3</b></span></div>
+                <div class="chiprow"><span class="c">남성</span><span>남성용 <b>자연결 · 그라데이션 · 콤보</b></span></div>
+                <div class="chiprow"><span class="c">내 디자인</span><span>원장님이 직접 등록하신 디자인 (아래 설명)</span></div>
+                <p>탭을 누르면 그 묶음만 보이고, 디자인을 누르면 바로 편집 화면으로 넘어갑니다.
+                   편집 중에도 <b>퀵 화면 위쪽</b>에 같은 탭이 있어 설정 화면으로 돌아가지 않고 바꿀 수 있습니다.</p>
+            </div>
+
+            <div class="tip" data-search="내 디자인 등록 중요 시그니처 나만의 디자인 PNG">
+                <span class="h">원장님만의 디자인을 쓰실 수 있습니다</span>
+                앱에 들어 있는 디자인 말고도, 원장님이 <b>종이에 직접 그리신 눈썹을 사진으로 찍어</b>
+                (또는 투명 배경 PNG 파일로) <b>등록해서 그대로 쓰실 수 있습니다.</b>
+                한 번 등록해 두면 목록에 남아 다음 손님부터 바로 고르실 수 있습니다 —
+                <b>앱을 지우지 않는 한 사라지지 않고, 전체 초기화를 눌러도 남습니다.</b>
+            </div>
+
+            <div class="fig" data-shot="11-design-add" data-cap="종이에 그린 눈썹 사진을 올린 모습 — 종이가 지워짐"
+                 data-search="내 디자인 등록 창 미리보기 종이 사진 배경 지우기 이름 좌우 뒤집기 등록 버튼"></div>
+
+            <div class="fig" data-shot="11b-design-applied" data-cap="등록하면 바로 — 내 디자인이 얼굴 위에"
+                 data-search="내 디자인 적용 얼굴 종이 그림 결 좌우 반전"></div>
+
+            <div class="fig" data-shot="11c-design-mine" data-cap="[내 디자인] 탭에 들어간 모습"
+                 data-search="내 디자인 탭 등록한 디자인 지우기 삭제 엑스"></div>
+
+            <div class="card" data-search="내 디자인 등록 방법 순서 PNG 투명 배경 왼쪽 눈썹">
+                <h3>등록하는 순서</h3>
+                <ul class="plain">
+                    <li><b>1.</b> 눈썹 디자인의 <span class="k">내 디자인</span> 탭을 누르고
+                        <span class="k">＋ 내 디자인 등록</span> 카드를 누릅니다.</li>
+                    <li><b>2.</b> 종이에 그린 눈썹을 찍은 <b>사진</b>(또는 투명 PNG)을 고릅니다.</li>
+                    <li><b>3.</b> 창이 뜨면 <b>종이 배경이 지워진 미리보기</b>로 모양이 맞는지 봅니다.
+                        밝은 체크무늬 위에 눈썹만 남아 있으면 잘 된 것입니다.</li>
+                    <li><b>4.</b> <b>디자인 이름</b>을 적습니다. 나중에 이 이름으로 찾습니다.</li>
+                    <li><b>5.</b> 오른쪽 눈썹을 그리셨다면 <span class="k">좌우 뒤집기</span>를 누릅니다.</li>
+                    <li><b>6.</b> <span class="k">등록</span> — 그 디자인으로 <b>바로 편집 화면</b>이 열리고,
+                        <span class="k">내 디자인</span> 탭에 남아 다음 손님부터 바로 고르실 수 있습니다.</li>
+                    <li><b>지우기</b> — 카드 오른쪽 위 <span class="k">×</span> 를 누릅니다.</li>
+                </ul>
+            </div>
+
+            <div class="card" data-search="종이 그림 사진 찍는 요령 흰 종이 진하게 밝은 곳 위에서 그림자 왼쪽 눈썹 PNG 시술 사진 피부 고객 눈썹">
+                <h3>종이 그림을 잘 찍는 요령</h3>
+                <div class="chips">
+                    <div class="chiprow"><span class="c">흰 종이에 진하게</span>
+                        <span>연필 · 펜 모두 됩니다. 결이 <b>또렷할수록</b> 깨끗하게 뽑힙니다. 종이 결이 오돌토돌해도 괜찮습니다.</span></div>
+                    <div class="chiprow"><span class="c">왼쪽 눈썹 한 쪽만</span>
+                        <span>오른쪽은 앱이 <b>자동으로 좌우 반전해서</b> 만듭니다.</span></div>
+                    <div class="chiprow"><span class="c">밝은 곳 · 위에서 똑바로</span>
+                        <span>손 그림자가 지지 않게, 종이와 폰을 <b>나란히</b> 두고 찍습니다. 눈썹이 사진 가운데 오게 해 주세요.</span></div>
+                    <div class="chiprow"><span class="c">모양과 농담만</span>
+                        <span>색은 편집 화면에서 다시 입힙니다. 검은색 · 회색으로 결만 그려 두시면 됩니다.</span></div>
+                    <div class="chiprow"><span class="c">PNG 파일도 됩니다</span>
+                        <span>배경이 <b>투명한 PNG</b>는 그대로 씁니다.</span></div>
+                    <div class="chiprow"><span class="c">시술 마친 눈썹 사진도</span>
+                        <span>고객 눈썹 사진을 올리면 <b>피부를 지우고 눈썹 결만</b> 남깁니다. 눈썹 한 쪽이 화면에 꽉 차게, 밝은 곳에서 정면으로 가까이 찍어 주세요.
+                        머리카락 · 눈이 같이 찍히지 않게 하고, 그 고객께 등록해도 되는지 먼저 여쭤 주세요.</span></div>
+                </div>
+                <div class="warn">
+                    <span class="h">미리보기에 눈썹이 안 보이면</span>
+                    종이 가장자리 · 그림자 · 다른 낙서가 같이 찍혔을 수 있습니다. <b>눈썹만 크게</b> 나오게 다시 찍어 주세요.
+                </div>
+            </div>
+
+            <div class="card" data-search="눈썹 퀵 조절 순서 컬러 투명도 기존 눈썹 진하기 앞머리 산 꼬리 간격 길이 두께 위아래 눈썹산 각진 각도">
+                <h3>퀵에 올려둔 조절 — 위에서부터 이 순서</h3>
+                <p>현장에서 실제로 만지는 값만 올렸습니다. <b>진하기 → 두께 · 위치 → 모양</b> 흐름입니다. 나머지는 메뉴얼에 그대로 있습니다.</p>
+                <div class="pills">
+                    <span>🎨 컬러</span><span>👁️ 투명도</span><span>🔅 기존 눈썹 진하기</span><span>🌱 앞머리 진하기</span><span>🖌️ 산·꼬리 진하기</span>
+                    <span>🩹 잔흔 지우기</span>
+                    <span>↔️ 눈썹 간격</span><span>↔️ 길이</span><span>↕️ 눈썹 두께</span><span>↕️ 위아래 위치</span><span>⛰️ 눈썹산 위치</span><span>⛰️ 눈썹산 두께</span><span>🔺 눈썹산 각진 정도</span><span>↗️ 각도</span><span>↘️ 꼬리 내리기</span>
+                </div>
+                <p>조절바 양옆의 <span class="k">−</span> <span class="k">+</span> 로 한 칸씩 정확히 맞출 수도 있습니다.</p>
+            </div>
+
+            <div class="fig" data-shot="07b-brow-shape" data-cap="퀵 — 두께 · 위치 (길이 · 눈썹 두께 · 위아래 위치)"
+                 data-search="눈썹 간격 길이 두께 위아래 위치 빠른 조절"></div>
+
+            <div class="fig" data-shot="07d-brow-peak" data-cap="⛰️ 눈썹산 위치 — 기준선이 함께 보임"
+                 data-search="눈썹산 위치 산 앞 뒤 눈동자 끝 눈꼬리 기준선 금색 점"></div>
+
+            <div class="card" data-search="눈썹산 위치 쓰는 법 눈동자 끝 눈꼬리 기준 앞머리 꼬리 그대로">
+                <h3>⛰️ 눈썹산 위치</h3>
+                <p>퀵에서 위아래 위치 바로 다음에 있습니다. <b>앞머리와 꼬리는 그대로 두고 눈썹산만</b>
+                   앞(앞머리 쪽) · 뒤(꼬리 쪽)로 옮깁니다.</p>
+                <p>조절바를 움직이는 동안 얼굴 위에 <b>눈동자 끝 · 눈꼬리 세로 기준선</b>과
+                   지금 산 자리(<b>금색 점</b>)가 잠깐 보입니다. 보통 눈썹산은 <b>눈동자 바깥 끝 ~ 눈꼬리 사이</b>에 둡니다.
+                   손을 떼면 기준선은 사라지고 결과만 남습니다.</p>
+            </div>
+
+            <div class="fig" data-shot="07g-brow-arch" data-cap="⛰️ 눈썹산 두께 · 🔺 눈썹산 각진 정도"
+                 data-search="눈썹산 두께 각진 정도 둥글게 각지게"></div>
+
+            <div class="card" data-search="눈썹산 두께 눈썹산 각진 정도 산 모양 남성 눈썹 각지게 둥글게 윗선 아랫선 앞머리 그대로">
+                <h3>⛰️ 눈썹산 두께 · 🔺 눈썹산 각진 정도</h3>
+                <p>퀵에서 눈썹산 위치 바로 다음에 있습니다 (모든 디자인).</p>
+                <ul class="plain">
+                    <li><b>⛰️ 눈썹산 두께</b> — <b>앞머리와 아랫선은 그대로</b> 두고, 앞머리에서 산까지 윗선의 경사만 올라가며 두꺼워집니다(0 = 디자인 그대로). 아래로 넓어지지 않습니다.</li>
+                    <li><b>🔺 눈썹산 각진 정도</b> — 왼쪽으로 밀면 <b>둥글게</b>, 오른쪽으로 밀면 <b>각지게</b>. 각지게는 산 꼭짓점이 또렷하게 꺾입니다.</li>
+                </ul>
+            </div>
+
+            <div class="fig" data-shot="07e-brow-side" data-cap="왼쪽만 조절 중 — 한쪽 눈썹만 바뀜"
+                 data-search="왼쪽 오른쪽 따로 한쪽 짝짝이 비대칭 함께"></div>
+
+            <div class="card" data-search="왼쪽 오른쪽 따로 조절 짝짝이 비대칭 눈썹 함께 자동">
+                <h3>왼쪽 · 오른쪽 따로 맞추기 — 짝짝이 눈썹</h3>
+                <ul class="plain">
+                    <li><b>1.</b> 사진 위 칩 줄에서 <span class="k">👈 왼쪽</span> 또는 <span class="k">👉 오른쪽</span>을 누릅니다.</li>
+                    <li><b>2.</b> 조절판 위에 <b>“왼쪽 눈썹만 조절 중”</b> 안내가 뜹니다. 이때 조절바는 <b>그쪽 눈썹만</b> 바꿉니다
+                        (크기 · 두께 · 길이 · 각도 · 간격 · 위아래 · 투명도 · 둥글기 · 눈썹산).</li>
+                    <li><b>3.</b> 다 맞췄으면 <span class="k">함께</span> 를 눌러 다시 양쪽을 같이 바꿉니다.</li>
+                </ul>
+                <p>사진 위에서 눈썹을 손가락으로 끌어 옮길 때도 같은 칩이 적용됩니다 —
+                   <span class="k">자동</span> 은 손가락이 닿은 쪽 눈썹을 알아서 옮깁니다.</p>
+            </div>
+
+            <div class="card" data-search="위치 잠금 자물쇠 확대 손가락 눈썹 입술 틀어짐 밀림 고정 잠금 해제">
+                <h3>🔒 위치 잠금 — 확대하다 눈썹 · 입술이 밀리지 않게</h3>
+                <p>사진 오른쪽 위 <span class="k">🔒 위치 잠금</span> 은 <b>처음부터 잠겨 있습니다.</b>
+                   잠겨 있으면 한 손가락은 <b>사진 이동</b>, 두 손가락은 <b>확대</b>만 되고, 눈썹 · 입술은 맞춘 자리 그대로입니다.</p>
+                <ul class="plain">
+                    <li><b>1.</b> 손가락으로 직접 옮기고 싶으면 <span class="k">🔒 위치 잠금</span>을 한 번 눌러 <span class="k">🔓 잠금 해제</span>로 바꿉니다.</li>
+                    <li><b>2.</b> 자리를 다 맞췄으면 다시 눌러 잠급니다.</li>
+                </ul>
+                <div class="note">잠겨 있어도 조절바(위아래 · 간격 등)로는 언제나 옮길 수 있습니다. 잠겨 있을 때는 두 손가락 비틀기 회전도 꺼집니다. 잠긴 채 눈썹 · 입술을 짚으면 단추가 살짝 흔들려 알려 줍니다.</div>
+            </div>
+
+            <div class="tip" data-search="기존 눈썹 진하기 원래 눈썹 진한 고객 흐리게 지우기 피부 투명">
+                <span class="h">원래 눈썹이 진한 고객님은 — 🔅 기존 눈썹 진하기</span>
+                원래 눈썹이 진하면 디자인을 얹어도 <b>묻혀서 차이가 안 보입니다.</b>
+                이럴 때 <span class="k">🔅 기존 눈썹 진하기</span>를 낮추세요.
+                <b>100 은 사진 그대로, 0 은 원래 눈썹 자리에 피부만 보입니다.</b>
+                퀵에서는 '모양 빠른 조절' 맨 위에, 메뉴얼에서는 📐 형태 탭 맨 아래에 있습니다.
+                눈썹이 성긴 <b>내추럴</b> 디자인보다 <b>그라데이션 · 콤보</b>가 더 또렷하게 보입니다.
+            </div>
+
+            <div class="fig" data-shot="07c-brow-natfade" data-cap="기존 눈썹 진하기를 0 으로 — 원래 눈썹이 흐려짐"
+                 data-search="기존 눈썹 진하기 원래 눈썹 흐리게 진한 눈썹 피부"></div>
+
+            <div class="fig" data-shot="07f-brow-heal" data-cap="🩹 잔흔 지우기 — 켜고 남은 자국을 문지르기"
+                 data-search="잔흔 지우기 남은 자국 붓 문지르기 스팟"></div>
+
+            <div class="card" data-search="잔흔 지우기 남은 자국 스팟 복구 브러시 붓 원래 눈썹 그림자 피부 메우기">
+                <h3>🩹 기존 눈썹 잔흔 지우기 — 남은 자국을 붓으로</h3>
+                <p>기존 눈썹 진하기를 낮춰도 <b>회색 그림자 · 털 자국이 조금 남는</b> 사진이 있습니다.
+                   그 자리를 손가락으로 문지르면 <b>주변 피부로 자연스럽게 메워집니다</b> (포토샵 스팟 복구 브러시처럼).
+                   피부보다 어두운 자국만 골라 <b>그 자리 피부 밝기에 맞춰</b> 밝히고, 모공 · 잔결과 이마 → 눈두덩 명암은 그대로 둡니다.</p>
+                <ul class="plain">
+                    <li><b>1.</b> 퀵의 '기존 눈썹 진하기' 바로 아래 <span class="k">🩹 기존 눈썹 잔흔 지우기</span>를 누릅니다
+                        (메뉴얼에서는 <span class="k">🧽 지우개</span> 탭 맨 위).</li>
+                    <li><b>2.</b> 버튼이 노랗게 켜지면 남은 자국 위를 <b>손가락으로 문지릅니다.</b> 문지르는 자리에 동그라미가 보입니다.</li>
+                    <li><b>3.</b> 다 지웠으면 버튼을 한 번 더 눌러 끕니다. 켜 둔 동안은 눈썹을 끌어 옮길 수 없습니다.</li>
+                </ul>
+                <p>붓 크기는 메뉴얼 지우개 탭에서 <b>아주 작게 ~ 아주 크게</b> 5단계. 잘못 문질렀으면 <span class="k">되돌리기</span>로 한 번 문지른 것씩,
+                   <span class="k">잔흔 지운 곳 모두 원래대로</span>로 한꺼번에 되돌립니다.
+                   <b>'시술 전' 사진은 원본 그대로</b>이고 예상 디자인 쪽만 바뀝니다. 두 손가락은 그대로 사진 확대입니다.</p>
+            </div>
+
+            <div class="card" data-search="앞머리 진하기 산 꼬리 진하기 그라데이션 꼬리 내리기 회전 두 손가락 비틀기 360 디자인 지우개 부분 지우기">
+                <h3>디자인을 더 맞추는 도구</h3>
+                <ul class="plain">
+                    <li><b>🌱 앞머리 진하기</b> — 낮추면 <b>앞머리만</b> 그라데이션처럼 흐려집니다. 자연결 앞머리가 진해 어색할 때.</li>
+                    <li><b>🖌️ 산·꼬리 진하기</b> — 올리면 <b>눈썹산부터 꼬리 끝으로 갈수록</b> 그라데이션으로 진해집니다. 산 뒤를 더 채워 넣는 시술을 미리 보여 줄 때. 0 은 디자인 그대로.</li>
+                    <li><b>↘️ 꼬리 내리기</b> — 앞머리 · 눈썹산은 그대로 두고 <b>꼬리만</b> 아래로 휩니다. 왼쪽으로 밀면 올라갑니다.
+                        ('각도' 는 눈썹 전체를 기울여 앞머리도 같이 움직입니다)</li>
+                    <li><b>🔄 두 손가락으로 비틀기</b> — 눈썹 위에서 두 손가락을 돌리면 눈썹이 그대로 돌아갑니다 (360도). 벌리면 지금처럼 확대입니다.</li>
+                    <li><b>🧽 디자인 지우개</b> — 메뉴얼 지우개 탭에서 켜고 문지르면 <b>디자인 결만</b> 지워집니다 (고객 원래 눈썹은 그대로). 각진 분포도 끝을 다듬을 때.</li>
+                </ul>
+                <p><span class="k">👈 왼쪽</span> / <span class="k">👉 오른쪽</span>을 먼저 고르면 위 도구가 모두 <b>그쪽 눈썹에만</b> 적용됩니다.</p>
+            </div>
+
+            <div class="card" data-search="황금비율 자동 배치 콧방울 앞머리 꼬리 눈썹산 눈동자 가이드 시작 자리">
+                <h3>처음 자리는 황금비율 가이드대로</h3>
+                <p>사진을 넣고 디자인을 고르면 눈썹이 <b>황금비율 가이드 자리</b>에 바로 얹힙니다. 손으로 옮기는 시간이 줄어듭니다.</p>
+                <ul class="plain">
+                    <li><b>앞머리</b> — 콧방울 바깥 끝에서 <b>수직으로 올린 선</b>에서 시작 (코가 넓어 이 선이 앞눈꼬리보다 바깥이면 <b>앞눈꼬리</b>에서)</li>
+                    <li><b>눈썹산</b> — 고르신 <b>디자인 그대로</b> 둡니다. 눈동자 끝에 맞추시려면 ⛰️ 눈썹산 위치를 움직이세요 (기준선이 보입니다)</li>
+                    <li><b>꼬리</b> — 콧방울에서 <b>눈꼬리를 지나는 선</b>이 눈썹 높이와 만나는 곳 (원래 눈썹 꼬리가 더 길면 원래 꼬리까지)</li>
+                </ul>
+                <p>좌우는 얼굴 가운데를 기준으로 같은 높이 · 같은 거리입니다. 고객 얼굴에 맞게 바꾸시면 그 값은 그대로 두고,
+                   <span class="k">↺ 조절 초기화</span>를 누르면 다시 가이드 자리로 돌아갑니다.</p>
+            </div>
+
+            <div class="fig" data-shot="07h-brow-map" data-cap="🧭 얼굴 기준 브로우 매핑 — 디자인을 숨기고 가이드만"
+                 data-search="얼굴 기준 브로우 매핑 가이드 콧방울 앞머리 눈썹산 꼬리 수평선 얼굴 중심"></div>
+
+            <div class="card" data-search="얼굴 기준 브로우 매핑 가이드 콧방울 앞머리 눈썹산 꼬리 수평선 얼굴 중심 홍채 눈꼬리 그리기 전 자리">
+                <h3>🧭 얼굴 기준 브로우 매핑 — 그리기 전에 자리 잡기</h3>
+                <p>메뉴얼 <span class="k">📏 가이드</span> 탭 맨 위 <span class="k">🧭 얼굴 기준 브로우 매핑</span>을 켜면
+                   얼굴 인식 점(콧방울 · 앞눈머리 · 홍채 · 눈꼬리)으로 <b>눈썹이 놓일 자리</b>를 사진 위에 그려 줍니다.</p>
+                <ul class="plain">
+                    <li><b>앞머리</b> — 콧방울 바깥에서 곧게 올린 선 (앞눈머리 근처)</li>
+                    <li><b>눈썹산</b> — 콧방울에서 홍채 바깥 가장자리를 지나는 선</li>
+                    <li><b>꼬리</b> — 콧방울에서 눈꼬리를 지나는 선</li>
+                    <li><b>수평선</b> — 앞머리와 꼬리 끝은 같은 높이 (꼬리가 처지지 않게)</li>
+                </ul>
+                <p><span class="k">디자인 잠깐 숨기고 가이드만 보기</span>를 켜면 눈썹을 얹기 전 맨얼굴에서 먼저 보여드릴 수 있습니다.
+                   저장하는 사진에는 가이드가 들어가지 않습니다.</p>
+                <div class="note">성형외과 · 반영구 교육에서 함께 쓰는 기준입니다. 얼굴마다 조금씩 다르니 출발점으로 보시고, 눈썹산은 홍채 바깥 ~ 눈꼬리 사이에서 고객님 인상에 맞춰 고르세요.</div>
+            </div>
+
+            <div class="card" data-search="조절바 잠금 자물쇠 스크롤 실수 값 틀어짐 고정">
+                <h3>🔒 조절바 잠금 — 맞춘 값 지키기</h3>
+                <p>다른 조절을 하려고 화면을 위아래로 밀다가 손가락이 조절바를 스쳐 <b>맞춰 둔 값이 틀어지는 일</b>을 막습니다.</p>
+                <ul class="plain">
+                    <li><b>1.</b> 값을 다 맞춘 조절바의 <span class="k">−</span> 버튼 바로 왼쪽 <span class="k">🔓 잠금</span>을 누르면 <span class="k">🔒 잠김</span>(금색)으로 바뀌고 조절바가 흐려집니다.</li>
+                    <li><b>2.</b> 잠긴 조절바는 손가락에도, <span class="k">−</span> <span class="k">+</span>에도 반응하지 않습니다. 그 위에서 밀어도 화면은 그대로 스크롤됩니다.</li>
+                    <li><b>3.</b> 다시 바꾸려면 <span class="k">🔒</span>을 한 번 더 눌러 풉니다.</li>
+                </ul>
+                <p><span class="k">↺ 조절 초기화</span> · <span class="k">되돌리기</span>처럼 일부러 누르는 단추는 잠겨 있어도 값을 바꿉니다.</p>
+            </div>
+
+            <div class="card" data-search="눈썹 색상 리얼블랙 내추럴블랙 다크브라운 내추럴브라운 애쉬브라운 라이트브라운 사용자 선택">
+                <h3>눈썹 색상 7종</h3>
+                <div class="pills">
+                    <span>리얼블랙</span><span>내추럴블랙</span><span>다크브라운</span><span>내추럴브라운</span>
+                    <span>애쉬브라운</span><span>라이트브라운</span><span>사용자 선택</span>
+                </div>
+                <p>퀵에는 자주 쓰는 <b>리얼블랙 · 다크브라운 · 내추럴브라운 · 라이트브라운</b> 넷만 있습니다.</p>
+            </div>
+
+            <div class="fig" data-shot="12-brow-color" data-cap="메뉴얼 🎨 색상 탭 — 사용자 선택"
+                 data-search="색상 탭 프리셋 사용자 선택 임의 색상 HEX RGB 색소"></div>
+
+            <div class="card" data-search="사용자 선택 임의 색상 쓰는 법 색소 HEX RGB 기록">
+                <h3>사용자 선택 — 쓰시는 색소에 맞추기</h3>
+                <ul class="plain">
+                    <li><b>1.</b> 메뉴얼 &gt; <span class="k">🎨 색상</span> 탭으로 갑니다.</li>
+                    <li><b>2.</b> <b>색상 프리셋</b> 목록 맨 아래 <span class="k">사용자 선택</span>을 고릅니다.</li>
+                    <li><b>3.</b> 오른쪽 위 <span class="k">🎨 임의 색상 선택</span>을 누르면
+                        <b>색을 직접 집는 판</b>이 열립니다.</li>
+                    <li><b>4.</b> 고른 색은 아래에 <b>HEX 값과 RGB 값</b>으로 표시됩니다.</li>
+                </ul>
+                <div class="tip">
+                    <span class="h">한 번 맞춰두시면</span>
+                    표시된 <b>HEX 값(예 #5C4033)을 적어두세요.</b> 쓰시는 색소마다 값을 정리해두시면
+                    다음부터는 그 값으로 바로 맞추실 수 있습니다.
+                </div>
+            </div>
+        </section>
+
+        <section id="s-lip" data-sec="입술">
+            <h2>입술</h2>
+            <div class="fig" data-shot="08-lip-quick" data-cap="입술 편집 — 퀵"
+                 data-search="입술 퀵 시술선 틴트 채움 재추출 원본복원 색상 쿨톤 웜톤 리얼레드 로즈핑크"></div>
+
+            <div class="card" data-search="입술 볼륨 도톰하게 윗입술 볼륨 아랫입술 볼륨 입꼬리 오버립">
+                <h3>입술 볼륨 · 입꼬리 오버립</h3>
+                <div class="chips">
+                    <div class="chiprow"><span class="c">윗입술 볼륨</span><span>윗입술 전체를 도톰하게.</span></div>
+                    <div class="chiprow"><span class="c">아랫입술 볼륨</span><span>아랫입술 전체를 도톰하게.</span></div>
+                    <div class="chiprow"><span class="c">윗입술 입꼬리 오버립</span><span>윗입술 <b>양 끝</b>(입꼬리 ~ 입술산 사이)만.</span></div>
+                    <div class="chiprow"><span class="c">아랫입술 입꼬리 오버립</span><span>아랫입술 <b>양 끝</b>만.</span></div>
+                </div>
+                <div class="note">볼륨은 입술 가운데까지 전체가, 입꼬리 오버립은 양쪽 끝만 움직입니다. (Build 175 부터 퀵의 '도톰하게' 는 볼륨 두 줄과 겹쳐 뺐습니다)</div>
+            </div>
+
+            <div class="fig" data-shot="09-lip-manual" data-cap="입술 편집 — 메뉴얼"
+                 data-search="입술 메뉴얼 윗입술 아랫입술 색상 저장 탭"></div>
+
+            <div class="card" data-search="매트 글로스 광택 촉촉 맑은 컬러 입술 마무리 비교 크레파스">
+                <h3>매트 ↔ 글로스 — 조절바 하나로</h3>
+                <p>입술 색 바로 아래(퀵) · 색상 탭(메뉴얼)의 <span class="k">매트 ↔ 글로스</span> 조절바로 같은 색 · 같은 모양을 광택만 바꿔 보여 줍니다.
+                   <b>0 은 완전 매트, 100 은 완전 글로스</b>이고, 그 사이로 색마다 어울리는 비율을 맞춥니다. 글로스는 사진 속 입술의 잔주름 · 요철을 읽어, 빛을 받는 면마다 잘게 끊어진 반사가 맺힙니다 (실제 글로스 시술 사진처럼). 매트도 반사는 없지만 같은 요철을 따라 밝고 어두운 명암이 살아 있어 판판한 색면처럼 보이지 않습니다.</p>
+                <p>바로 아래 <span class="k">빛 방향</span>으로 빛이 오는 쪽을 입술 가운데를 중심으로 360° 돌려 정하면(0° 위 · 90° 오른쪽 · 180° 아래 · 270° 왼쪽, 처음은 45° 사선), 광택이 그쪽으로 옮겨 가고 더 밝게 맺힙니다. 조절바 옆 동그란 다이얼을 손가락으로 돌려도 됩니다. 사진 속 조명 방향에 맞추면 자연스럽습니다.</p>
+                <p>색마다 맞춘 비율은 <b>기억됩니다</b> — 그 색을 다시 고르면 그 비율로 돌아옵니다 (색소 조색 조합도 마찬가지).</p>
+                <p>색은 크레파스처럼 쨍하게 칠하지 않고, 입 다문 선 쪽이 진하고 바깥 경계로 갈수록 맑게 옅어집니다 (풀립 · 벨벳 기법은 경계까지 고르게).</p>
+            </div>
+
+            <div class="card" data-search="입술 색상 쿨톤 웜톤 시술 기법 내추럴 풀립 틴트립">
+                <h3>색상 쿨톤 · 웜톤 · 시술 기법 3가지</h3>
+                <div class="pills">
+                    <span>쿨톤</span><span>리얼레드</span><span>체리핑크</span><span>베이비핑크</span>
+                    <span>웜톤</span><span>오렌지레드</span><span>코랄피치</span><span>로즈핑크</span>
+                </div>
+                <div class="pills" style="margin-top:4px">
+                    <span>내추럴</span><span>풀립</span><span>틴트립</span>
+                </div>
+                <p><b>내추럴</b> — 입 다문 선 쪽이 진하고 바깥으로 맑게. <b>풀립</b> — 경계까지 고르게 꽉 채움.
+                   <b>틴트립</b> — 윗입술 · 아랫입술이 맞닿는 선의 정 가운데가 가장 진하고, 입술 모양을 따라 외곽선 · 입꼬리 쪽으로 그라데이션으로 연해짐.</p>
+                <p>기법은 퀵에서는 <span class="k">대표 색상</span> 바로 위 <b>시술 기법</b>, 메뉴얼에서는 <span class="k">🎨 색상</span> 탭 맨 위에 있습니다. 고르면 발색과 경계 느낌이 한 번에 바뀝니다.
+                   <span class="k">커스텀 피커</span>로 원하는 색을 직접 집으실 수도 있습니다.</p>
+            </div>
+
+            <div class="card" data-search="색소 조색 퍼마블랜드 럭스 겹치기 레이어 병치혼합 중화 어두운 입술 베이스 모드 3색">
+                <h3>색소 조색 — 퍼마블랜드 색소를 겹쳐 보기</h3>
+                <p>어두운 입술을 원하는 색으로 만들 때처럼 <b>색소를 겹쳐 올린 모습</b>을 미리 봅니다. 입술 <span class="k">메뉴얼</span> → <span class="k">조색</span> 탭에 있습니다 (퀵에서는 <span class="k">색소 조색</span> 단추).</p>
+                <ul class="plain">
+                    <li><b>1.</b> <span class="k">퍼마블랜드</span> · <span class="k">럭스 입술</span> · <span class="k">럭스 조색 · 중화</span> 가운데 골라 색소를 누릅니다.</li>
+                    <li><b>2.</b> <b>최대 3가지</b>까지 겹칩니다. <b>먼저 고른 색이 아래</b>에 깔리므로 중화색 → 원하는 색 차례로 고릅니다.</li>
+                    <li><b>3.</b> 색소마다 <b>진하기</b>를 조절하고, 「겹친 결과」 동그라미에서 섞인 색을 봅니다. <span class="k">빼기</span>로 하나씩, <span class="k">겹친 색소 모두 비우기</span>로 전부 뺍니다.</li>
+                </ul>
+                <p><b>⭐ 즐겨찾기</b> — 자주 쓰는 조합은 겹친 뒤 <span class="k">즐겨찾기에 담기</span>를 누릅니다 (이름을 적으면 그 이름으로, 비우면 색소 이름으로). 조색 탭 맨 위 「즐겨찾기 조합」 과 <b>퀵 화면의 즐겨찾기 줄</b>에서 한 번 눌러 바로 올립니다. 30개까지, 이 기기에 저장됩니다.</p>
+                <p>색상 탭의 기본 색을 누르면 겹친 색소는 비워집니다. 화면 색은 제품 사진을 바탕으로 맞춘 <b>참고용</b>이며, 실제 발색은 피부 바탕색과 기법에 따라 달라집니다.</p>
+            </div>
+
+            <div class="tip" data-search="기존 입술 진하기 원래 입술색 비침 볼륨 넓힌 자리 색 고르게 틴트 투명도">
+                <span class="h">틴트를 연하게 보여 드릴 때는 — 🔅 기존 입술 진하기</span>
+                틴트 투명도를 낮추면 원래 입술색이 비쳐, 볼륨으로 넓힌 자리(피부 위)와 <b>색이 달라 보입니다.</b>
+                이럴 때 <span class="k">🔅 기존 입술 진하기</span>를 함께 낮추세요. 원래 입술 자리를 피부톤으로 덮고 그 위에 틴트를 올려
+                <b>넓힌 자리까지 색이 고르게</b> 보입니다. 퀵에서는 틴트 투명도 바로 아래, 메뉴얼에서는 틴트 컬러 카드에 있습니다.
+            </div>
+
+            <div class="card" data-search="입술 경계 지우기 붓 원래 입술선 비침 남은 선 문지르기 경계 지운 곳 원래대로">
+                <h3>🩹 입술 경계 지우기 — 그래도 남는 입술선을 붓으로</h3>
+                <p>기존 입술 진하기를 낮춰도 사진에 따라 <b>원래 입술선이 희미하게 남아</b> 볼륨 넓힌 자리와 티가 날 때가 있습니다.
+                   그 선을 손가락으로 문지르면 <b>주변 피부 · 입술결로 자연스럽게 메워집니다.</b></p>
+                <ul class="plain">
+                    <li><b>1.</b> <span class="k">👁️ 틴트 투명도</span>를 원하는 만큼 낮춥니다.</li>
+                    <li><b>2.</b> <span class="k">🔅 기존 입술 진하기</span>를 0 쪽으로 낮춥니다.</li>
+                    <li><b>3.</b> 그래도 남는 선은 바로 아래 <span class="k">🩹 입술 경계 지우기</span>를 켜고 문지릅니다. 다 하면 한 번 더 눌러 끕니다.</li>
+                </ul>
+                <p>붓 크기는 <b>아주 작게 ~ 아주 크게</b> 5단계. 잘못 문질렀으면 <span class="k">되돌리기</span>로 한 번 문지른 것씩,
+                   <span class="k">↺ 경계 지운 곳 모두 원래대로</span>로 한꺼번에 되돌립니다. <b>'시술 전' 사진은 원본 그대로</b>입니다.</p>
+            </div>
+        </section>
+
+        <section id="s-dials" data-sec="조절바 사전">
+            <h2>조절바 사전</h2>
+            <p class="lede">메뉴얼 화면의 조절바입니다. 위 검색창에 이름을 적으시면 바로 찾아집니다.</p>
+
+            <div class="card">
+                <div class="gh">눈썹 · 📐 형태</div>
+                <dl class="dial" data-search="전체 크기 눈썹"><dt>📐 전체 크기</dt><dd>눈썹 전체를 키우거나 줄입니다.</dd></dl>
+                <dl class="dial" data-search="눈썹 기장 가로 길이"><dt>↔️ 눈썹 기장</dt><dd>앞머리에서 꼬리까지의 길이. 꼬리 쪽으로만 늘고 줄어 앞머리 간격은 그대로입니다.</dd></dl>
+                <dl class="dial" data-search="눈썹 두께 굵기"><dt>↕️ 눈썹 두께</dt><dd>위아래 굵기.</dd></dl>
+                <dl class="dial" data-search="꼬리 높이 기울기 각도"><dt>↗️ 꼬리 높이</dt><dd>눈썹 전체를 기울입니다. 꼬리가 올라가거나 내려갑니다.</dd></dl>
+                <dl class="dial" data-search="눈썹 간격 미간"><dt>↔️ 눈썹 간격</dt><dd>양 눈썹 사이를 벌리거나 좁힙니다.</dd></dl>
+                <dl class="dial" data-search="위아래 위치"><dt>↕️ 위아래 위치</dt><dd>눈썹 전체를 올리거나 내립니다.</dd></dl>
+                <dl class="dial" data-search="눈썹 투명도 진하기 정착"><dt>👁️ 눈썹 투명도</dt><dd>색의 진하기. 시술 직후와 정착 후를 보여드릴 때 씁니다.</dd></dl>
+                <dl class="dial" data-search="꼬리 상단 두께 눈썹산 볼륨"><dt>🌙 꼬리 상단 두께</dt><dd>꼬리 끝에서 눈썹산까지의 윗선에 볼륨을 넣습니다. <b>눈썹산 위치는 그대로 두고</b> 그 사이만 도톰해집니다.</dd></dl>
+                <dl class="dial" data-search="꼬리 내리기 꼬리 각도"><dt>↘️ 꼬리 내리기</dt><dd>앞머리 · 산은 그대로, 꼬리만 아래(+) · 위(−)로 휩니다.</dd></dl>
+                <dl class="dial" data-search="앞머리 진하기 그라데이션 흐리게"><dt>🌱 앞머리 진하기</dt><dd>100 은 디자인 그대로. 낮추면 앞머리만 그라데이션처럼 흐려집니다.</dd></dl>
+                <dl class="dial" data-search="산 꼬리 진하기 그라데이션 진하게 눈썹산 이후"><dt>🖌️ 산·꼬리 진하기</dt><dd>0 은 디자인 그대로. 올리면 눈썹산부터 꼬리 끝으로 갈수록 그라데이션으로 진해집니다 (털 결 · 모양은 그대로).</dd></dl>
+            </div>
+
+            <div class="card">
+                <div class="gh">눈썹 · ⚖️ 좌우 · 📏 가이드 · 🖼️ 사진</div>
+                <dl class="dial" data-search="좌측 우측 추가 회전 좌우 비대칭"><dt>👈 좌측 / 👉 우측 추가 회전</dt><dd>한쪽 눈썹만 더 기울입니다. 얼굴 좌우가 다를 때 마지막으로 다듬는 자리. 사진 위에서 두 손가락으로 비틀어도 됩니다.</dd></dl>
+                <dl class="dial" data-search="잔흔 지우기 붓 크기 디자인 지우개 크기"><dt>🧽 지우개 · 🩹 잔흔 지우기 붓 크기</dt><dd>지우개 탭. 아주 작게 ~ 아주 크게 5단계.</dd></dl>
+                <dl class="dial" data-search="가이드 선 굵기 투명도"><dt>〰️ 선 굵기 · 👁️ 선 투명도</dt><dd>가이드선을 얼마나 뚜렷하게 볼지.</dd></dl>
+                <dl class="dial" data-search="가이드 꼬리선 눈썹산 앞머리 3등분"><dt>① 꼬리선 · ② 눈썹산 · ③ 앞머리</dt><dd>세로 가이드 셋. 좌우 따로 있습니다.</dd></dl>
+                <dl class="dial" data-search="가이드 상단선 중심선 하단선"><dt>① 상단선 · ② 중심선 · ③ 하단선</dt><dd>가로 가이드 셋.</dd></dl>
+                <dl class="dial" data-search="명도 밝기 대비 채도 사진 보정"><dt>☀️ 명도 · 🌓 대비 · 🎨 채도</dt><dd>사진만 보정합니다. <b>눈썹 모양은 바뀌지 않습니다.</b></dd></dl>
+                <dl class="dial" data-search="사진 줌 확대 가로 이동 세로 이동"><dt>🔍 줌 · ↔️ 가로 · ↕️ 세로 이동</dt><dd>사진을 당겨 보고 원하는 곳으로 옮깁니다.</dd></dl>
+            </div>
+
+            <div class="card">
+                <div class="gh">입술 · 💖 윗입술</div>
+                <dl class="dial" data-search="전체 상하 좌우 입술 위치"><dt>📍 전체 상하 · 📍 전체 좌우</dt><dd>입술 전체를 통째로 옮깁니다.</dd></dl>
+                <dl class="dial" data-search="입술 전체 가로 길이감"><dt>↔️ 입술 전체 가로 길이감</dt><dd>입술 전체의 가로 폭.</dd></dl>
+                <dl class="dial" data-search="윗입술 상하 좌우"><dt>📍 윗입술 상하 · 좌우</dt><dd>윗입술만 옮깁니다.</dd></dl>
+                <dl class="dial" data-search="윗입술 가로 길이감 전체 두께"><dt>↔️ 가로 길이감 · ↕️ 전체 두께</dt><dd>윗입술의 폭과 도톰한 정도.</dd></dl>
+                <dl class="dial" data-search="입꼬리 오버립"><dt>↗️ 입꼬리 오버립</dt><dd>입꼬리 쪽 바깥선을 밀어냅니다.</dd></dl>
+                <dl class="dial" data-search="인중 라운드 골 깊이 폭 큐피드"><dt>🌙 인중 라운드 · 🔻 골 깊이 · ↔️ 인중 폭</dt><dd>인중(큐피드 보우) 모양을 잡습니다.</dd></dl>
+                <dl class="dial" data-search="하단 전체 자연스런 라운드"><dt>🌙 하단 전체 자연스런 라운드</dt><dd>윗입술 아랫선의 둥근 느낌.</dd></dl>
+                <dl class="dial" data-search="좌측 우측 입꼬리 뾰족 볼륨"><dt>😊 좌우 입꼬리 · 📐 입꼬리 뾰족 · ◀️▶️ 좌우 볼륨</dt><dd>입꼬리는 위·아래가 만나는 <b>한 점</b>이라 뾰족 조절은 양쪽에 함께 적용됩니다.</dd></dl>
+            </div>
+
+            <div class="card">
+                <div class="gh">입술 · 🌓 아랫입술 · 🎨 색상</div>
+                <dl class="dial" data-search="아랫입술 상하 좌우 가로 길이감 두께"><dt>📍 상하 · 좌우 · ↔️ 가로 · ↕️ 두께</dt><dd>아랫입술의 자리와 크기.</dd></dl>
+                <dl class="dial" data-search="상부 경계선 위치"><dt>📍 상부 경계선 위치</dt><dd>윗입술과 만나는 선의 높이.</dd></dl>
+                <dl class="dial" data-search="하부 외곽 오버립 도톰"><dt>🔻 하부 외곽 오버립</dt><dd>아랫입술 바깥선을 아래로 밀어냅니다. 도톰해집니다.</dd></dl>
+                <dl class="dial" data-search="아랫입술 좌우 입꼬리 볼륨"><dt>😊 좌우 입꼬리 · ◀️▶️ 좌우 볼륨</dt><dd>좌우를 따로 맞춥니다.</dd></dl>
+                <dl class="dial" data-search="발색 농도"><dt>🎨 발색 농도</dt><dd>색이 얼마나 진하게 올라오는지.</dd></dl>
+                <dl class="dial" data-search="틴트 투명도 정착"><dt>👁️ 틴트 투명도</dt><dd>얼마나 비쳐 보이는지. 정착 후를 보여드릴 때 낮춥니다.</dd></dl>
+                <dl class="dial" data-search="기존 입술 진하기 원래 입술색"><dt>🔅 기존 입술 진하기</dt><dd>원래 입술색을 피부톤으로 덮습니다. 틴트를 연하게 보여 드릴 때 함께 낮춥니다.</dd></dl>
+                <dl class="dial" data-search="입술 경계 지우기 붓 크기"><dt>🩹 입술 경계 지우기 붓 크기</dt><dd>틴트 컬러 카드. 아주 작게 ~ 아주 크게 5단계.</dd></dl>
+                <dl class="dial" data-search="경계선 흐림 그라데이션"><dt>🌫️ 경계선 흐림</dt><dd>가장자리를 부드럽게 풀어줍니다.</dd></dl>
+            </div>
+        </section>
+
+        <section id="s-save" data-sec="저장과 되돌리기">
+            <h2>저장과 되돌리기</h2>
+
+            <div class="fig" data-shot="13-save" data-cap="메뉴얼 💾 저장 탭 — 결과 저장하기"
+                 data-search="저장 탭 결과 저장 사진첩"></div>
+
+            <div class="fig" data-shot="13b-history" data-cap="같은 탭 아래쪽 — 상담 히스토리"
+                 data-search="히스토리 개수 저장됨 전체 비우기 카드 쌓기"></div>
+
+            <div class="card" data-search="저장 순서 언제 저장 여러 디자인 골라 보여주기">
+                <h3>언제 저장하시면 되나</h3>
+                <p>조절이 <b>마음에 드는 모양이 나올 때마다</b> 저장해 두세요.
+                   한 손님에게 <b>여러 디자인을 저장해 두고</b> 나란히 보여드리면 고르시기가 훨씬 수월합니다.</p>
+                <ul class="plain">
+                    <li><b>1.</b> 조절을 마치고 <span class="k">메뉴얼</span> &gt; <span class="k">💾 저장</span> 탭으로 갑니다.</li>
+                    <li><b>2.</b> <span class="k">📥 변형된 예상 디자인 고화질 저장 (PNG)</span> —
+                        지금 화면 그대로 <b>폰 사진첩</b>에 들어갑니다. 평소에 쓰시는 저장은 이것입니다.</li>
+                    <li><b>3.</b> 아래 <b>히스토리</b>에 카드가 하나 쌓입니다.</li>
+                    <li><b>4.</b> 다른 디자인으로 바꿔 다시 저장하면 카드가 또 쌓입니다.</li>
+                </ul>
+                <div class="note">
+                    <b>한 장에 나란히 담고 싶으시면</b>
+                    같은 탭의 <span class="k">🖼️ Before / After 2분할 비교 저장 (PNG)</span> 을 쓰세요.
+                    시술 전과 예상 디자인이 <b>한 장에</b> 들어가 카톡으로 보내드리기 좋습니다.
+                </div>
+
+                <div class="tip">
+                    <span class="h">카드를 누르면</span>
+                    저장한 그림이 <b>크게 열립니다.</b> 거기서 다시 내려받거나 새 창으로 크게 보실 수 있어,
+                    고객님께 폰을 건네 보여드릴 때 쓰기 좋습니다.
+                </div>
+
+                <div class="tip" data-search="저장 사진 상호 표시 매장 이름 오른쪽 아래 안내 띠 홍보">
+                    <span class="h">저장한 사진에는 원장님 상호가 들어갑니다</span>
+                    저장하는 사진 <b>오른쪽 아래와 아래 안내 띠</b>에 등록 키를 받을 때 적으신 <b>매장 상호</b>가 자동으로 찍힙니다.
+                    따로 하실 것은 없고, 고객님께 보내 드리는 사진이 그대로 매장 홍보가 됩니다.
+                    상호가 다르게 나오면 판매처로 알려 주세요.
+                </div>
+            </div>
+
+            <div class="fig" data-shot="14-compare" data-cap="비교 — 시술 전과 나란히"
+                 data-search="비교 시술 전 예상 디자인 가운데 선 끌어서 나눠 보기"></div>
+
+            <div class="card" data-search="비교 쓰는 법 상담 고객 직접 끌어보기">
+                <h3>비교를 상담에 쓰는 법</h3>
+                <p>사진 위쪽 세 버튼 — <span class="k">시술 전</span> · <span class="k">예상 디자인</span> ·
+                   <span class="k">비교</span> — 으로 화면을 바꿉니다.</p>
+                <div class="chips">
+                    <div class="chiprow"><span class="c">시술 전</span><span>손대지 않은 원본 사진.</span></div>
+                    <div class="chiprow"><span class="c">예상 디자인</span><span>지금 편집 중인 결과.</span></div>
+                    <div class="chiprow"><span class="c">비교</span><span>한 화면에서 <b>가운데 선을 끌어</b> 좌우로 나눠 봅니다.</span></div>
+                </div>
+                <div class="tip">
+                    <span class="h">고객님께 직접 끌어보시게 하세요</span>
+                    가운데 선을 <b>손가락으로 좌우로 끌면</b> 왼쪽은 시술 전, 오른쪽은 예상 디자인이 됩니다.
+                    말로 설명하는 것보다 한 번 끌어보시게 하는 편이 훨씬 잘 와닿습니다.
+                </div>
+                <p>비교 화면 위에는 <b>이름표</b>가 붙습니다 — 왼쪽 <span class="k">시술 전</span>, 오른쪽 <span class="k">예상 · 자연결 · 아치 · 다크브라운</span>처럼 지금 디자인 · 색 이름.</p>
+            </div>
+
+            <div class="card" data-search="기법 비교 A B 두 디자인 반반 비교 자연결 콤보 고민 이름표 저장">
+                <h3>🅰️🅱️ 기법 A ↔ B 비교 — 두 기법 중 고민하실 때</h3>
+                <ul class="plain">
+                    <li><b>1.</b> 첫 번째 디자인(예: 자연결 · 다크브라운)을 맞춘 뒤 사진 위쪽 <span class="k">A↔B</span>를 누릅니다 → <b>A 로 고정</b>됩니다.</li>
+                    <li><b>2.</b> 디자인 · 색 · 두께를 바꿔 두 번째 안(예: 콤보 · 리얼블랙)을 만듭니다.</li>
+                    <li><b>3.</b> <span class="k">A↔B</span>를 다시 누르면 한 얼굴에서 <b>왼쪽 A · 오른쪽 B</b>. 가운데 선을 끌어 비교합니다. 위에 양쪽 기법 이름표가 붙습니다.</li>
+                </ul>
+                <p>아래 안내 줄의 <span class="k">📌 지금 것을 A로</span>를 누르면 지금 것이 새 A 가 되어 세 번째 안과 또 비교할 수 있습니다.
+                   <span class="k">💾 A·B 저장</span>(또는 저장 탭의 <span class="k">🅰️🅱️ 기법 A · B 비교 저장</span>)은 두 사진을 이름표와 함께 나란히 한 장으로 저장합니다. 입술도 같은 방법입니다 (기법 · 색 이름표).</p>
+            </div>
+
+            <h3 style="margin-top:8px">눈썹과 입술을 한 장에 — 순서는 상관없습니다</h3>
+
+            <div class="tip" data-search="눈썹 입술 둘 다 한 장 이어서 편집 순서 상관없이">
+                <span class="h">먼저 한 쪽을 끝내고, 이어서 다른 쪽</span>
+                눈썹을 먼저 하셔도 되고 입술을 먼저 하셔도 됩니다.
+                한 쪽을 마친 뒤 <b>사진 화면으로 돌아가</b> 다른 부위를 고르면,
+                <b>앞 작업이 얹힌 사진 위에서</b> 이어서 편집할 수 있습니다.
+                그러면 <b>눈썹과 입술이 한 화면에 같이</b> 보입니다.
+            </div>
+
+            <div class="card" data-search="이어서 편집 순서 사진 디자인 변경 부위 변경 나가기">
+                <h3>이어서 편집하는 순서</h3>
+                <ul class="plain">
+                    <li><b>1.</b> 먼저 한 쪽(예: 눈썹)을 <b>마음에 들게 맞춥니다.</b></li>
+                    <li><b>2.</b> 편집 화면 <b>맨 위</b>의
+                        <span class="k">사진 · 디자인 변경</span>
+                        <span style="color:var(--ink-3)">(입술일 때는 <span class="k">사진 · 부위 변경</span>)</span>
+                        을 누릅니다.</li>
+                    <li><b>3.</b> <b>시술 부위</b>에서 다른 쪽(예: 입술)을 고릅니다.</li>
+                    <li><b>4.</b> <b>밑그림 고르는 화면</b>이 나옵니다 — 아래 그림을 보세요.</li>
+                    <li><b>5.</b> 앞 작업이 얹힌 사진을 고르고
+                        <span class="k">✏️ 이 사진으로 편집하기</span>.</li>
+                </ul>
+                <div class="warn">
+                    <span class="h">나가는 버튼을 헷갈리지 마세요</span>
+                    반드시 <b>편집 화면 맨 위</b>의 <span class="k">사진 · 디자인 변경</span> 으로 나가셔야
+                    앞 작업이 밑그림으로 남습니다.
+                </div>
+            </div>
+
+            <div class="fig" data-shot="15-carry" data-cap="밑그림 고르기 — 어느 사진 위에서 이어갈지"
+                 data-search="밑그림 고르기 이어서 편집 맨얼굴 눈썹 작업 이 사진으로 편집하기"></div>
+
+            <div class="fig" data-shot="16-both" data-cap="눈썹과 입술이 한 화면에"
+                 data-search="눈썹 입술 한 화면 둘 다 결과 저장"></div>
+
+            <div class="card" data-search="맨얼굴 고르기 따로 보여주기 밑그림 6장">
+                <h3>밑그림을 고를 때</h3>
+                <div class="chips">
+                    <div class="chiprow"><span class="c">앞 작업 사진</span>
+                        <span><b>둘 다 보여드릴 때.</b> 눈썹이 얹힌 사진 위에 입술을 올립니다.</span></div>
+                    <div class="chiprow"><span class="c">맨얼굴</span>
+                        <span><b>따로 보여드릴 때.</b> 손대지 않은 원본에서 새로 시작합니다.</span></div>
+                </div>
+                <p>앞 작업은 <b>최대 6장</b>까지 남습니다. 여러 눈썹 디자인을 해보셨다면
+                   그중 <b>마음에 드는 것 위에</b> 입술을 올리실 수 있습니다.</p>
+                <div class="tip">
+                    <span class="h">다 맞추셨으면</span>
+                    <span class="k">메뉴얼</span> &gt; <span class="k">💾 저장</span> 탭에서 저장하시면
+                    <b>눈썹과 입술이 함께 담긴 한 장</b>이 사진첩에 들어갑니다.
+                </div>
+            </div>
+
+            <div class="card chips" data-search="되돌리기 다시실행 조절 초기화 원본복원 전체 초기화 지우기">
+                <h3>되돌리는 단추 네 가지 — 지워지는 범위가 다릅니다</h3>
+                <div class="chiprow"><span class="c">되돌리기 / 다시실행</span><span>방금 한 조작 한 단계씩.</span></div>
+                <div class="chiprow"><span class="c">↺ 조절 초기화</span><span><b>눈썹</b> — 조절바 값만 처음으로.</span></div>
+                <div class="chiprow"><span class="c">↺ 원본복원</span><span><b>입술</b> — 인식 직후 선으로.</span></div>
+                <div class="chiprow"><span class="c">전체 초기화</span><span>처음 상태로. <b>저장한 결과물과 편집이 모두 지워집니다.</b></span></div>
+            </div>
+
+            <div class="tip" data-search="전체 초기화 남는 것 내 디자인 라이선스 손님">
+                <span class="h">전체 초기화를 눌러도 남는 것</span>
+                <b>등록해 두신 내 디자인과 라이선스는 지워지지 않습니다.</b>
+                손님이 바뀌어 처음부터 시작하실 때 앱을 껐다 켜지 말고 이 버튼을 쓰세요.
+            </div>
+        </section>
+
+        <section id="s-trouble" data-sec="문제가 생기면">
+            <h2>문제가 생기면</h2>
+
+            <div class="fig" data-shot="10-version" data-cap="버전 — 업데이트 내역 · 결제 규정 · 기기 진단"
+                 data-search="버전 새 버전 확인 업데이트 내역 결제 환불 규정 기기 진단 캡처"></div>
+
+            <div class="note" data-search="업데이트 내역 무엇이 바뀌었나 빌드">
+                <b>무엇이 바뀌었는지 궁금하시면</b> 버전 화면의 <span class="k">업데이트 내역</span>을 펼치세요.
+                판(Build)마다 언제 무엇이 바뀌었는지 최근 것부터 나옵니다.
+            </div>
+
+            <details class="qa" data-search="눈썹이 안 보임 입술이 안 보임 아무것도 안 그려짐 진단 캡처">
+                <summary>눈썹이나 입술이 사진 위에 보이지 않습니다</summary>
+                <div class="qa-body">
+                    <p>기기에 따라 얼굴 인식이 이상한 값을 내놓는 경우가 있습니다. 위 그림의
+                       <b>기기 진단</b>을 펼치고 <span class="k">다시 진단</span>을 누른 뒤,
+                       나온 내용을 <b>그대로 캡처해서 판매처로 보내주세요.</b></p>
+                    <p>같은 아이폰 · 갤럭시라도 기기마다 그래픽 처리가 다릅니다. 이 화면이 어느 단계에서 막혔는지
+                       알려주기 때문에, 보내주시면 그 기종에 맞춰 고칠 수 있습니다.</p>
+                </div>
+            </details>
+
+            <details class="qa" data-search="입술선 엉뚱 재추출 기본 입술선">
+                <summary>입술선이 엉뚱한 곳에 잡힙니다</summary>
+                <div class="qa-body">
+                    <p>칩 줄의 <span class="k">🔄 재추출</span>을 눌러 다시 인식시켜 보세요.
+                       그래도 안 되면 <b>시술 부위</b> 화면에서 <span class="k">기본 입술선으로 시작</span>을 켜고
+                       표준 입술선을 끌어서 맞추시면 됩니다.</p>
+                </div>
+            </details>
+
+            <details class="qa" data-search="얼굴 인식 실패 사진 다시 찍기 밝기">
+                <summary>얼굴 인식이 자꾸 실패합니다</summary>
+                <div class="qa-body">
+                    <p><b>정면 · 밝은 곳 · 눈썹을 가리지 않게</b> — 이 세 가지만 지키면 대부분 잡힙니다.
+                       촬영 화면의 격자와 타원에 맞춰 찍으시면 실패가 크게 줄어듭니다.
+                       위쪽 안내 띠가 초록이 될 때까지 따라 하시면 됩니다.</p>
+                </div>
+            </details>
+
+            <details class="qa" data-search="업데이트 안 됨 예전 버전 새로고침 최신">
+                <summary>새 버전이 나왔다는데 예전 화면 그대로입니다</summary>
+                <div class="qa-body">
+                    <p>PMUS 를 <b>완전히 닫았다가 다시 열어</b> 주세요. 첫 화면에서 저절로 새 판이 적용됩니다.
+                       버전 화면의 <span class="k">새 버전 확인</span>을 눌러도 됩니다.</p>
+                </div>
+            </details>
+
+            <details class="qa" data-search="내 디자인 미리보기 안 보임 종이 사진 추출 안 됨">
+                <summary>종이 그림을 올렸는데 눈썹이 안 뽑힙니다</summary>
+                <div class="qa-body">
+                    <p>사진에 <b>종이 가장자리 · 손 그림자 · 다른 글씨</b>가 크게 같이 찍히면 그쪽을 눈썹으로 착각할 수 있습니다.
+                       눈썹이 화면 가운데에 크게 오도록, 밝은 곳에서 위에서 똑바로 다시 찍어 주세요.</p>
+                </div>
+            </details>
+
+            <details class="qa" data-search="느려짐 버벅임 메모리 사진 많이 저장">
+                <summary>쓰다 보니 느려집니다</summary>
+                <div class="qa-body">
+                    <p>저장한 결과물이 쌓이면 그것만으로 폰의 메모리를 씁니다.
+                       <span class="k">전체 초기화</span>로 비워주세요. 앱을 껐다 켜실 필요가 없습니다.</p>
+                </div>
+            </details>
+
+            <details class="qa" data-search="폰 교체 기기 변경 라이선스 이전">
+                <summary>폰을 바꿨습니다</summary>
+                <div class="qa-body">
+                    <p>라이선스는 <b>기기마다</b> 발급됩니다. 새 폰에서 앱을 열고 <b>기기 코드</b>를 복사해
+                       판매처로 보내주시면 새 등록 키를 받으실 수 있습니다.</p>
+                </div>
+            </details>
+
+            <details class="qa" data-search="아이폰 아이패드 갤럭시 설치 홈 화면">
+                <summary>아이폰 · 아이패드에서도 쓸 수 있나요</summary>
+                <div class="qa-body">
+                    <p>네. PMUS 주소를 열면 나오는 <b>앱 설치 화면</b>대로 하시면 됩니다 — 갤럭시는 버튼 한 번, 아이폰 · 아이패드는 공유 → 홈 화면에 추가 → 추가.
+                       맨 위 <b>시작하기</b>의 설치 방법을 보세요.</p>
+                </div>
+            </details>
+
+            <details class="qa" data-search="앨범 갤러리 작업 선택 카메라 캠코더 파일 삼성 인터넷 크롬">
+                <summary>앨범에서 선택을 누르면 '작업 선택(카메라 · 캠코더 · 파일)' 이 떠요</summary>
+                <div class="qa-body">
+                    <p><b>삼성 인터넷으로 설치한 웹앱</b>에서 생기는 일입니다. 크롬으로 PMUS 주소를 열어 다시 설치하시면 갤러리가 바로 열립니다.
+                       크롬으로 옮기면 기기 코드가 바뀌므로 새 기기 코드를 판매처로 보내 등록 키를 다시 받으세요 (남은 기간은 그대로).
+                       당장은 창에서 <b>파일</b>을 누른 뒤 갤러리를 골라도 됩니다.</p>
+                    <p>아이폰 · 아이패드는 애플이 '사진 보관함 / 사진 찍기 / 파일 선택' 메뉴를 늘 먼저 띄웁니다. <b>사진 보관함</b>을 누르시면 됩니다.</p>
+                </div>
+            </details>
+        </section>
+
+        <div id="noresult" hidden>찾으시는 내용이 없습니다. 다른 낱말로 찾아보세요.</div>
+
+        <footer id="foot"></footer>
+    </main>
+</div>
+
+<script>const SHOT_DATA={build:"237",device:"Galaxy S24 Ultra 412×915",shots:[{name:"01k-kakao",w:824,h:1830,marks:[{label:"상호 · 성함 · 연락처",note:"체험을 시작할 때 상호 · 원장님 성함 · 연락처를 한 번 적습니다. 구매하시면 이 정보로 바로 등록 키를 발급해 드립니다.",x:74,y:507,w:676,h:98},{label:"담당 엠버서더",note:"소개해 주신 엠버서더 원장님을 고릅니다. 따로 없으면 맨 아래 「엠버서더 없음」을 고르세요. 엠버서더가 보낸 링크로 들어오면 미리 골라져 있습니다.",x:74,y:1131,w:676,h:139},{label:"어디서 보고 오셨나요?",note:"PMUS 를 알게 된 곳을 눌러 고릅니다. 여러 개 골라도 됩니다.",x:74,y:1290,w:676,h:365}]},{name:"01a-trial",w:824,h:1830,marks:[{label:"체험 끝나는 날",note:"처음 연 때부터 30일입니다. 그동안 모든 기능을 쓰실 수 있습니다.",x:186,y:787,w:221,h:32},{label:"결제 · 환불 규정",note:"30일 뒤 버전 선택 · 환불 규정이 있습니다. 버전 화면에서도 다시 볼 수 있습니다.",x:86,y:1044,w:318,h:76},{label:"시작하기",note:"누르면 바로 사진 넣는 화면으로 갑니다.",x:420,y:1044,w:318,h:76}]},{name:"01c-policy",w:824,h:1830,marks:[{label:"결제 · 환불 규정",note:"30일 무료 이용, 구매 후 환불, 유료 이용권 중도 해지 계산, 문의처가 모두 여기 있습니다.",x:86,y:170,w:652,h:1420},{label:"닫기",note:"읽은 뒤 닫습니다.",x:86,y:1590,w:652,h:70}]},{name:"01-license",w:824,h:1830,marks:[{label:"무료 기간이 끝났습니다",note:"30일 무료 체험이 끝나면 이 화면으로 바뀝니다. 등록 키를 받으셨다면 여기에 넣습니다.",x:74,y:593,w:676,h:42},{label:"기기 코드",note:"이 코드를 판매처로 보내면 등록 키를 받습니다. 기기마다 다릅니다.",x:209,y:905,w:386,h:38},{label:"복사",note:"눌러서 복사한 뒤 카톡으로 붙여넣어 보내세요.",x:615,y:889,w:105,h:70},{label:"등록 키 넣는 칸",note:"받은 키를 그대로 붙여넣습니다.",x:74,y:1280,w:676,h:201},{label:"등록하기",note:"누르면 바로 쓸 수 있습니다.",x:74,y:1517,w:676,h:90}]},{name:"02-photo-empty",w:824,h:1830,marks:[{label:"버전",note:"새 버전 확인과 기기 진단이 여기 있습니다.",x:546,y:35,w:88,h:54},{label:"카메라로 촬영",note:"격자와 얼굴 타원이 있는 촬영 화면이 열립니다.",x:78,y:558,w:668,h:90},{label:"앨범에서 선택",note:"이미 찍어 둔 사진을 고릅니다.",x:78,y:666,w:668,h:90}]},{name:"02b-camera",w:824,h:1830,marks:[{label:"앞/뒤 전환",note:"전면 카메라와 후면 카메라를 바꿉니다.",x:535,y:20,w:153,h:70},{label:"촬영",note:"눌러서 직접 찍습니다. 기울어진 사진은 수평을 자동으로 맞춥니다.",x:344,y:1658,w:136,h:136},{label:"닫기",note:"찍지 않고 나갑니다.",x:705,y:20,w:95,h:70}]},{name:"03-photo-loaded",w:824,h:1830,marks:[{label:"얼굴 인식 완료",note:"초록색으로 바뀌면 준비 끝입니다. 빨간색이면 사진을 다시 찍어 주세요.",x:584,y:802,w:174,h:48},{label:"사진 크기",note:"너무 작으면 결과가 거칠어집니다.",x:66,y:811,w:136,h:30},{label:"다른 사진 선택",note:"마음에 안 들면 여기서 바꿉니다.",x:62,y:874,w:207,h:70}]},{name:"04-mode",w:824,h:1830,marks:[{label:"눈썹",note:"눈썹 시술을 볼 때.",x:50,y:930,w:354,h:78},{label:"입술",note:"입술 시술을 볼 때. 눈썹을 먼저 하고 넘어와도 사진은 그대로 쓰입니다.",x:420,y:930,w:354,h:78},{label:"퀵",note:"고객님 앞에서 바로 조절할 때. 자주 쓰는 값만 크게 나옵니다.",x:36,y:1154,w:368,h:115},{label:"메뉴얼",note:"디자인을 고르고 세부까지 맞출 때.",x:420,y:1154,w:368,h:115},{label:"아이라인 · 헤어라인 (준비 중)",note:"곧 추가될 시뮬레이터입니다. 완성되면 업데이트로 바로 열립니다.",x:50,y:1024,w:354,h:96}]},{name:"05-brow-designs",w:824,h:1830,marks:[{label:"디자인 탭",note:"자연결 · 그라데이션 · 콤보(각 일자 · 세미아치 · 아치), 남성, 내 디자인. 탭을 고르고 디자인을 누르면 바로 편집 화면으로 넘어갑니다.",x:36,y:1589,w:752,h:204}]},{name:"11-design-add",w:824,h:1830,marks:[{label:"종이 배경이 지워진 모습",note:"종이에 그린 눈썹을 찍어 올리면 종이를 지우고 눈썹만 남깁니다. 배경이 투명한 PNG 도 그대로 됩니다.",x:108,y:478,w:608,h:195},{label:"디자인 이름",note:"나중에 목록에서 알아보실 이름. 예) 원장님 시그니처 아치",x:86,y:1149,w:652,h:89},{label:"좌우 뒤집기",note:"올린 그림이 오른쪽 눈썹이면 눌러서 왼쪽으로 뒤집습니다.",x:86,y:1283,w:652,h:70},{label:"등록",note:"누르면 [내 디자인] 탭에 들어가고 바로 쓰실 수 있습니다.",x:420,y:1369,w:318,h:70}]},{name:"11b-design-applied",w:824,h:1830,marks:[{label:"내 디자인이 얼굴 위에",note:"종이에 그린 왼쪽 눈썹이 양쪽에 얹혔습니다. 오른쪽은 자동으로 좌우를 뒤집어 만듭니다.",x:0,y:282,w:824,h:1548}]},{name:"11c-design-mine",w:824,h:1830,marks:[{label:"디자인 탭 (인덱스)",note:"자연결 · 그라데이션 · 콤보 · 남성 · 내 디자인. 탭을 누르면 그 묶음만 보입니다.",x:36,y:1349,w:752,h:72},{label:"등록한 내 디자인",note:"누르면 바로 편집 화면으로 넘어갑니다. 오른쪽 위 × 로 지울 수 있습니다.",x:62,y:1447,w:221,h:152}]},{name:"06-brow-manual",w:824,h:1830,marks:[{label:"시술 전 · 예상 디자인 · 비교",note:"고객님께 보여드릴 때 이 셋을 오갑니다. 비교를 쓰시려면 결과를 먼저 저장하셔야 합니다 — 메뉴얼 > 💾 저장 탭 > 결과 저장.",x:24,y:100,w:104,h:58},{label:"이동 대상 칩",note:"함께 · 자동 · 왼쪽 · 오른쪽 — 어느 눈썹을 움직일지 고릅니다. 맨 끝은 조절 초기화.",x:0,y:182,w:824,h:100},{label:"메뉴얼 탭 6개",note:"형태 · 색상 · 좌우 · 가이드 · 사진 · 저장.",x:0,y:1338,w:824,h:139}]},{name:"12-brow-color",w:824,h:1830,marks:[{label:"색상 프리셋",note:"기본 여섯 가지와 맨 아래 사용자 선택이 있습니다.",x:54,y:1717,w:297,h:84},{label:"임의 색상 선택",note:"누르면 색을 직접 집는 판이 열립니다. 쓰시는 색소에 맞춰 정확히 맞추실 때.",x:451,y:1579,w:247,h:69},{label:"지금 색과 값",note:"고른 색과 그 값(HEX·RGB)이 바로 보입니다. 같은 색을 다음에 다시 쓰실 때 적어두세요.",x:397,y:1698,w:72,h:72}]},{name:"07h-brow-map",w:824,h:1830,marks:[{label:"🧭 얼굴 기준 브로우 매핑",note:"켜면 콧방울에서 앞머리 · 눈썹산 · 꼬리 세 줄과 수평선이 사진 위에 그려집니다.",x:74,y:1501,w:40,h:40},{label:"디자인 잠깐 숨기기",note:"눈썹을 얹기 전 맨얼굴 위에서 자리를 먼저 잡아 볼 때.",x:78,y:1565,w:40,h:40}]},{name:"13-save",w:824,h:1830,marks:[{label:"💾 저장 탭",note:"메뉴얼 탭 맨 오른쪽입니다. 저장과 히스토리가 모두 여기 있습니다.",x:707,y:1346,w:101,h:113},{label:"변형된 예상 디자인 고화질 저장 (PNG)",note:"지금 화면 그대로 폰 사진첩에 들어갑니다. 평소에 쓰시는 저장은 이것입니다.",x:24,y:1673,w:776,h:86},{label:"Before / After 2분할 비교 저장 (PNG)",note:"시술 전과 예상 디자인을 한 장에 나란히 담아 저장합니다. 고객님께 보내드릴 때 좋습니다.",x:24,y:1783,w:776,h:86}]},{name:"13b-history",w:824,h:1830,marks:[{label:"몇 장 저장했는지",note:"이번 상담에서 저장한 장수입니다. 여러 디자인을 저장해 두고 골라 보여드리세요.",x:538,y:1531,w:157,h:52},{label:"전체 비우기",note:"손님이 바뀔 때 히스토리만 비웁니다. 사진첩에 저장한 것은 그대로 남습니다.",x:76,y:1600,w:220,h:80}]},{name:"14-compare",w:824,h:1830,marks:[{label:"시술 전 · 예상 디자인 · 비교",note:"고객님께 보여드릴 때 이 셋을 오갑니다. 비교를 누르면 한 화면에서 나눠 보입니다.",x:16,y:92,w:421,h:74},{label:"가운데 선을 끌어서",note:"선을 좌우로 끌면 왼쪽은 시술 전, 오른쪽은 예상 디자인이 됩니다. 고객님이 직접 끌어보시게 하면 반응이 좋습니다.",x:0,y:282,w:824,h:1548}]},{name:"07-brow-quick",w:824,h:1830,marks:[{label:"디자인 넘겨 고르기",note:"좌우로 밀어서 바꿉니다. 설정 화면까지 되돌아가지 않아도 됩니다.",x:42,y:1514,w:668,h:147},{label:"대표 색상 4종",note:"현장에서 자주 쓰는 넷만. 나머지는 메뉴얼 색상 탭에 있습니다.",x:24,y:1741,w:704,h:132}]},{name:"07c-brow-natfade",w:824,h:1830,marks:[{label:"기존 눈썹 진하기",note:"100 은 사진 그대로, 0 은 원래 눈썹 자리에 피부만 보입니다. 눈썹이 진한 고객님은 먼저 낮추세요.",x:24,y:1600,w:704,h:60},{label:"원래 눈썹이 흐려진 모습",note:"그 위에 고른 디자인만 또렷하게 보여 차이를 설명하기 쉽습니다.",x:0,y:282,w:824,h:1548}]},{name:"07f-brow-heal",w:824,h:1830,marks:[{label:"🩹 기존 눈썹 잔흔 지우기",note:"누르면 노랗게 켜집니다. 켜 둔 동안은 눈썹이 끌리지 않고, 문지른 자리가 주변 피부로 메워집니다. 다 하면 한 번 더 눌러 끕니다.",x:24,y:1544,w:704,h:83},{label:"남은 자국을 문지르기",note:"기존 눈썹 진하기를 낮춰도 남는 회색 그림자 · 털 자국 위를 손가락으로 문지릅니다. '시술 전' 사진은 원본 그대로입니다.",x:0,y:282,w:824,h:1548}]},{name:"07b-brow-shape",w:824,h:1830,marks:[{label:"↔️ 길이",note:"꼬리 쪽으로 길게 / 짧게.",x:24,y:1430,w:704,h:60},{label:"↕️ 눈썹 두께",note:"위아래 굵기.",x:24,y:1618,w:704,h:60}]},{name:"07d-brow-peak",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 위치",note:"앞머리와 꼬리는 그대로 두고 눈썹산만 앞(앞머리 쪽) · 뒤(꼬리 쪽)로 옮깁니다.",x:24,y:1406,w:704,h:60},{label:"눈동자 끝 · 눈꼬리 기준선",note:"조절바를 움직이는 동안 기준선과 지금 산 자리(금색 점)가 잠깐 보입니다.",x:0,y:282,w:824,h:1548}]},{name:"07g-brow-arch",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 두께",note:"앞머리 · 아랫선은 그대로, 앞머리에서 산까지 윗선 경사만 올라가며 두꺼워집니다.",x:24,y:1430,w:704,h:60},{label:"🔺 눈썹산 각진 정도",note:"왼쪽 둥글게 · 오른쪽 각지게.",x:24,y:1658,w:704,h:60}]},{name:"07e-brow-side",w:824,h:1830,marks:[{label:"왼쪽 (또는 오른쪽)",note:"누르면 조절바가 그쪽 눈썹만 바꿉니다. 짝짝이 눈썹을 맞출 때 씁니다.",x:278,y:196,w:121,h:70},{label:"지금 한쪽만 조절 중",note:"이 안내가 보이는 동안은 한쪽만 바뀝니다. [함께] 를 누르면 다시 양쪽을 같이 바꿉니다.",x:20,y:1338,w:784,h:74}]},{name:"15-carry",w:824,h:1830,marks:[{label:"이어서 편집합니다",note:"앞서 한 작업이 있을 때만 나옵니다. 어느 사진 위에서 이어갈지 고르라는 안내입니다.",x:36,y:1012,w:752,h:71},{label:"밑그림 고르기",note:"앞 작업이 얹힌 사진과 맨얼굴 중에서 고릅니다. 둘 다 보여드리려면 앞 작업이 얹힌 쪽을 고르세요.",x:36,y:1099,w:752,h:220},{label:"이 사진으로 편집하기",note:"고른 사진 위에서 다음 부위를 시작합니다.",x:36,y:1339,w:752,h:96}]},{name:"16-both",w:824,h:1830,marks:[{label:"눈썹과 입술이 한 화면에",note:"앞서 맞춘 눈썹 위에 입술이 얹혔습니다. 이 상태로 저장하면 한 장에 둘 다 담깁니다.",x:80,y:363,w:664,h:829}]},{name:"08-lip-quick",w:824,h:1830,marks:[{label:"시술선",note:"예정선을 켜고 끕니다. 고객님께 보여드릴 땐 꺼야 결과만 깔끔합니다.",x:258,y:196,w:193,h:63},{label:"틴트 채움",note:"선 안쪽에 색을 채울지 정합니다.",x:461,y:196,w:216,h:63},{label:"재추출",note:"입술선이 어긋났을 때 다시 인식시킵니다.",x:380,y:269,w:131,h:63},{label:"원본복원",note:"인식 직후 선으로 되돌립니다.",x:521,y:269,w:151,h:63}]},{name:"09-lip-manual",w:824,h:1830,marks:[{label:"메뉴얼 탭 4개",note:"윗입술 · 아랫입술 · 색상 · 저장.",x:0,y:1338,w:824,h:139},{label:"윗입술 조절",note:"상하 · 좌우 · 가로 길이감 · 전체 두께 순으로 맞추면 수월합니다.",x:36,y:1732,w:680,h:60}]},{name:"04b-standard-lip",w:824,h:1830,marks:[{label:"기본 입술선으로 시작",note:"입술 인식이 안 되는 기기에서 켜세요. 표준 입술선을 얼굴 위에 놓고 끌어서 맞춥니다. 한 번 켜두면 계속 유지됩니다.",x:36,y:1426,w:752,h:200},{label:"메뉴얼을 골랐을 때만",note:"입술 + 메뉴얼 을 고르셔야 이 선택이 나타납니다. 퀵에는 없습니다.",x:420,y:1287,w:368,h:115}]},{name:"10-version",w:824,h:1830,marks:[{label:"현재 버전",note:"지금 깔린 판 번호입니다.",x:493,y:509,w:217,h:38},{label:"새 버전 확인",note:"올라온 판이 있는지 봅니다. 있으면 받아서 설치 버튼이 나타납니다.",x:86,y:701,w:652,h:70},{label:"결제 · 환불 규정",note:"언제든 다시 읽어 보실 수 있습니다.",x:86,y:1087,w:652,h:96},{label:"업데이트 내역",note:"펼치면 판마다 언제 무엇이 바뀌었는지 나옵니다.",x:86,y:1195,w:652,h:62},{label:"기기 진단",note:"눈썹이나 입술이 안 보일 때 펼쳐서 캡처해 보내주세요.",x:86,y:1269,w:652,h:62}]}],langs:{en:{shots:[{name:"01k-kakao",w:824,h:1830,marks:[{label:"상호 · 성함 · 연락처",note:"체험을 시작할 때 상호 · 원장님 성함 · 연락처를 한 번 적습니다. 구매하시면 이 정보로 바로 등록 키를 발급해 드립니다.",x:74,y:507,w:676,h:98},{label:"담당 엠버서더",note:"소개해 주신 엠버서더 원장님을 고릅니다. 따로 없으면 맨 아래 「엠버서더 없음」을 고르세요. 엠버서더가 보낸 링크로 들어오면 미리 골라져 있습니다.",x:74,y:1131,w:676,h:139},{label:"어디서 보고 오셨나요?",note:"PMUS 를 알게 된 곳을 눌러 고릅니다. 여러 개 골라도 됩니다.",x:74,y:1290,w:676,h:489}]},{name:"01a-trial",w:824,h:1830,marks:[{label:"체험 끝나는 날",note:"처음 연 때부터 30일입니다. 그동안 모든 기능을 쓰실 수 있습니다.",x:264,y:775,w:218,h:32},{label:"결제 · 환불 규정",note:"30일 뒤 버전 선택 · 환불 규정이 있습니다. 버전 화면에서도 다시 볼 수 있습니다.",x:86,y:1032,w:318,h:100},{label:"시작하기",note:"누르면 바로 사진 넣는 화면으로 갑니다.",x:420,y:1032,w:318,h:100}]},{name:"01c-policy",w:824,h:1830,marks:[{label:"결제 · 환불 규정",note:"30일 무료 이용, 구매 후 환불, 유료 이용권 중도 해지 계산, 문의처가 모두 여기 있습니다.",x:86,y:170,w:652,h:1420},{label:"닫기",note:"읽은 뒤 닫습니다.",x:86,y:1590,w:652,h:70}]},{name:"01-license",w:824,h:1830,marks:[{label:"무료 기간이 끝났습니다",note:"30일 무료 체험이 끝나면 이 화면으로 바뀝니다. 등록 키를 받으셨다면 여기에 넣습니다.",x:74,y:593,w:676,h:42},{label:"기기 코드",note:"이 코드를 판매처로 보내면 등록 키를 받습니다. 기기마다 다릅니다.",x:257,y:1033,w:320,h:38},{label:"복사",note:"눌러서 복사한 뒤 카톡으로 붙여넣어 보내세요.",x:597,y:1017,w:123,h:70},{label:"등록 키 넣는 칸",note:"받은 키를 그대로 붙여넣습니다.",x:74,y:1408,w:676,h:201},{label:"등록하기",note:"누르면 바로 쓸 수 있습니다.",x:74,y:1645,w:676,h:90}]},{name:"02-photo-empty",w:824,h:1830,marks:[{label:"버전",note:"새 버전 확인과 기기 진단이 여기 있습니다.",x:496,y:35,w:124,h:54},{label:"카메라로 촬영",note:"격자와 얼굴 타원이 있는 촬영 화면이 열립니다.",x:78,y:558,w:668,h:90},{label:"앨범에서 선택",note:"이미 찍어 둔 사진을 고릅니다.",x:78,y:666,w:668,h:90}]},{name:"02b-camera",w:824,h:1830,marks:[{label:"앞/뒤 전환",note:"전면 카메라와 후면 카메라를 바꿉니다.",x:402,y:20,w:263,h:70},{label:"촬영",note:"눌러서 직접 찍습니다. 기울어진 사진은 수평을 자동으로 맞춥니다.",x:344,y:1658,w:136,h:136},{label:"닫기",note:"찍지 않고 나갑니다.",x:681,y:20,w:119,h:70}]},{name:"03-photo-loaded",w:824,h:1830,marks:[{label:"얼굴 인식 완료",note:"초록색으로 바뀌면 준비 끝입니다. 빨간색이면 사진을 다시 찍어 주세요.",x:561,y:802,w:197,h:48},{label:"사진 크기",note:"너무 작으면 결과가 거칠어집니다.",x:66,y:811,w:136,h:30},{label:"다른 사진 선택",note:"마음에 안 들면 여기서 바꿉니다.",x:62,y:874,w:329,h:70}]},{name:"04-mode",w:824,h:1830,marks:[{label:"눈썹",note:"눈썹 시술을 볼 때.",x:50,y:930,w:354,h:78},{label:"입술",note:"입술 시술을 볼 때. 눈썹을 먼저 하고 넘어와도 사진은 그대로 쓰입니다.",x:420,y:930,w:354,h:78},{label:"퀵",note:"고객님 앞에서 바로 조절할 때. 자주 쓰는 값만 크게 나옵니다.",x:36,y:1154,w:368,h:115},{label:"메뉴얼",note:"디자인을 고르고 세부까지 맞출 때.",x:420,y:1154,w:368,h:115},{label:"아이라인 · 헤어라인 (준비 중)",note:"곧 추가될 시뮬레이터입니다. 완성되면 업데이트로 바로 열립니다.",x:50,y:1024,w:354,h:96}]},{name:"05-brow-designs",w:824,h:1830,marks:[{label:"디자인 탭",note:"자연결 · 그라데이션 · 콤보(각 일자 · 세미아치 · 아치), 남성, 내 디자인. 탭을 고르고 디자인을 누르면 바로 편집 화면으로 넘어갑니다.",x:36,y:1589,w:752,h:204}]},{name:"11-design-add",w:824,h:1830,marks:[{label:"종이 배경이 지워진 모습",note:"종이에 그린 눈썹을 찍어 올리면 종이를 지우고 눈썹만 남깁니다. 배경이 투명한 PNG 도 그대로 됩니다.",x:108,y:458,w:608,h:195},{label:"디자인 이름",note:"나중에 목록에서 알아보실 이름. 예) 원장님 시그니처 아치",x:86,y:1169,w:652,h:89},{label:"좌우 뒤집기",note:"올린 그림이 오른쪽 눈썹이면 눌러서 왼쪽으로 뒤집습니다.",x:86,y:1302,w:652,h:70},{label:"등록",note:"누르면 [내 디자인] 탭에 들어가고 바로 쓰실 수 있습니다.",x:420,y:1388,w:318,h:70}]},{name:"11b-design-applied",w:824,h:1830,marks:[{label:"내 디자인이 얼굴 위에",note:"종이에 그린 왼쪽 눈썹이 양쪽에 얹혔습니다. 오른쪽은 자동으로 좌우를 뒤집어 만듭니다.",x:0,y:333,w:824,h:1497}]},{name:"11c-design-mine",w:824,h:1830,marks:[{label:"디자인 탭 (인덱스)",note:"자연결 · 그라데이션 · 콤보 · 남성 · 내 디자인. 탭을 누르면 그 묶음만 보입니다.",x:36,y:1349,w:752,h:72},{label:"등록한 내 디자인",note:"누르면 바로 편집 화면으로 넘어갑니다. 오른쪽 위 × 로 지울 수 있습니다.",x:62,y:1447,w:221,h:152}]},{name:"06-brow-manual",w:824,h:1830,marks:[{label:"시술 전 · 예상 디자인 · 비교",note:"고객님께 보여드릴 때 이 셋을 오갑니다. 비교를 쓰시려면 결과를 먼저 저장하셔야 합니다 — 메뉴얼 > 💾 저장 탭 > 결과 저장.",x:24,y:99,w:93,h:50},{label:"이동 대상 칩",note:"함께 · 자동 · 왼쪽 · 오른쪽 — 어느 눈썹을 움직일지 고릅니다. 맨 끝은 조절 초기화.",x:0,y:172,w:824,h:161},{label:"메뉴얼 탭 6개",note:"형태 · 색상 · 좌우 · 가이드 · 사진 · 저장.",x:0,y:1338,w:824,h:139}]},{name:"12-brow-color",w:824,h:1830,marks:[{label:"색상 프리셋",note:"기본 여섯 가지와 맨 아래 사용자 선택이 있습니다.",x:54,y:1717,w:297,h:84},{label:"임의 색상 선택",note:"누르면 색을 직접 집는 판이 열립니다. 쓰시는 색소에 맞춰 정확히 맞추실 때.",x:426,y:1579,w:272,h:69},{label:"지금 색과 값",note:"고른 색과 그 값(HEX·RGB)이 바로 보입니다. 같은 색을 다음에 다시 쓰실 때 적어두세요.",x:397,y:1698,w:72,h:72}]},{name:"07h-brow-map",w:824,h:1830,marks:[{label:"🧭 얼굴 기준 브로우 매핑",note:"켜면 콧방울에서 앞머리 · 눈썹산 · 꼬리 세 줄과 수평선이 사진 위에 그려집니다.",x:74,y:1501,w:40,h:40},{label:"디자인 잠깐 숨기기",note:"눈썹을 얹기 전 맨얼굴 위에서 자리를 먼저 잡아 볼 때.",x:78,y:1565,w:40,h:40}]},{name:"13-save",w:824,h:1830,marks:[{label:"💾 저장 탭",note:"메뉴얼 탭 맨 오른쪽입니다. 저장과 히스토리가 모두 여기 있습니다.",x:730,y:1346,w:93,h:113},{label:"변형된 예상 디자인 고화질 저장 (PNG)",note:"지금 화면 그대로 폰 사진첩에 들어갑니다. 평소에 쓰시는 저장은 이것입니다.",x:24,y:1673,w:776,h:84},{label:"Before / After 2분할 비교 저장 (PNG)",note:"시술 전과 예상 디자인을 한 장에 나란히 담아 저장합니다. 고객님께 보내드릴 때 좋습니다.",x:24,y:1781,w:776,h:84}]},{name:"13b-history",w:824,h:1830,marks:[{label:"몇 장 저장했는지",note:"이번 상담에서 저장한 장수입니다. 여러 디자인을 저장해 두고 골라 보여드리세요.",x:76,y:1596,w:139,h:52},{label:"전체 비우기",note:"손님이 바뀔 때 히스토리만 비웁니다. 사진첩에 저장한 것은 그대로 남습니다.",x:76,y:1664,w:196,h:80}]},{name:"14-compare",w:824,h:1830,marks:[{label:"시술 전 · 예상 디자인 · 비교",note:"고객님께 보여드릴 때 이 셋을 오갑니다. 비교를 누르면 한 화면에서 나눠 보입니다.",x:16,y:92,w:523,h:64},{label:"가운데 선을 끌어서",note:"선을 좌우로 끌면 왼쪽은 시술 전, 오른쪽은 예상 디자인이 됩니다. 고객님이 직접 끌어보시게 하면 반응이 좋습니다.",x:0,y:333,w:824,h:1497}]},{name:"07-brow-quick",w:824,h:1830,marks:[{label:"디자인 넘겨 고르기",note:"좌우로 밀어서 바꿉니다. 설정 화면까지 되돌아가지 않아도 됩니다.",x:42,y:1514,w:668,h:147},{label:"대표 색상 4종",note:"현장에서 자주 쓰는 넷만. 나머지는 메뉴얼 색상 탭에 있습니다.",x:24,y:1741,w:704,h:132}]},{name:"07c-brow-natfade",w:824,h:1830,marks:[{label:"기존 눈썹 진하기",note:"100 은 사진 그대로, 0 은 원래 눈썹 자리에 피부만 보입니다. 눈썹이 진한 고객님은 먼저 낮추세요.",x:24,y:1619,w:704,h:60},{label:"원래 눈썹이 흐려진 모습",note:"그 위에 고른 디자인만 또렷하게 보여 차이를 설명하기 쉽습니다.",x:0,y:333,w:824,h:1497}]},{name:"07f-brow-heal",w:824,h:1830,marks:[{label:"🩹 기존 눈썹 잔흔 지우기",note:"누르면 노랗게 켜집니다. 켜 둔 동안은 눈썹이 끌리지 않고, 문지른 자리가 주변 피부로 메워집니다. 다 하면 한 번 더 눌러 끕니다.",x:24,y:1543,w:704,h:83},{label:"남은 자국을 문지르기",note:"기존 눈썹 진하기를 낮춰도 남는 회색 그림자 · 털 자국 위를 손가락으로 문지릅니다. '시술 전' 사진은 원본 그대로입니다.",x:0,y:333,w:824,h:1497}]},{name:"07b-brow-shape",w:824,h:1830,marks:[{label:"↔️ 길이",note:"꼬리 쪽으로 길게 / 짧게.",x:24,y:1429,w:704,h:60},{label:"↕️ 눈썹 두께",note:"위아래 굵기.",x:24,y:1627,w:704,h:60}]},{name:"07d-brow-peak",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 위치",note:"앞머리와 꼬리는 그대로 두고 눈썹산만 앞(앞머리 쪽) · 뒤(꼬리 쪽)로 옮깁니다.",x:24,y:1405,w:704,h:60},{label:"눈동자 끝 · 눈꼬리 기준선",note:"조절바를 움직이는 동안 기준선과 지금 산 자리(금색 점)가 잠깐 보입니다.",x:0,y:333,w:824,h:1497}]},{name:"07g-brow-arch",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 두께",note:"앞머리 · 아랫선은 그대로, 앞머리에서 산까지 윗선 경사만 올라가며 두꺼워집니다.",x:24,y:1439,w:704,h:60},{label:"🔺 눈썹산 각진 정도",note:"왼쪽 둥글게 · 오른쪽 각지게.",x:24,y:1706,w:704,h:60}]},{name:"07e-brow-side",w:824,h:1830,marks:[{label:"왼쪽 (또는 오른쪽)",note:"누르면 조절바가 그쪽 눈썹만 바꿉니다. 짝짝이 눈썹을 맞출 때 씁니다.",x:317,y:186,w:119,h:63},{label:"지금 한쪽만 조절 중",note:"이 안내가 보이는 동안은 한쪽만 바뀝니다. [함께] 를 누르면 다시 양쪽을 같이 바꿉니다.",x:20,y:1338,w:784,h:109}]},{name:"15-carry",w:824,h:1830,marks:[{label:"이어서 편집합니다",note:"앞서 한 작업이 있을 때만 나옵니다. 어느 사진 위에서 이어갈지 고르라는 안내입니다.",x:36,y:956,w:752,h:71},{label:"밑그림 고르기",note:"앞 작업이 얹힌 사진과 맨얼굴 중에서 고릅니다. 둘 다 보여드리려면 앞 작업이 얹힌 쪽을 고르세요.",x:36,y:1043,w:752,h:247},{label:"이 사진으로 편집하기",note:"고른 사진 위에서 다음 부위를 시작합니다.",x:36,y:1309,w:752,h:96}]},{name:"16-both",w:824,h:1830,marks:[{label:"눈썹과 입술이 한 화면에",note:"앞서 맞춘 눈썹 위에 입술이 얹혔습니다. 이 상태로 저장하면 한 장에 둘 다 담깁니다.",x:107,y:430,w:611,h:762}]},{name:"08-lip-quick",w:824,h:1830,marks:[{label:"시술선",note:"예정선을 켜고 끕니다. 고객님께 보여드릴 땐 꺼야 결과만 깔끔합니다.",x:323,y:194,w:294,h:63},{label:"틴트 채움",note:"선 안쪽에 색을 채울지 정합니다.",x:16,y:267,w:214,h:58},{label:"재추출",note:"입술선이 어긋났을 때 다시 인식시킵니다.",x:16,y:335,w:176,h:63},{label:"원본복원",note:"인식 직후 선으로 되돌립니다.",x:202,y:335,w:234,h:63}]},{name:"09-lip-manual",w:824,h:1830,marks:[{label:"메뉴얼 탭 4개",note:"윗입술 · 아랫입술 · 색상 · 저장.",x:0,y:1338,w:824,h:139},{label:"윗입술 조절",note:"상하 · 좌우 · 가로 길이감 · 전체 두께 순으로 맞추면 수월합니다.",x:36,y:1742,w:680,h:60}]},{name:"04b-standard-lip",w:824,h:1830,marks:[{label:"기본 입술선으로 시작",note:"입술 인식이 안 되는 기기에서 켜세요. 표준 입술선을 얼굴 위에 놓고 끌어서 맞춥니다. 한 번 켜두면 계속 유지됩니다.",x:36,y:1396,w:752,h:230},{label:"메뉴얼을 골랐을 때만",note:"입술 + 메뉴얼 을 고르셔야 이 선택이 나타납니다. 퀵에는 없습니다.",x:420,y:1257,w:368,h:115}]},{name:"10-version",w:824,h:1830,marks:[{label:"현재 버전",note:"지금 깔린 판 번호입니다.",x:416,y:509,w:294,h:38},{label:"새 버전 확인",note:"올라온 판이 있는지 봅니다. 있으면 받아서 설치 버튼이 나타납니다.",x:86,y:701,w:652,h:70},{label:"결제 · 환불 규정",note:"언제든 다시 읽어 보실 수 있습니다.",x:86,y:1087,w:652,h:96},{label:"업데이트 내역",note:"펼치면 판마다 언제 무엇이 바뀌었는지 나옵니다.",x:86,y:1195,w:652,h:62},{label:"기기 진단",note:"눈썹이나 입술이 안 보일 때 펼쳐서 캡처해 보내주세요.",x:86,y:1269,w:652,h:62}]}]},ja:{shots:[{name:"01k-kakao",w:824,h:1830,marks:[{label:"상호 · 성함 · 연락처",note:"체험을 시작할 때 상호 · 원장님 성함 · 연락처를 한 번 적습니다. 구매하시면 이 정보로 바로 등록 키를 발급해 드립니다.",x:74,y:523,w:676,h:98},{label:"담당 엠버서더",note:"소개해 주신 엠버서더 원장님을 고릅니다. 따로 없으면 맨 아래 「엠버서더 없음」을 고르세요. 엠버서더가 보낸 링크로 들어오면 미리 골라져 있습니다.",x:74,y:1147,w:676,h:139},{label:"어디서 보고 오셨나요?",note:"PMUS 를 알게 된 곳을 눌러 고릅니다. 여러 개 골라도 됩니다.",x:74,y:1306,w:676,h:445}]},{name:"01a-trial",w:824,h:1830,marks:[{label:"체험 끝나는 날",note:"처음 연 때부터 30일입니다. 그동안 모든 기능을 쓰실 수 있습니다.",x:197,y:770,w:180,h:32},{label:"결제 · 환불 규정",note:"30일 뒤 버전 선택 · 환불 규정이 있습니다. 버전 화면에서도 다시 볼 수 있습니다.",x:86,y:1027,w:318,h:116},{label:"시작하기",note:"누르면 바로 사진 넣는 화면으로 갑니다.",x:420,y:1027,w:318,h:116}]},{name:"01c-policy",w:824,h:1830,marks:[{label:"결제 · 환불 규정",note:"30일 무료 이용, 구매 후 환불, 유료 이용권 중도 해지 계산, 문의처가 모두 여기 있습니다.",x:86,y:170,w:652,h:1416},{label:"닫기",note:"읽은 뒤 닫습니다.",x:86,y:1586,w:652,h:74}]},{name:"01-license",w:824,h:1830,marks:[{label:"무료 기간이 끝났습니다",note:"30일 무료 체험이 끝나면 이 화면으로 바뀝니다. 등록 키를 받으셨다면 여기에 넣습니다.",x:74,y:593,w:676,h:48},{label:"기기 코드",note:"이 코드를 판매처로 보내면 등록 키를 받습니다. 기기마다 다릅니다.",x:235,y:996,w:332,h:38},{label:"복사",note:"눌러서 복사한 뒤 카톡으로 붙여넣어 보내세요.",x:587,y:980,w:133,h:70},{label:"등록 키 넣는 칸",note:"받은 키를 그대로 붙여넣습니다.",x:74,y:1394,w:676,h:201},{label:"등록하기",note:"누르면 바로 쓸 수 있습니다.",x:74,y:1630,w:676,h:102}]},{name:"02-photo-empty",w:824,h:1830,marks:[{label:"버전",note:"새 버전 확인과 기기 진단이 여기 있습니다.",x:441,y:35,w:164,h:54},{label:"카메라로 촬영",note:"격자와 얼굴 타원이 있는 촬영 화면이 열립니다.",x:78,y:574,w:668,h:96},{label:"앨범에서 선택",note:"이미 찍어 둔 사진을 고릅니다.",x:78,y:688,w:668,h:102}]},{name:"02b-camera",w:824,h:1830,marks:[{label:"앞/뒤 전환",note:"전면 카메라와 후면 카메라를 바꿉니다.",x:446,y:20,w:214,h:74},{label:"촬영",note:"눌러서 직접 찍습니다. 기울어진 사진은 수평을 자동으로 맞춥니다.",x:344,y:1658,w:136,h:136},{label:"닫기",note:"찍지 않고 나갑니다.",x:676,y:20,w:124,h:74}]},{name:"03-photo-loaded",w:824,h:1830,marks:[{label:"얼굴 인식 완료",note:"초록색으로 바뀌면 준비 끝입니다. 빨간색이면 사진을 다시 찍어 주세요.",x:599,y:806,w:159,h:52},{label:"사진 크기",note:"너무 작으면 결과가 거칠어집니다.",x:66,y:817,w:136,h:30},{label:"다른 사진 선택",note:"마음에 안 들면 여기서 바꿉니다.",x:62,y:882,w:237,h:82}]},{name:"04-mode",w:824,h:1830,marks:[{label:"눈썹",note:"눈썹 시술을 볼 때.",x:50,y:878,w:354,h:84},{label:"입술",note:"입술 시술을 볼 때. 눈썹을 먼저 하고 넘어와도 사진은 그대로 쓰입니다.",x:420,y:878,w:354,h:84},{label:"퀵",note:"고객님 앞에서 바로 조절할 때. 자주 쓰는 값만 크게 나옵니다.",x:36,y:1110,w:368,h:115},{label:"메뉴얼",note:"디자인을 고르고 세부까지 맞출 때.",x:420,y:1110,w:368,h:115},{label:"아이라인 · 헤어라인 (준비 중)",note:"곧 추가될 시뮬레이터입니다. 완성되면 업데이트로 바로 열립니다.",x:50,y:978,w:354,h:98}]},{name:"05-brow-designs",w:824,h:1830,marks:[{label:"디자인 탭",note:"자연결 · 그라데이션 · 콤보(각 일자 · 세미아치 · 아치), 남성, 내 디자인. 탭을 고르고 디자인을 누르면 바로 편집 화면으로 넘어갑니다.",x:36,y:1589,w:752,h:204}]},{name:"11-design-add",w:824,h:1830,marks:[{label:"종이 배경이 지워진 모습",note:"종이에 그린 눈썹을 찍어 올리면 종이를 지우고 눈썹만 남깁니다. 배경이 투명한 PNG 도 그대로 됩니다.",x:108,y:446,w:608,h:195},{label:"디자인 이름",note:"나중에 목록에서 알아보실 이름. 예) 원장님 시그니처 아치",x:86,y:1169,w:652,h:89},{label:"좌우 뒤집기",note:"올린 그림이 오른쪽 눈썹이면 눌러서 왼쪽으로 뒤집습니다.",x:86,y:1302,w:652,h:82},{label:"등록",note:"누르면 [내 디자인] 탭에 들어가고 바로 쓰실 수 있습니다.",x:420,y:1400,w:318,h:82}]},{name:"11b-design-applied",w:824,h:1830,marks:[{label:"내 디자인이 얼굴 위에",note:"종이에 그린 왼쪽 눈썹이 양쪽에 얹혔습니다. 오른쪽은 자동으로 좌우를 뒤집어 만듭니다.",x:0,y:287,w:824,h:1543}]},{name:"11c-design-mine",w:824,h:1830,marks:[{label:"디자인 탭 (인덱스)",note:"자연결 · 그라데이션 · 콤보 · 남성 · 내 디자인. 탭을 누르면 그 묶음만 보입니다.",x:36,y:1349,w:752,h:72},{label:"등록한 내 디자인",note:"누르면 바로 편집 화면으로 넘어갑니다. 오른쪽 위 × 로 지울 수 있습니다.",x:62,y:1447,w:221,h:152}]},{name:"06-brow-manual",w:824,h:1830,marks:[{label:"시술 전 · 예상 디자인 · 비교",note:"고객님께 보여드릴 때 이 셋을 오갑니다. 비교를 쓰시려면 결과를 먼저 저장하셔야 합니다 — 메뉴얼 > 💾 저장 탭 > 결과 저장.",x:24,y:109,w:91,h:56},{label:"전체 초기화",note:"처음 상태로. 저장한 결과물까지 지워지지만 내 디자인과 라이선스는 남습니다.",x:675,y:108,w:165,h:57},{label:"이동 대상 칩",note:"함께 · 자동 · 왼쪽 · 오른쪽 — 어느 눈썹을 움직일지 고릅니다. 맨 끝은 조절 초기화.",x:0,y:188,w:824,h:100},{label:"메뉴얼 탭 6개",note:"형태 · 색상 · 좌우 · 가이드 · 사진 · 저장.",x:0,y:1344,w:824,h:139}]},{name:"12-brow-color",w:824,h:1830,marks:[{label:"색상 프리셋",note:"기본 여섯 가지와 맨 아래 사용자 선택이 있습니다.",x:54,y:1735,w:297,h:84},{label:"임의 색상 선택",note:"누르면 색을 직접 집는 판이 열립니다. 쓰시는 색소에 맞춰 정확히 맞추실 때.",x:417,y:1597,w:281,h:69},{label:"지금 색과 값",note:"고른 색과 그 값(HEX·RGB)이 바로 보입니다. 같은 색을 다음에 다시 쓰실 때 적어두세요.",x:397,y:1716,w:72,h:72}]},{name:"07h-brow-map",w:824,h:1830,marks:[{label:"🧭 얼굴 기준 브로우 매핑",note:"켜면 콧방울에서 앞머리 · 눈썹산 · 꼬리 세 줄과 수평선이 사진 위에 그려집니다.",x:74,y:1507,w:40,h:40},{label:"디자인 잠깐 숨기기",note:"눈썹을 얹기 전 맨얼굴 위에서 자리를 먼저 잡아 볼 때.",x:78,y:1571,w:40,h:40}]},{name:"13-save",w:824,h:1830,marks:[{label:"💾 저장 탭",note:"메뉴얼 탭 맨 오른쪽입니다. 저장과 히스토리가 모두 여기 있습니다.",x:707,y:1352,w:101,h:113},{label:"변형된 예상 디자인 고화질 저장 (PNG)",note:"지금 화면 그대로 폰 사진첩에 들어갑니다. 평소에 쓰시는 저장은 이것입니다.",x:24,y:1691,w:776,h:88}]},{name:"13b-history",w:824,h:1830,marks:[{label:"몇 장 저장했는지",note:"이번 상담에서 저장한 장수입니다. 여러 디자인을 저장해 두고 골라 보여드리세요.",x:76,y:1610,w:191,h:62},{label:"전체 비우기",note:"손님이 바뀔 때 히스토리만 비웁니다. 사진첩에 저장한 것은 그대로 남습니다.",x:76,y:1688,w:223,h:80}]},{name:"14-compare",w:824,h:1830,marks:[{label:"시술 전 · 예상 디자인 · 비교",note:"고객님께 보여드릴 때 이 셋을 오갑니다. 비교를 누르면 한 화면에서 나눠 보입니다.",x:16,y:102,w:429,h:70},{label:"가운데 선을 끌어서",note:"선을 좌우로 끌면 왼쪽은 시술 전, 오른쪽은 예상 디자인이 됩니다. 고객님이 직접 끌어보시게 하면 반응이 좋습니다.",x:0,y:287,w:824,h:1543}]},{name:"07-brow-quick",w:824,h:1830,marks:[{label:"디자인 넘겨 고르기",note:"좌우로 밀어서 바꿉니다. 설정 화면까지 되돌아가지 않아도 됩니다.",x:42,y:1528,w:668,h:147}]},{name:"07c-brow-natfade",w:824,h:1830,marks:[{label:"기존 눈썹 진하기",note:"100 은 사진 그대로, 0 은 원래 눈썹 자리에 피부만 보입니다. 눈썹이 진한 고객님은 먼저 낮추세요.",x:24,y:1604,w:704,h:60},{label:"원래 눈썹이 흐려진 모습",note:"그 위에 고른 디자인만 또렷하게 보여 차이를 설명하기 쉽습니다.",x:0,y:287,w:824,h:1543}]},{name:"07f-brow-heal",w:824,h:1830,marks:[{label:"🩹 기존 눈썹 잔흔 지우기",note:"누르면 노랗게 켜집니다. 켜 둔 동안은 눈썹이 끌리지 않고, 문지른 자리가 주변 피부로 메워집니다. 다 하면 한 번 더 눌러 끕니다.",x:24,y:1548,w:704,h:88},{label:"남은 자국을 문지르기",note:"기존 눈썹 진하기를 낮춰도 남는 회색 그림자 · 털 자국 위를 손가락으로 문지릅니다. '시술 전' 사진은 원본 그대로입니다.",x:0,y:287,w:824,h:1543}]},{name:"07b-brow-shape",w:824,h:1830,marks:[{label:"↔️ 길이",note:"꼬리 쪽으로 길게 / 짧게.",x:24,y:1436,w:704,h:60},{label:"↕️ 눈썹 두께",note:"위아래 굵기.",x:24,y:1624,w:704,h:60}]},{name:"07d-brow-peak",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 위치",note:"앞머리와 꼬리는 그대로 두고 눈썹산만 앞(앞머리 쪽) · 뒤(꼬리 쪽)로 옮깁니다.",x:24,y:1412,w:704,h:60},{label:"눈동자 끝 · 눈꼬리 기준선",note:"조절바를 움직이는 동안 기준선과 지금 산 자리(금색 점)가 잠깐 보입니다.",x:0,y:287,w:824,h:1543}]},{name:"07g-brow-arch",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 두께",note:"앞머리 · 아랫선은 그대로, 앞머리에서 산까지 윗선 경사만 올라가며 두꺼워집니다.",x:24,y:1436,w:704,h:60},{label:"🔺 눈썹산 각진 정도",note:"왼쪽 둥글게 · 오른쪽 각지게.",x:24,y:1709,w:704,h:60}]},{name:"07e-brow-side",w:824,h:1830,marks:[{label:"왼쪽 (또는 오른쪽)",note:"누르면 조절바가 그쪽 눈썹만 바꿉니다. 짝짝이 눈썹을 맞출 때 씁니다.",x:309,y:202,w:102,h:70},{label:"지금 한쪽만 조절 중",note:"이 안내가 보이는 동안은 한쪽만 바뀝니다. [함께] 를 누르면 다시 양쪽을 같이 바꿉니다.",x:20,y:1344,w:784,h:74}]},{name:"15-carry",w:824,h:1830,marks:[{label:"이어서 편집합니다",note:"앞서 한 작업이 있을 때만 나옵니다. 어느 사진 위에서 이어갈지 고르라는 안내입니다.",x:36,y:940,w:752,h:71},{label:"밑그림 고르기",note:"앞 작업이 얹힌 사진과 맨얼굴 중에서 고릅니다. 둘 다 보여드리려면 앞 작업이 얹힌 쪽을 고르세요.",x:36,y:1027,w:752,h:247},{label:"이 사진으로 편집하기",note:"고른 사진 위에서 다음 부위를 시작합니다.",x:36,y:1293,w:752,h:102}]},{name:"16-both",w:824,h:1830,marks:[{label:"눈썹과 입술이 한 화면에",note:"앞서 맞춘 눈썹 위에 입술이 얹혔습니다. 이 상태로 저장하면 한 장에 둘 다 담깁니다.",x:87,y:381,w:649,h:811}]},{name:"08-lip-quick",w:824,h:1830,marks:[{label:"시술선",note:"예정선을 켜고 끕니다. 고객님께 보여드릴 땐 꺼야 결과만 깔끔합니다.",x:286,y:214,w:241,h:63},{label:"틴트 채움",note:"선 안쪽에 색을 채울지 정합니다.",x:536,y:214,w:258,h:63},{label:"재추출",note:"입술선이 어긋났을 때 다시 인식시킵니다.",x:402,y:287,w:136,h:63},{label:"원본복원",note:"인식 직후 선으로 되돌립니다.",x:547,y:287,w:200,h:63}]},{name:"09-lip-manual",w:824,h:1830,marks:[{label:"메뉴얼 탭 4개",note:"윗입술 · 아랫입술 · 색상 · 저장.",x:0,y:1344,w:824,h:139},{label:"윗입술 조절",note:"상하 · 좌우 · 가로 길이감 · 전체 두께 순으로 맞추면 수월합니다.",x:36,y:1765,w:680,h:60}]},{name:"04b-standard-lip",w:824,h:1830,marks:[{label:"기본 입술선으로 시작",note:"입술 인식이 안 되는 기기에서 켜세요. 표준 입술선을 얼굴 위에 놓고 끌어서 맞춥니다. 한 번 켜두면 계속 유지됩니다.",x:36,y:1387,w:752,h:238},{label:"메뉴얼을 골랐을 때만",note:"입술 + 메뉴얼 을 고르셔야 이 선택이 나타납니다. 퀵에는 없습니다.",x:420,y:1247,w:368,h:115}]},{name:"10-version",w:824,h:1830,marks:[{label:"현재 버전",note:"지금 깔린 판 번호입니다.",x:391,y:489,w:319,h:38},{label:"새 버전 확인",note:"올라온 판이 있는지 봅니다. 있으면 받아서 설치 버튼이 나타납니다.",x:86,y:680,w:652,h:74},{label:"결제 · 환불 규정",note:"언제든 다시 읽어 보실 수 있습니다.",x:86,y:1077,w:652,h:102},{label:"업데이트 내역",note:"펼치면 판마다 언제 무엇이 바뀌었는지 나옵니다.",x:86,y:1191,w:652,h:72},{label:"기기 진단",note:"눈썹이나 입술이 안 보일 때 펼쳐서 캡처해 보내주세요.",x:86,y:1275,w:652,h:72}]}]},zh:{shots:[{name:"01k-kakao",w:824,h:1830,marks:[{label:"상호 · 성함 · 연락처",note:"체험을 시작할 때 상호 · 원장님 성함 · 연락처를 한 번 적습니다. 구매하시면 이 정보로 바로 등록 키를 발급해 드립니다.",x:74,y:430,w:676,h:98},{label:"담당 엠버서더",note:"소개해 주신 엠버서더 원장님을 고릅니다. 따로 없으면 맨 아래 「엠버서더 없음」을 고르세요. 엠버서더가 보낸 링크로 들어오면 미리 골라져 있습니다.",x:74,y:1053,w:676,h:139},{label:"어디서 보고 오셨나요?",note:"PMUS 를 알게 된 곳을 눌러 고릅니다. 여러 개 골라도 됩니다.",x:74,y:1212,w:676,h:365},{label:"동의",note:"[필수] 개인정보 수집 · 이용에 동의해야 체험이 시작됩니다. 판매처 제공 · 안내 연락은 선택이라 동의하지 않아도 체험할 수 있습니다.",x:74,y:1597,w:676,h:429}]},{name:"01a-trial",w:824,h:1830,marks:[{label:"체험 끝나는 날",note:"처음 연 때부터 30일입니다. 그동안 모든 기능을 쓰실 수 있습니다.",x:201,y:810,w:176,h:32},{label:"결제 · 환불 규정",note:"30일 뒤 버전 선택 · 환불 규정이 있습니다. 버전 화면에서도 다시 볼 수 있습니다.",x:86,y:1022,w:318,h:78},{label:"시작하기",note:"누르면 바로 사진 넣는 화면으로 갑니다.",x:420,y:1022,w:318,h:78}]},{name:"01c-policy",w:824,h:1830,marks:[{label:"결제 · 환불 규정",note:"30일 무료 이용, 구매 후 환불, 유료 이용권 중도 해지 계산, 문의처가 모두 여기 있습니다.",x:86,y:170,w:652,h:1416},{label:"닫기",note:"읽은 뒤 닫습니다.",x:86,y:1586,w:652,h:74}]},{name:"01-license",w:824,h:1830,marks:[{label:"무료 기간이 끝났습니다",note:"30일 무료 체험이 끝나면 이 화면으로 바뀝니다. 등록 키를 받으셨다면 여기에 넣습니다.",x:74,y:593,w:676,h:50},{label:"기기 코드",note:"이 코드를 판매처로 보내면 등록 키를 받습니다. 기기마다 다릅니다.",x:193,y:915,w:395,h:38},{label:"복사",note:"눌러서 복사한 뒤 카톡으로 붙여넣어 보내세요.",x:608,y:897,w:112,h:74},{label:"등록 키 넣는 칸",note:"받은 키를 그대로 붙여넣습니다.",x:74,y:1266,w:676,h:201},{label:"등록하기",note:"누르면 바로 쓸 수 있습니다.",x:74,y:1503,w:676,h:96}]},{name:"02-photo-empty",w:824,h:1830,marks:[{label:"버전",note:"새 버전 확인과 기기 진단이 여기 있습니다.",x:530,y:35,w:92,h:54},{label:"카메라로 촬영",note:"격자와 얼굴 타원이 있는 촬영 화면이 열립니다.",x:78,y:562,w:668,h:96},{label:"앨범에서 선택",note:"이미 찍어 둔 사진을 고릅니다.",x:78,y:676,w:668,h:96}]},{name:"02b-camera",w:824,h:1830,marks:[{label:"앞/뒤 전환",note:"전면 카메라와 후면 카메라를 바꿉니다.",x:521,y:20,w:161,h:74},{label:"촬영",note:"눌러서 직접 찍습니다. 기울어진 사진은 수평을 자동으로 맞춥니다.",x:344,y:1658,w:136,h:136},{label:"닫기",note:"찍지 않고 나갑니다.",x:698,y:21,w:102,h:72}]},{name:"03-photo-loaded",w:824,h:1830,marks:[{label:"얼굴 인식 완료",note:"초록색으로 바뀌면 준비 끝입니다. 빨간색이면 사진을 다시 찍어 주세요.",x:576,y:802,w:182,h:52},{label:"사진 크기",note:"너무 작으면 결과가 거칠어집니다.",x:66,y:813,w:136,h:30},{label:"다른 사진 선택",note:"마음에 안 들면 여기서 바꿉니다.",x:62,y:878,w:216,h:74}]},{name:"04-mode",w:824,h:1830,marks:[{label:"눈썹",note:"눈썹 시술을 볼 때.",x:50,y:906,w:354,h:84},{label:"입술",note:"입술 시술을 볼 때. 눈썹을 먼저 하고 넘어와도 사진은 그대로 쓰입니다.",x:420,y:906,w:354,h:84},{label:"퀵",note:"고객님 앞에서 바로 조절할 때. 자주 쓰는 값만 크게 나옵니다.",x:36,y:1144,w:368,h:121},{label:"메뉴얼",note:"디자인을 고르고 세부까지 맞출 때.",x:420,y:1144,w:368,h:121},{label:"아이라인 · 헤어라인 (준비 중)",note:"곧 추가될 시뮬레이터입니다. 완성되면 업데이트로 바로 열립니다.",x:50,y:1006,w:354,h:104}]},{name:"05-brow-designs",w:824,h:1830,marks:[{label:"디자인 탭",note:"자연결 · 그라데이션 · 콤보(각 일자 · 세미아치 · 아치), 남성, 내 디자인. 탭을 고르고 디자인을 누르면 바로 편집 화면으로 넘어갑니다.",x:36,y:1589,w:752,h:204}]},{name:"11-design-add",w:824,h:1830,marks:[{label:"종이 배경이 지워진 모습",note:"종이에 그린 눈썹을 찍어 올리면 종이를 지우고 눈썹만 남깁니다. 배경이 투명한 PNG 도 그대로 됩니다.",x:108,y:491,w:608,h:195},{label:"디자인 이름",note:"나중에 목록에서 알아보실 이름. 예) 원장님 시그니처 아치",x:86,y:1132,w:652,h:89},{label:"좌우 뒤집기",note:"올린 그림이 오른쪽 눈썹이면 눌러서 왼쪽으로 뒤집습니다.",x:86,y:1265,w:652,h:74},{label:"등록",note:"누르면 [내 디자인] 탭에 들어가고 바로 쓰실 수 있습니다.",x:420,y:1355,w:318,h:74}]},{name:"11b-design-applied",w:824,h:1830,marks:[{label:"내 디자인이 얼굴 위에",note:"종이에 그린 왼쪽 눈썹이 양쪽에 얹혔습니다. 오른쪽은 자동으로 좌우를 뒤집어 만듭니다.",x:0,y:288,w:824,h:1542}]},{name:"11c-design-mine",w:824,h:1830,marks:[{label:"디자인 탭 (인덱스)",note:"자연결 · 그라데이션 · 콤보 · 남성 · 내 디자인. 탭을 누르면 그 묶음만 보입니다.",x:36,y:1345,w:752,h:76},{label:"등록한 내 디자인",note:"누르면 바로 편집 화면으로 넘어갑니다. 오른쪽 위 × 로 지울 수 있습니다.",x:62,y:1447,w:221,h:152}]},{name:"06-brow-manual",w:824,h:1830,marks:[{label:"시술 전 · 예상 디자인 · 비교",note:"고객님께 보여드릴 때 이 셋을 오갑니다. 비교를 쓰시려면 결과를 먼저 저장하셔야 합니다 — 메뉴얼 > 💾 저장 탭 > 결과 저장.",x:24,y:104,w:84,h:60},{label:"전체 초기화",note:"처음 상태로. 저장한 결과물까지 지워지지만 내 디자인과 라이선스는 남습니다.",x:673,y:100,w:134,h:68},{label:"이동 대상 칩",note:"함께 · 자동 · 왼쪽 · 오른쪽 — 어느 눈썹을 움직일지 고릅니다. 맨 끝은 조절 초기화.",x:0,y:188,w:824,h:100},{label:"메뉴얼 탭 6개",note:"형태 · 색상 · 좌우 · 가이드 · 사진 · 저장.",x:0,y:1340,w:824,h:139}]},{name:"12-brow-color",w:824,h:1830,marks:[{label:"색상 프리셋",note:"기본 여섯 가지와 맨 아래 사용자 선택이 있습니다.",x:54,y:1723,w:297,h:84},{label:"임의 색상 선택",note:"누르면 색을 직접 집는 판이 열립니다. 쓰시는 색소에 맞춰 정확히 맞추실 때.",x:468,y:1585,w:230,h:69},{label:"지금 색과 값",note:"고른 색과 그 값(HEX·RGB)이 바로 보입니다. 같은 색을 다음에 다시 쓰실 때 적어두세요.",x:397,y:1704,w:72,h:72}]},{name:"07h-brow-map",w:824,h:1830,marks:[{label:"🧭 얼굴 기준 브로우 매핑",note:"켜면 콧방울에서 앞머리 · 눈썹산 · 꼬리 세 줄과 수평선이 사진 위에 그려집니다.",x:74,y:1503,w:40,h:40},{label:"디자인 잠깐 숨기기",note:"눈썹을 얹기 전 맨얼굴 위에서 자리를 먼저 잡아 볼 때.",x:78,y:1567,w:40,h:40}]},{name:"13-save",w:824,h:1830,marks:[{label:"💾 저장 탭",note:"메뉴얼 탭 맨 오른쪽입니다. 저장과 히스토리가 모두 여기 있습니다.",x:708,y:1348,w:100,h:113},{label:"변형된 예상 디자인 고화질 저장 (PNG)",note:"지금 화면 그대로 폰 사진첩에 들어갑니다. 평소에 쓰시는 저장은 이것입니다.",x:24,y:1679,w:776,h:84}]},{name:"13b-history",w:824,h:1830,marks:[{label:"몇 장 저장했는지",note:"이번 상담에서 저장한 장수입니다. 여러 디자인을 저장해 두고 골라 보여드리세요.",x:454,y:1532,w:178,h:56},{label:"전체 비우기",note:"손님이 바뀔 때 히스토리만 비웁니다. 사진첩에 저장한 것은 그대로 남습니다.",x:76,y:1604,w:198,h:80}]},{name:"14-compare",w:824,h:1830,marks:[{label:"시술 전 · 예상 디자인 · 비교",note:"고객님께 보여드릴 때 이 셋을 오갑니다. 비교를 누르면 한 화면에서 나눠 보입니다.",x:16,y:96,w:442,h:76},{label:"가운데 선을 끌어서",note:"선을 좌우로 끌면 왼쪽은 시술 전, 오른쪽은 예상 디자인이 됩니다. 고객님이 직접 끌어보시게 하면 반응이 좋습니다.",x:0,y:288,w:824,h:1542}]},{name:"07-brow-quick",w:824,h:1830,marks:[{label:"디자인 넘겨 고르기",note:"좌우로 밀어서 바꿉니다. 설정 화면까지 되돌아가지 않아도 됩니다.",x:42,y:1520,w:668,h:147},{label:"대표 색상 4종",note:"현장에서 자주 쓰는 넷만. 나머지는 메뉴얼 색상 탭에 있습니다.",x:24,y:1751,w:704,h:132}]},{name:"07c-brow-natfade",w:824,h:1830,marks:[{label:"기존 눈썹 진하기",note:"100 은 사진 그대로, 0 은 원래 눈썹 자리에 피부만 보입니다. 눈썹이 진한 고객님은 먼저 낮추세요.",x:24,y:1597,w:704,h:60},{label:"원래 눈썹이 흐려진 모습",note:"그 위에 고른 디자인만 또렷하게 보여 차이를 설명하기 쉽습니다.",x:0,y:288,w:824,h:1542}]},{name:"07f-brow-heal",w:824,h:1830,marks:[{label:"🩹 기존 눈썹 잔흔 지우기",note:"누르면 노랗게 켜집니다. 켜 둔 동안은 눈썹이 끌리지 않고, 문지른 자리가 주변 피부로 메워집니다. 다 하면 한 번 더 눌러 끕니다.",x:24,y:1545,w:704,h:84},{label:"남은 자국을 문지르기",note:"기존 눈썹 진하기를 낮춰도 남는 회색 그림자 · 털 자국 위를 손가락으로 문지릅니다. '시술 전' 사진은 원본 그대로입니다.",x:0,y:288,w:824,h:1542}]},{name:"07b-brow-shape",w:824,h:1830,marks:[{label:"↔️ 길이",note:"꼬리 쪽으로 길게 / 짧게.",x:24,y:1432,w:704,h:60},{label:"↕️ 눈썹 두께",note:"위아래 굵기.",x:24,y:1620,w:704,h:60}]},{name:"07d-brow-peak",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 위치",note:"앞머리와 꼬리는 그대로 두고 눈썹산만 앞(앞머리 쪽) · 뒤(꼬리 쪽)로 옮깁니다.",x:24,y:1408,w:704,h:60},{label:"눈동자 끝 · 눈꼬리 기준선",note:"조절바를 움직이는 동안 기준선과 지금 산 자리(금색 점)가 잠깐 보입니다.",x:0,y:288,w:824,h:1542}]},{name:"07g-brow-arch",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 두께",note:"앞머리 · 아랫선은 그대로, 앞머리에서 산까지 윗선 경사만 올라가며 두꺼워집니다.",x:24,y:1432,w:704,h:60},{label:"🔺 눈썹산 각진 정도",note:"왼쪽 둥글게 · 오른쪽 각지게.",x:24,y:1652,w:704,h:60}]},{name:"07e-brow-side",w:824,h:1830,marks:[{label:"왼쪽 (또는 오른쪽)",note:"누르면 조절바가 그쪽 눈썹만 바꿉니다. 짝짝이 눈썹을 맞출 때 씁니다.",x:286,y:202,w:125,h:70},{label:"지금 한쪽만 조절 중",note:"이 안내가 보이는 동안은 한쪽만 바뀝니다. [함께] 를 누르면 다시 양쪽을 같이 바꿉니다.",x:20,y:1340,w:784,h:74}]},{name:"15-carry",w:824,h:1830,marks:[{label:"이어서 편집합니다",note:"앞서 한 작업이 있을 때만 나옵니다. 어느 사진 위에서 이어갈지 고르라는 안내입니다.",x:36,y:998,w:752,h:71},{label:"밑그림 고르기",note:"앞 작업이 얹힌 사진과 맨얼굴 중에서 고릅니다. 둘 다 보여드리려면 앞 작업이 얹힌 쪽을 고르세요.",x:36,y:1085,w:752,h:220},{label:"이 사진으로 편집하기",note:"고른 사진 위에서 다음 부위를 시작합니다.",x:36,y:1325,w:752,h:99}]},{name:"16-both",w:824,h:1830,marks:[{label:"눈썹과 입술이 한 화면에",note:"앞서 맞춘 눈썹 위에 입술이 얹혔습니다. 이 상태로 저장하면 한 장에 둘 다 담깁니다.",x:82,y:369,w:660,h:823}]},{name:"08-lip-quick",w:824,h:1830,marks:[{label:"시술선",note:"예정선을 켜고 끕니다. 고객님께 보여드릴 땐 꺼야 결과만 깔끔합니다.",x:265,y:202,w:199,h:63},{label:"틴트 채움",note:"선 안쪽에 색을 채울지 정합니다.",x:473,y:202,w:216,h:63},{label:"재추출",note:"입술선이 어긋났을 때 다시 인식시킵니다.",x:402,y:274,w:157,h:63},{label:"원본복원",note:"인식 직후 선으로 되돌립니다.",x:568,y:274,w:157,h:63}]},{name:"09-lip-manual",w:824,h:1830,marks:[{label:"메뉴얼 탭 4개",note:"윗입술 · 아랫입술 · 색상 · 저장.",x:0,y:1340,w:824,h:139},{label:"윗입술 조절",note:"상하 · 좌우 · 가로 길이감 · 전체 두께 순으로 맞추면 수월합니다.",x:36,y:1739,w:680,h:60}]},{name:"04b-standard-lip",w:824,h:1830,marks:[{label:"기본 입술선으로 시작",note:"입술 인식이 안 되는 기기에서 켜세요. 표준 입술선을 얼굴 위에 놓고 끌어서 맞춥니다. 한 번 켜두면 계속 유지됩니다.",x:36,y:1421,w:752,h:204},{label:"메뉴얼을 골랐을 때만",note:"입술 + 메뉴얼 을 고르셔야 이 선택이 나타납니다. 퀵에는 없습니다.",x:420,y:1276,w:368,h:121}]},{name:"10-version",w:824,h:1830,marks:[{label:"현재 버전",note:"지금 깔린 판 번호입니다.",x:416,y:497,w:294,h:42},{label:"새 버전 확인",note:"올라온 판이 있는지 봅니다. 있으면 받아서 설치 버튼이 나타납니다.",x:86,y:692,w:652,h:74},{label:"결제 · 환불 규정",note:"언제든 다시 읽어 보실 수 있습니다.",x:86,y:1089,w:652,h:99},{label:"업데이트 내역",note:"펼치면 판마다 언제 무엇이 바뀌었는지 나옵니다.",x:86,y:1200,w:652,h:66},{label:"기기 진단",note:"눈썹이나 입술이 안 보일 때 펼쳐서 캡처해 보내주세요.",x:86,y:1278,w:652,h:66}]}]},es:{shots:[{name:"01k-kakao",w:824,h:1830,marks:[{label:"상호 · 성함 · 연락처",note:"체험을 시작할 때 상호 · 원장님 성함 · 연락처를 한 번 적습니다. 구매하시면 이 정보로 바로 등록 키를 발급해 드립니다.",x:74,y:507,w:676,h:98},{label:"담당 엠버서더",note:"소개해 주신 엠버서더 원장님을 고릅니다. 따로 없으면 맨 아래 「엠버서더 없음」을 고르세요. 엠버서더가 보낸 링크로 들어오면 미리 골라져 있습니다.",x:74,y:1131,w:676,h:139},{label:"어디서 보고 오셨나요?",note:"PMUS 를 알게 된 곳을 눌러 고릅니다. 여러 개 골라도 됩니다.",x:74,y:1290,w:676,h:526}]},{name:"01a-trial",w:824,h:1830,marks:[{label:"체험 끝나는 날",note:"처음 연 때부터 30일입니다. 그동안 모든 기능을 쓰실 수 있습니다.",x:222,y:775,w:168,h:32},{label:"결제 · 환불 규정",note:"30일 뒤 버전 선택 · 환불 규정이 있습니다. 버전 화면에서도 다시 볼 수 있습니다.",x:86,y:1032,w:318,h:100},{label:"시작하기",note:"누르면 바로 사진 넣는 화면으로 갑니다.",x:420,y:1032,w:318,h:100}]},{name:"01c-policy",w:824,h:1830,marks:[{label:"결제 · 환불 규정",note:"30일 무료 이용, 구매 후 환불, 유료 이용권 중도 해지 계산, 문의처가 모두 여기 있습니다.",x:86,y:170,w:652,h:1420},{label:"닫기",note:"읽은 뒤 닫습니다.",x:86,y:1590,w:652,h:70}]},{name:"01-license",w:824,h:1830,marks:[{label:"무료 기간이 끝났습니다",note:"30일 무료 체험이 끝나면 이 화면으로 바뀝니다. 등록 키를 받으셨다면 여기에 넣습니다.",x:74,y:593,w:676,h:42},{label:"기기 코드",note:"이 코드를 판매처로 보내면 등록 키를 받습니다. 기기마다 다릅니다.",x:313,y:990,w:247,h:38},{label:"복사",note:"눌러서 복사한 뒤 카톡으로 붙여넣어 보내세요.",x:580,y:974,w:140,h:70},{label:"등록 키 넣는 칸",note:"받은 키를 그대로 붙여넣습니다.",x:74,y:1366,w:676,h:201},{label:"등록하기",note:"누르면 바로 쓸 수 있습니다.",x:74,y:1602,w:676,h:90}]},{name:"02-photo-empty",w:824,h:1830,marks:[{label:"버전",note:"새 버전 확인과 기기 진단이 여기 있습니다.",x:466,y:35,w:124,h:54},{label:"카메라로 촬영",note:"격자와 얼굴 타원이 있는 촬영 화면이 열립니다.",x:78,y:595,w:668,h:90},{label:"앨범에서 선택",note:"이미 찍어 둔 사진을 고릅니다.",x:78,y:703,w:668,h:90}]},{name:"02b-camera",w:824,h:1830,marks:[{label:"앞/뒤 전환",note:"전면 카메라와 후면 카메라를 바꿉니다.",x:333,y:20,w:324,h:100},{label:"촬영",note:"눌러서 직접 찍습니다. 기울어진 사진은 수평을 자동으로 맞춥니다.",x:344,y:1658,w:136,h:136},{label:"닫기",note:"찍지 않고 나갑니다.",x:673,y:35,w:127,h:70}]},{name:"03-photo-loaded",w:824,h:1830,marks:[{label:"얼굴 인식 완료",note:"초록색으로 바뀌면 준비 끝입니다. 빨간색이면 사진을 다시 찍어 주세요.",x:530,y:802,w:228,h:48},{label:"사진 크기",note:"너무 작으면 결과가 거칠어집니다.",x:66,y:811,w:136,h:30},{label:"다른 사진 선택",note:"마음에 안 들면 여기서 바꿉니다.",x:62,y:874,w:237,h:70}]},{name:"04-mode",w:824,h:1830,marks:[{label:"눈썹",note:"눈썹 시술을 볼 때.",x:50,y:890,w:354,h:78},{label:"입술",note:"입술 시술을 볼 때. 눈썹을 먼저 하고 넘어와도 사진은 그대로 쓰입니다.",x:420,y:890,w:354,h:78},{label:"퀵",note:"고객님 앞에서 바로 조절할 때. 자주 쓰는 값만 크게 나옵니다.",x:36,y:1114,w:368,h:115},{label:"메뉴얼",note:"디자인을 고르고 세부까지 맞출 때.",x:420,y:1114,w:368,h:115},{label:"아이라인 · 헤어라인 (준비 중)",note:"곧 추가될 시뮬레이터입니다. 완성되면 업데이트로 바로 열립니다.",x:50,y:984,w:354,h:96}]},{name:"05-brow-designs",w:824,h:1830,marks:[{label:"디자인 탭",note:"자연결 · 그라데이션 · 콤보(각 일자 · 세미아치 · 아치), 남성, 내 디자인. 탭을 고르고 디자인을 누르면 바로 편집 화면으로 넘어갑니다.",x:36,y:1589,w:752,h:204}]},{name:"11-design-add",w:824,h:1830,marks:[{label:"종이 배경이 지워진 모습",note:"종이에 그린 눈썹을 찍어 올리면 종이를 지우고 눈썹만 남깁니다. 배경이 투명한 PNG 도 그대로 됩니다.",x:108,y:418,w:608,h:195},{label:"디자인 이름",note:"나중에 목록에서 알아보실 이름. 예) 원장님 시그니처 아치",x:86,y:1209,w:652,h:89},{label:"좌우 뒤집기",note:"올린 그림이 오른쪽 눈썹이면 눌러서 왼쪽으로 뒤집습니다.",x:86,y:1342,w:652,h:70},{label:"등록",note:"누르면 [내 디자인] 탭에 들어가고 바로 쓰실 수 있습니다.",x:420,y:1428,w:318,h:70}]},{name:"11b-design-applied",w:824,h:1830,marks:[{label:"내 디자인이 얼굴 위에",note:"종이에 그린 왼쪽 눈썹이 양쪽에 얹혔습니다. 오른쪽은 자동으로 좌우를 뒤집어 만듭니다.",x:0,y:333,w:824,h:1497}]},{name:"11c-design-mine",w:824,h:1830,marks:[{label:"디자인 탭 (인덱스)",note:"자연결 · 그라데이션 · 콤보 · 남성 · 내 디자인. 탭을 누르면 그 묶음만 보입니다.",x:36,y:1349,w:752,h:72},{label:"등록한 내 디자인",note:"누르면 바로 편집 화면으로 넘어갑니다. 오른쪽 위 × 로 지울 수 있습니다.",x:62,y:1447,w:221,h:152}]},{name:"06-brow-manual",w:824,h:1830,marks:[{label:"전체 초기화",note:"처음 상태로. 저장한 결과물까지 지워지지만 내 디자인과 라이선스는 남습니다.",x:773,y:95,w:163,h:57},{label:"이동 대상 칩",note:"함께 · 자동 · 왼쪽 · 오른쪽 — 어느 눈썹을 움직일지 고릅니다. 맨 끝은 조절 초기화.",x:0,y:172,w:824,h:161},{label:"메뉴얼 탭 6개",note:"형태 · 색상 · 좌우 · 가이드 · 사진 · 저장.",x:0,y:1338,w:824,h:139}]},{name:"12-brow-color",w:824,h:1830,marks:[{label:"색상 프리셋",note:"기본 여섯 가지와 맨 아래 사용자 선택이 있습니다.",x:54,y:1717,w:297,h:84},{label:"임의 색상 선택",note:"누르면 색을 직접 집는 판이 열립니다. 쓰시는 색소에 맞춰 정확히 맞추실 때.",x:347,y:1579,w:351,h:69},{label:"지금 색과 값",note:"고른 색과 그 값(HEX·RGB)이 바로 보입니다. 같은 색을 다음에 다시 쓰실 때 적어두세요.",x:397,y:1698,w:72,h:72}]},{name:"07h-brow-map",w:824,h:1830,marks:[{label:"🧭 얼굴 기준 브로우 매핑",note:"켜면 콧방울에서 앞머리 · 눈썹산 · 꼬리 세 줄과 수평선이 사진 위에 그려집니다.",x:74,y:1501,w:40,h:40},{label:"디자인 잠깐 숨기기",note:"눈썹을 얹기 전 맨얼굴 위에서 자리를 먼저 잡아 볼 때.",x:78,y:1565,w:40,h:40}]},{name:"13-save",w:824,h:1830,marks:[{label:"💾 저장 탭",note:"메뉴얼 탭 맨 오른쪽입니다. 저장과 히스토리가 모두 여기 있습니다.",x:711,y:1346,w:128,h:113},{label:"변형된 예상 디자인 고화질 저장 (PNG)",note:"지금 화면 그대로 폰 사진첩에 들어갑니다. 평소에 쓰시는 저장은 이것입니다.",x:24,y:1673,w:776,h:84},{label:"Before / After 2분할 비교 저장 (PNG)",note:"시술 전과 예상 디자인을 한 장에 나란히 담아 저장합니다. 고객님께 보내드릴 때 좋습니다.",x:24,y:1781,w:776,h:84}]},{name:"13b-history",w:824,h:1830,marks:[{label:"몇 장 저장했는지",note:"이번 상담에서 저장한 장수입니다. 여러 디자인을 저장해 두고 골라 보여드리세요.",x:76,y:1596,w:200,h:52},{label:"전체 비우기",note:"손님이 바뀔 때 히스토리만 비웁니다. 사진첩에 저장한 것은 그대로 남습니다.",x:76,y:1664,w:233,h:80}]},{name:"14-compare",w:824,h:1830,marks:[{label:"시술 전 · 예상 디자인 · 비교",note:"고객님께 보여드릴 때 이 셋을 오갑니다. 비교를 누르면 한 화면에서 나눠 보입니다.",x:16,y:92,w:514,h:64},{label:"가운데 선을 끌어서",note:"선을 좌우로 끌면 왼쪽은 시술 전, 오른쪽은 예상 디자인이 됩니다. 고객님이 직접 끌어보시게 하면 반응이 좋습니다.",x:0,y:333,w:824,h:1497}]},{name:"07-brow-quick",w:824,h:1830,marks:[{label:"디자인 넘겨 고르기",note:"좌우로 밀어서 바꿉니다. 설정 화면까지 되돌아가지 않아도 됩니다.",x:42,y:1514,w:668,h:147},{label:"대표 색상 4종",note:"현장에서 자주 쓰는 넷만. 나머지는 메뉴얼 색상 탭에 있습니다.",x:24,y:1741,w:704,h:132}]},{name:"07c-brow-natfade",w:824,h:1830,marks:[{label:"기존 눈썹 진하기",note:"100 은 사진 그대로, 0 은 원래 눈썹 자리에 피부만 보입니다. 눈썹이 진한 고객님은 먼저 낮추세요.",x:24,y:1619,w:704,h:60},{label:"원래 눈썹이 흐려진 모습",note:"그 위에 고른 디자인만 또렷하게 보여 차이를 설명하기 쉽습니다.",x:0,y:333,w:824,h:1497}]},{name:"07f-brow-heal",w:824,h:1830,marks:[{label:"🩹 기존 눈썹 잔흔 지우기",note:"누르면 노랗게 켜집니다. 켜 둔 동안은 눈썹이 끌리지 않고, 문지른 자리가 주변 피부로 메워집니다. 다 하면 한 번 더 눌러 끕니다.",x:24,y:1544,w:704,h:83},{label:"남은 자국을 문지르기",note:"기존 눈썹 진하기를 낮춰도 남는 회색 그림자 · 털 자국 위를 손가락으로 문지릅니다. '시술 전' 사진은 원본 그대로입니다.",x:0,y:333,w:824,h:1497}]},{name:"07b-brow-shape",w:824,h:1830,marks:[{label:"↔️ 길이",note:"꼬리 쪽으로 길게 / 짧게.",x:24,y:1479,w:704,h:60},{label:"↕️ 눈썹 두께",note:"위아래 굵기.",x:24,y:1716,w:704,h:60}]},{name:"07d-brow-peak",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 위치",note:"앞머리와 꼬리는 그대로 두고 눈썹산만 앞(앞머리 쪽) · 뒤(꼬리 쪽)로 옮깁니다.",x:24,y:1406,w:704,h:60},{label:"눈동자 끝 · 눈꼬리 기준선",note:"조절바를 움직이는 동안 기준선과 지금 산 자리(금색 점)가 잠깐 보입니다.",x:0,y:333,w:824,h:1497}]},{name:"07g-brow-arch",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 두께",note:"앞머리 · 아랫선은 그대로, 앞머리에서 산까지 윗선 경사만 올라가며 두꺼워집니다.",x:24,y:1440,w:704,h:60},{label:"🔺 눈썹산 각진 정도",note:"왼쪽 둥글게 · 오른쪽 각지게.",x:24,y:1707,w:704,h:60}]},{name:"07e-brow-side",w:824,h:1830,marks:[{label:"왼쪽 (또는 오른쪽)",note:"누르면 조절바가 그쪽 눈썹만 바꿉니다. 짝짝이 눈썹을 맞출 때 씁니다.",x:298,y:186,w:180,h:63},{label:"지금 한쪽만 조절 중",note:"이 안내가 보이는 동안은 한쪽만 바뀝니다. [함께] 를 누르면 다시 양쪽을 같이 바꿉니다.",x:20,y:1338,w:784,h:109}]},{name:"15-carry",w:824,h:1830,marks:[{label:"이어서 편집합니다",note:"앞서 한 작업이 있을 때만 나옵니다. 어느 사진 위에서 이어갈지 고르라는 안내입니다.",x:36,y:918,w:752,h:71},{label:"밑그림 고르기",note:"앞 작업이 얹힌 사진과 맨얼굴 중에서 고릅니다. 둘 다 보여드리려면 앞 작업이 얹힌 쪽을 고르세요.",x:36,y:1005,w:752,h:247},{label:"이 사진으로 편집하기",note:"고른 사진 위에서 다음 부위를 시작합니다.",x:36,y:1271,w:752,h:96}]},{name:"16-both",w:824,h:1830,marks:[{label:"눈썹과 입술이 한 화면에",note:"앞서 맞춘 눈썹 위에 입술이 얹혔습니다. 이 상태로 저장하면 한 장에 둘 다 담깁니다.",x:134,y:498,w:556,h:694}]},{name:"08-lip-quick",w:824,h:1830,marks:[{label:"시술선",note:"예정선을 켜고 끕니다. 고객님께 보여드릴 땐 꺼야 결과만 깔끔합니다.",x:304,y:194,w:251,h:63},{label:"틴트 채움",note:"선 안쪽에 색을 채울지 정합니다.",x:16,y:267,w:314,h:58},{label:"재추출",note:"입술선이 어긋났을 때 다시 인식시킵니다.",x:303,y:335,w:242,h:58},{label:"원본복원",note:"인식 직후 선으로 되돌립니다.",x:16,y:403,w:254,h:63}]},{name:"09-lip-manual",w:824,h:1830,marks:[{label:"메뉴얼 탭 4개",note:"윗입술 · 아랫입술 · 색상 · 저장.",x:0,y:1338,w:824,h:139},{label:"윗입술 조절",note:"상하 · 좌우 · 가로 길이감 · 전체 두께 순으로 맞추면 수월합니다.",x:36,y:1781,w:680,h:60}]},{name:"04b-standard-lip",w:824,h:1830,marks:[{label:"기본 입술선으로 시작",note:"입술 인식이 안 되는 기기에서 켜세요. 표준 입술선을 얼굴 위에 놓고 끌어서 맞춥니다. 한 번 켜두면 계속 유지됩니다.",x:36,y:1358,w:752,h:267},{label:"메뉴얼을 골랐을 때만",note:"입술 + 메뉴얼 을 고르셔야 이 선택이 나타납니다. 퀵에는 없습니다.",x:420,y:1219,w:368,h:115}]},{name:"10-version",w:824,h:1830,marks:[{label:"현재 버전",note:"지금 깔린 판 번호입니다.",x:415,y:509,w:295,h:38},{label:"새 버전 확인",note:"올라온 판이 있는지 봅니다. 있으면 받아서 설치 버튼이 나타납니다.",x:86,y:701,w:652,h:70},{label:"결제 · 환불 규정",note:"언제든 다시 읽어 보실 수 있습니다.",x:86,y:1087,w:652,h:96},{label:"업데이트 내역",note:"펼치면 판마다 언제 무엇이 바뀌었는지 나옵니다.",x:86,y:1195,w:652,h:62},{label:"기기 진단",note:"눈썹이나 입술이 안 보일 때 펼쳐서 캡처해 보내주세요.",x:86,y:1269,w:652,h:62}]}]},fr:{shots:[{name:"01k-kakao",w:824,h:1830,marks:[{label:"상호 · 성함 · 연락처",note:"체험을 시작할 때 상호 · 원장님 성함 · 연락처를 한 번 적습니다. 구매하시면 이 정보로 바로 등록 키를 발급해 드립니다.",x:74,y:507,w:676,h:98},{label:"담당 엠버서더",note:"소개해 주신 엠버서더 원장님을 고릅니다. 따로 없으면 맨 아래 「엠버서더 없음」을 고르세요. 엠버서더가 보낸 링크로 들어오면 미리 골라져 있습니다.",x:74,y:1174,w:676,h:139},{label:"어디서 보고 오셨나요?",note:"PMUS 를 알게 된 곳을 눌러 고릅니다. 여러 개 골라도 됩니다.",x:74,y:1332,w:676,h:489}]},{name:"01a-trial",w:824,h:1830,marks:[{label:"체험 끝나는 날",note:"처음 연 때부터 30일입니다. 그동안 모든 기능을 쓰실 수 있습니다.",x:339,y:775,w:178,h:32},{label:"결제 · 환불 규정",note:"30일 뒤 버전 선택 · 환불 규정이 있습니다. 버전 화면에서도 다시 볼 수 있습니다.",x:86,y:1032,w:318,h:100},{label:"시작하기",note:"누르면 바로 사진 넣는 화면으로 갑니다.",x:420,y:1032,w:318,h:100}]},{name:"01c-policy",w:824,h:1830,marks:[{label:"결제 · 환불 규정",note:"30일 무료 이용, 구매 후 환불, 유료 이용권 중도 해지 계산, 문의처가 모두 여기 있습니다.",x:86,y:170,w:652,h:1420},{label:"닫기",note:"읽은 뒤 닫습니다.",x:86,y:1590,w:652,h:70}]},{name:"01-license",w:824,h:1830,marks:[{label:"무료 기간이 끝났습니다",note:"30일 무료 체험이 끝나면 이 화면으로 바뀝니다. 등록 키를 받으셨다면 여기에 넣습니다.",x:74,y:593,w:676,h:42},{label:"기기 코드",note:"이 코드를 판매처로 보내면 등록 키를 받습니다. 기기마다 다릅니다.",x:274,y:1033,w:286,h:38},{label:"복사",note:"눌러서 복사한 뒤 카톡으로 붙여넣어 보내세요.",x:580,y:1017,w:140,h:70},{label:"등록 키 넣는 칸",note:"받은 키를 그대로 붙여넣습니다.",x:74,y:1444,w:676,h:201},{label:"등록하기",note:"누르면 바로 쓸 수 있습니다.",x:74,y:1681,w:676,h:90}]},{name:"02-photo-empty",w:824,h:1830,marks:[{label:"버전",note:"새 버전 확인과 기기 진단이 여기 있습니다.",x:490,y:35,w:124,h:54},{label:"카메라로 촬영",note:"격자와 얼굴 타원이 있는 촬영 화면이 열립니다.",x:78,y:595,w:668,h:90},{label:"앨범에서 선택",note:"이미 찍어 둔 사진을 고릅니다.",x:78,y:703,w:668,h:90}]},{name:"02b-camera",w:824,h:1830,marks:[{label:"앞/뒤 전환",note:"전면 카메라와 후면 카메라를 바꿉니다.",x:441,y:20,w:207,h:70},{label:"촬영",note:"눌러서 직접 찍습니다. 기울어진 사진은 수평을 자동으로 맞춥니다.",x:344,y:1658,w:136,h:136},{label:"닫기",note:"찍지 않고 나갑니다.",x:665,y:20,w:135,h:70}]},{name:"03-photo-loaded",w:824,h:1830,marks:[{label:"얼굴 인식 완료",note:"초록색으로 바뀌면 준비 끝입니다. 빨간색이면 사진을 다시 찍어 주세요.",x:553,y:802,w:205,h:48},{label:"사진 크기",note:"너무 작으면 결과가 거칠어집니다.",x:66,y:811,w:136,h:30},{label:"다른 사진 선택",note:"마음에 안 들면 여기서 바꿉니다.",x:62,y:874,w:342,h:70}]},{name:"04-mode",w:824,h:1830,marks:[{label:"눈썹",note:"눈썹 시술을 볼 때.",x:50,y:890,w:354,h:78},{label:"입술",note:"입술 시술을 볼 때. 눈썹을 먼저 하고 넘어와도 사진은 그대로 쓰입니다.",x:420,y:890,w:354,h:78},{label:"퀵",note:"고객님 앞에서 바로 조절할 때. 자주 쓰는 값만 크게 나옵니다.",x:36,y:1114,w:368,h:115},{label:"메뉴얼",note:"디자인을 고르고 세부까지 맞출 때.",x:420,y:1114,w:368,h:115},{label:"아이라인 · 헤어라인 (준비 중)",note:"곧 추가될 시뮬레이터입니다. 완성되면 업데이트로 바로 열립니다.",x:50,y:984,w:354,h:96}]},{name:"05-brow-designs",w:824,h:1830,marks:[{label:"디자인 탭",note:"자연결 · 그라데이션 · 콤보(각 일자 · 세미아치 · 아치), 남성, 내 디자인. 탭을 고르고 디자인을 누르면 바로 편집 화면으로 넘어갑니다.",x:36,y:1589,w:752,h:204}]},{name:"11-design-add",w:824,h:1830,marks:[{label:"종이 배경이 지워진 모습",note:"종이에 그린 눈썹을 찍어 올리면 종이를 지우고 눈썹만 남깁니다. 배경이 투명한 PNG 도 그대로 됩니다.",x:108,y:438,w:608,h:195},{label:"디자인 이름",note:"나중에 목록에서 알아보실 이름. 예) 원장님 시그니처 아치",x:86,y:1189,w:652,h:89},{label:"좌우 뒤집기",note:"올린 그림이 오른쪽 눈썹이면 눌러서 왼쪽으로 뒤집습니다.",x:86,y:1322,w:652,h:70},{label:"등록",note:"누르면 [내 디자인] 탭에 들어가고 바로 쓰실 수 있습니다.",x:420,y:1408,w:318,h:70}]},{name:"11b-design-applied",w:824,h:1830,marks:[]},{name:"11c-design-mine",w:824,h:1830,marks:[{label:"디자인 탭 (인덱스)",note:"자연결 · 그라데이션 · 콤보 · 남성 · 내 디자인. 탭을 누르면 그 묶음만 보입니다.",x:36,y:1337,w:752,h:72},{label:"등록한 내 디자인",note:"누르면 바로 편집 화면으로 넘어갑니다. 오른쪽 위 × 로 지울 수 있습니다.",x:62,y:1435,w:221,h:165}]},{name:"06-brow-manual",w:824,h:1830,marks:[]},{name:"12-brow-color",w:824,h:1830,marks:[{label:"색상 프리셋",note:"기본 여섯 가지와 맨 아래 사용자 선택이 있습니다.",x:54,y:1758,w:297,h:84},{label:"임의 색상 선택",note:"누르면 색을 직접 집는 판이 열립니다. 쓰시는 색소에 맞춰 정확히 맞추실 때.",x:344,y:1579,w:354,h:110},{label:"지금 색과 값",note:"고른 색과 그 값(HEX·RGB)이 바로 보입니다. 같은 색을 다음에 다시 쓰실 때 적어두세요.",x:397,y:1739,w:72,h:72}]},{name:"07h-brow-map",w:824,h:1830,marks:[{label:"🧭 얼굴 기준 브로우 매핑",note:"켜면 콧방울에서 앞머리 · 눈썹산 · 꼬리 세 줄과 수평선이 사진 위에 그려집니다.",x:74,y:1501,w:40,h:40},{label:"디자인 잠깐 숨기기",note:"눈썹을 얹기 전 맨얼굴 위에서 자리를 먼저 잡아 볼 때.",x:78,y:1565,w:40,h:40}]},{name:"13-save",w:824,h:1830,marks:[{label:"변형된 예상 디자인 고화질 저장 (PNG)",note:"지금 화면 그대로 폰 사진첩에 들어갑니다. 평소에 쓰시는 저장은 이것입니다.",x:24,y:1673,w:776,h:84},{label:"Before / After 2분할 비교 저장 (PNG)",note:"시술 전과 예상 디자인을 한 장에 나란히 담아 저장합니다. 고객님께 보내드릴 때 좋습니다.",x:24,y:1781,w:776,h:84}]},{name:"13b-history",w:824,h:1830,marks:[{label:"몇 장 저장했는지",note:"이번 상담에서 저장한 장수입니다. 여러 디자인을 저장해 두고 골라 보여드리세요.",x:76,y:1633,w:231,h:52},{label:"전체 비우기",note:"손님이 바뀔 때 히스토리만 비웁니다. 사진첩에 저장한 것은 그대로 남습니다.",x:76,y:1701,w:217,h:80}]},{name:"14-compare",w:824,h:1830,marks:[{label:"시술 전 · 예상 디자인 · 비교",note:"고객님께 보여드릴 때 이 셋을 오갑니다. 비교를 누르면 한 화면에서 나눠 보입니다.",x:16,y:92,w:489,h:64},{label:"가운데 선을 끌어서",note:"선을 좌우로 끌면 왼쪽은 시술 전, 오른쪽은 예상 디자인이 됩니다. 고객님이 직접 끌어보시게 하면 반응이 좋습니다.",x:0,y:333,w:824,h:1497}]},{name:"07-brow-quick",w:824,h:1830,marks:[{label:"디자인 넘겨 고르기",note:"좌우로 밀어서 바꿉니다. 설정 화면까지 되돌아가지 않아도 됩니다.",x:42,y:1514,w:668,h:147},{label:"대표 색상 4종",note:"현장에서 자주 쓰는 넷만. 나머지는 메뉴얼 색상 탭에 있습니다.",x:24,y:1741,w:704,h:132}]},{name:"07c-brow-natfade",w:824,h:1830,marks:[{label:"기존 눈썹 진하기",note:"100 은 사진 그대로, 0 은 원래 눈썹 자리에 피부만 보입니다. 눈썹이 진한 고객님은 먼저 낮추세요.",x:24,y:1640,w:704,h:60},{label:"원래 눈썹이 흐려진 모습",note:"그 위에 고른 디자인만 또렷하게 보여 차이를 설명하기 쉽습니다.",x:0,y:333,w:824,h:1497}]},{name:"07f-brow-heal",w:824,h:1830,marks:[{label:"🩹 기존 눈썹 잔흔 지우기",note:"누르면 노랗게 켜집니다. 켜 둔 동안은 눈썹이 끌리지 않고, 문지른 자리가 주변 피부로 메워집니다. 다 하면 한 번 더 눌러 끕니다.",x:24,y:1544,w:704,h:108},{label:"남은 자국을 문지르기",note:"기존 눈썹 진하기를 낮춰도 남는 회색 그림자 · 털 자국 위를 손가락으로 문지릅니다. '시술 전' 사진은 원본 그대로입니다.",x:0,y:333,w:824,h:1497}]},{name:"07b-brow-shape",w:824,h:1830,marks:[{label:"↔️ 길이",note:"꼬리 쪽으로 길게 / 짧게.",x:24,y:1478,w:704,h:60},{label:"↕️ 눈썹 두께",note:"위아래 굵기.",x:24,y:1676,w:704,h:60}]},{name:"07d-brow-peak",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 위치",note:"앞머리와 꼬리는 그대로 두고 눈썹산만 앞(앞머리 쪽) · 뒤(꼬리 쪽)로 옮깁니다.",x:24,y:1406,w:704,h:60},{label:"눈동자 끝 · 눈꼬리 기준선",note:"조절바를 움직이는 동안 기준선과 지금 산 자리(금색 점)가 잠깐 보입니다.",x:0,y:333,w:824,h:1497}]},{name:"07g-brow-arch",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 두께",note:"앞머리 · 아랫선은 그대로, 앞머리에서 산까지 윗선 경사만 올라가며 두꺼워집니다.",x:24,y:1440,w:704,h:60},{label:"🔺 눈썹산 각진 정도",note:"왼쪽 둥글게 · 오른쪽 각지게.",x:24,y:1707,w:704,h:60}]},{name:"07e-brow-side",w:824,h:1830,marks:[{label:"왼쪽 (또는 오른쪽)",note:"누르면 조절바가 그쪽 눈썹만 바꿉니다. 짝짝이 눈썹을 맞출 때 씁니다.",x:328,y:186,w:161,h:63},{label:"지금 한쪽만 조절 중",note:"이 안내가 보이는 동안은 한쪽만 바뀝니다. [함께] 를 누르면 다시 양쪽을 같이 바꿉니다.",x:20,y:1338,w:784,h:109}]},{name:"15-carry",w:824,h:1830,marks:[{label:"이어서 편집합니다",note:"앞서 한 작업이 있을 때만 나옵니다. 어느 사진 위에서 이어갈지 고르라는 안내입니다.",x:36,y:918,w:752,h:71},{label:"밑그림 고르기",note:"앞 작업이 얹힌 사진과 맨얼굴 중에서 고릅니다. 둘 다 보여드리려면 앞 작업이 얹힌 쪽을 고르세요.",x:36,y:1005,w:752,h:247},{label:"이 사진으로 편집하기",note:"고른 사진 위에서 다음 부위를 시작합니다.",x:36,y:1271,w:752,h:96}]},{name:"16-both",w:824,h:1830,marks:[]},{name:"08-lip-quick",w:824,h:1830,marks:[{label:"시술선",note:"예정선을 켜고 끕니다. 고객님께 보여드릴 땐 꺼야 결과만 깔끔합니다.",x:334,y:194,w:278,h:63},{label:"틴트 채움",note:"선 안쪽에 색을 채울지 정합니다.",x:16,y:267,w:355,h:58},{label:"재추출",note:"입술선이 어긋났을 때 다시 인식시킵니다.",x:332,y:335,w:176,h:63},{label:"원본복원",note:"인식 직후 선으로 되돌립니다.",x:518,y:335,w:245,h:63}]},{name:"09-lip-manual",w:824,h:1830,marks:[{label:"메뉴얼 탭 4개",note:"윗입술 · 아랫입술 · 색상 · 저장.",x:0,y:1338,w:824,h:139}]},{name:"04b-standard-lip",w:824,h:1830,marks:[{label:"기본 입술선으로 시작",note:"입술 인식이 안 되는 기기에서 켜세요. 표준 입술선을 얼굴 위에 놓고 끌어서 맞춥니다. 한 번 켜두면 계속 유지됩니다.",x:36,y:1358,w:752,h:267},{label:"메뉴얼을 골랐을 때만",note:"입술 + 메뉴얼 을 고르셔야 이 선택이 나타납니다. 퀵에는 없습니다.",x:420,y:1219,w:368,h:115}]},{name:"10-version",w:824,h:1830,marks:[{label:"현재 버전",note:"지금 깔린 판 번호입니다.",x:416,y:509,w:294,h:38},{label:"새 버전 확인",note:"올라온 판이 있는지 봅니다. 있으면 받아서 설치 버튼이 나타납니다.",x:86,y:701,w:652,h:70},{label:"결제 · 환불 규정",note:"언제든 다시 읽어 보실 수 있습니다.",x:86,y:1087,w:652,h:96},{label:"업데이트 내역",note:"펼치면 판마다 언제 무엇이 바뀌었는지 나옵니다.",x:86,y:1195,w:652,h:62},{label:"기기 진단",note:"눈썹이나 입술이 안 보일 때 펼쳐서 캡처해 보내주세요.",x:86,y:1269,w:652,h:62}]}]},pt:{shots:[{name:"01k-kakao",w:824,h:1830,marks:[{label:"상호 · 성함 · 연락처",note:"체험을 시작할 때 상호 · 원장님 성함 · 연락처를 한 번 적습니다. 구매하시면 이 정보로 바로 등록 키를 발급해 드립니다.",x:74,y:507,w:676,h:98},{label:"담당 엠버서더",note:"소개해 주신 엠버서더 원장님을 고릅니다. 따로 없으면 맨 아래 「엠버서더 없음」을 고르세요. 엠버서더가 보낸 링크로 들어오면 미리 골라져 있습니다.",x:74,y:1131,w:676,h:139},{label:"어디서 보고 오셨나요?",note:"PMUS 를 알게 된 곳을 눌러 고릅니다. 여러 개 골라도 됩니다.",x:74,y:1290,w:676,h:445}]},{name:"01a-trial",w:824,h:1830,marks:[{label:"체험 끝나는 날",note:"처음 연 때부터 30일입니다. 그동안 모든 기능을 쓰실 수 있습니다.",x:275,y:775,w:202,h:32},{label:"결제 · 환불 규정",note:"30일 뒤 버전 선택 · 환불 규정이 있습니다. 버전 화면에서도 다시 볼 수 있습니다.",x:86,y:1032,w:318,h:100},{label:"시작하기",note:"누르면 바로 사진 넣는 화면으로 갑니다.",x:420,y:1032,w:318,h:100}]},{name:"01c-policy",w:824,h:1830,marks:[{label:"결제 · 환불 규정",note:"30일 무료 이용, 구매 후 환불, 유료 이용권 중도 해지 계산, 문의처가 모두 여기 있습니다.",x:86,y:170,w:652,h:1420},{label:"닫기",note:"읽은 뒤 닫습니다.",x:86,y:1590,w:652,h:70}]},{name:"01-license",w:824,h:1830,marks:[{label:"무료 기간이 끝났습니다",note:"30일 무료 체험이 끝나면 이 화면으로 바뀝니다. 등록 키를 받으셨다면 여기에 넣습니다.",x:74,y:593,w:676,h:42},{label:"기기 코드",note:"이 코드를 판매처로 보내면 등록 키를 받습니다. 기기마다 다릅니다.",x:313,y:1033,w:247,h:38},{label:"복사",note:"눌러서 복사한 뒤 카톡으로 붙여넣어 보내세요.",x:580,y:1017,w:140,h:70},{label:"등록 키 넣는 칸",note:"받은 키를 그대로 붙여넣습니다.",x:74,y:1408,w:676,h:201},{label:"등록하기",note:"누르면 바로 쓸 수 있습니다.",x:74,y:1645,w:676,h:90}]},{name:"02-photo-empty",w:824,h:1830,marks:[{label:"버전",note:"새 버전 확인과 기기 진단이 여기 있습니다.",x:488,y:35,w:119,h:54},{label:"카메라로 촬영",note:"격자와 얼굴 타원이 있는 촬영 화면이 열립니다.",x:78,y:558,w:668,h:90},{label:"앨범에서 선택",note:"이미 찍어 둔 사진을 고릅니다.",x:78,y:666,w:668,h:90}]},{name:"02b-camera",w:824,h:1830,marks:[{label:"앞/뒤 전환",note:"전면 카메라와 후면 카메라를 바꿉니다.",x:418,y:20,w:234,h:70},{label:"촬영",note:"눌러서 직접 찍습니다. 기울어진 사진은 수평을 자동으로 맞춥니다.",x:344,y:1658,w:136,h:136},{label:"닫기",note:"찍지 않고 나갑니다.",x:668,y:20,w:132,h:70}]},{name:"03-photo-loaded",w:824,h:1830,marks:[{label:"얼굴 인식 완료",note:"초록색으로 바뀌면 준비 끝입니다. 빨간색이면 사진을 다시 찍어 주세요.",x:514,y:802,w:244,h:48},{label:"사진 크기",note:"너무 작으면 결과가 거칠어집니다.",x:66,y:811,w:136,h:30},{label:"다른 사진 선택",note:"마음에 안 들면 여기서 바꿉니다.",x:62,y:874,w:289,h:70}]},{name:"04-mode",w:824,h:1830,marks:[{label:"눈썹",note:"눈썹 시술을 볼 때.",x:50,y:890,w:354,h:78},{label:"입술",note:"입술 시술을 볼 때. 눈썹을 먼저 하고 넘어와도 사진은 그대로 쓰입니다.",x:420,y:890,w:354,h:78},{label:"퀵",note:"고객님 앞에서 바로 조절할 때. 자주 쓰는 값만 크게 나옵니다.",x:36,y:1114,w:368,h:115},{label:"메뉴얼",note:"디자인을 고르고 세부까지 맞출 때.",x:420,y:1114,w:368,h:115},{label:"아이라인 · 헤어라인 (준비 중)",note:"곧 추가될 시뮬레이터입니다. 완성되면 업데이트로 바로 열립니다.",x:50,y:984,w:354,h:96}]},{name:"05-brow-designs",w:824,h:1830,marks:[{label:"디자인 탭",note:"자연결 · 그라데이션 · 콤보(각 일자 · 세미아치 · 아치), 남성, 내 디자인. 탭을 고르고 디자인을 누르면 바로 편집 화면으로 넘어갑니다.",x:36,y:1589,w:752,h:204}]},{name:"11-design-add",w:824,h:1830,marks:[{label:"종이 배경이 지워진 모습",note:"종이에 그린 눈썹을 찍어 올리면 종이를 지우고 눈썹만 남깁니다. 배경이 투명한 PNG 도 그대로 됩니다.",x:108,y:438,w:608,h:195},{label:"디자인 이름",note:"나중에 목록에서 알아보실 이름. 예) 원장님 시그니처 아치",x:86,y:1189,w:652,h:89},{label:"좌우 뒤집기",note:"올린 그림이 오른쪽 눈썹이면 눌러서 왼쪽으로 뒤집습니다.",x:86,y:1322,w:652,h:70},{label:"등록",note:"누르면 [내 디자인] 탭에 들어가고 바로 쓰실 수 있습니다.",x:420,y:1408,w:318,h:70}]},{name:"11b-design-applied",w:824,h:1830,marks:[]},{name:"11c-design-mine",w:824,h:1830,marks:[{label:"디자인 탭 (인덱스)",note:"자연결 · 그라데이션 · 콤보 · 남성 · 내 디자인. 탭을 누르면 그 묶음만 보입니다.",x:36,y:1337,w:752,h:72},{label:"등록한 내 디자인",note:"누르면 바로 편집 화면으로 넘어갑니다. 오른쪽 위 × 로 지울 수 있습니다.",x:62,y:1435,w:221,h:165}]},{name:"06-brow-manual",w:824,h:1830,marks:[]},{name:"12-brow-color",w:824,h:1830,marks:[{label:"색상 프리셋",note:"기본 여섯 가지와 맨 아래 사용자 선택이 있습니다.",x:54,y:1717,w:297,h:84},{label:"임의 색상 선택",note:"누르면 색을 직접 집는 판이 열립니다. 쓰시는 색소에 맞춰 정확히 맞추실 때.",x:371,y:1579,w:327,h:69},{label:"지금 색과 값",note:"고른 색과 그 값(HEX·RGB)이 바로 보입니다. 같은 색을 다음에 다시 쓰실 때 적어두세요.",x:397,y:1698,w:72,h:72}]},{name:"07h-brow-map",w:824,h:1830,marks:[{label:"🧭 얼굴 기준 브로우 매핑",note:"켜면 콧방울에서 앞머리 · 눈썹산 · 꼬리 세 줄과 수평선이 사진 위에 그려집니다.",x:74,y:1516,w:38,h:40},{label:"디자인 잠깐 숨기기",note:"눈썹을 얹기 전 맨얼굴 위에서 자리를 먼저 잡아 볼 때.",x:78,y:1596,w:40,h:40}]},{name:"13-save",w:824,h:1830,marks:[{label:"💾 저장 탭",note:"메뉴얼 탭 맨 오른쪽입니다. 저장과 히스토리가 모두 여기 있습니다.",x:717,y:1346,w:108,h:113},{label:"변형된 예상 디자인 고화질 저장 (PNG)",note:"지금 화면 그대로 폰 사진첩에 들어갑니다. 평소에 쓰시는 저장은 이것입니다.",x:24,y:1673,w:776,h:84},{label:"Before / After 2분할 비교 저장 (PNG)",note:"시술 전과 예상 디자인을 한 장에 나란히 담아 저장합니다. 고객님께 보내드릴 때 좋습니다.",x:24,y:1781,w:776,h:84}]},{name:"13b-history",w:824,h:1830,marks:[{label:"몇 장 저장했는지",note:"이번 상담에서 저장한 장수입니다. 여러 디자인을 저장해 두고 골라 보여드리세요.",x:76,y:1596,w:145,h:52},{label:"전체 비우기",note:"손님이 바뀔 때 히스토리만 비웁니다. 사진첩에 저장한 것은 그대로 남습니다.",x:76,y:1664,w:243,h:80}]},{name:"14-compare",w:824,h:1830,marks:[{label:"시술 전 · 예상 디자인 · 비교",note:"고객님께 보여드릴 때 이 셋을 오갑니다. 비교를 누르면 한 화면에서 나눠 보입니다.",x:16,y:92,w:514,h:64},{label:"가운데 선을 끌어서",note:"선을 좌우로 끌면 왼쪽은 시술 전, 오른쪽은 예상 디자인이 됩니다. 고객님이 직접 끌어보시게 하면 반응이 좋습니다.",x:0,y:333,w:824,h:1497}]},{name:"07-brow-quick",w:824,h:1830,marks:[{label:"디자인 넘겨 고르기",note:"좌우로 밀어서 바꿉니다. 설정 화면까지 되돌아가지 않아도 됩니다.",x:42,y:1514,w:668,h:147},{label:"대표 색상 4종",note:"현장에서 자주 쓰는 넷만. 나머지는 메뉴얼 색상 탭에 있습니다.",x:24,y:1741,w:704,h:132}]},{name:"07c-brow-natfade",w:824,h:1830,marks:[{label:"기존 눈썹 진하기",note:"100 은 사진 그대로, 0 은 원래 눈썹 자리에 피부만 보입니다. 눈썹이 진한 고객님은 먼저 낮추세요.",x:24,y:1639,w:704,h:60},{label:"원래 눈썹이 흐려진 모습",note:"그 위에 고른 디자인만 또렷하게 보여 차이를 설명하기 쉽습니다.",x:0,y:333,w:824,h:1497}]},{name:"07f-brow-heal",w:824,h:1830,marks:[{label:"🩹 기존 눈썹 잔흔 지우기",note:"누르면 노랗게 켜집니다. 켜 둔 동안은 눈썹이 끌리지 않고, 문지른 자리가 주변 피부로 메워집니다. 다 하면 한 번 더 눌러 끕니다.",x:24,y:1544,w:704,h:83},{label:"남은 자국을 문지르기",note:"기존 눈썹 진하기를 낮춰도 남는 회색 그림자 · 털 자국 위를 손가락으로 문지릅니다. '시술 전' 사진은 원본 그대로입니다.",x:0,y:333,w:824,h:1497}]},{name:"07b-brow-shape",w:824,h:1830,marks:[{label:"↔️ 길이",note:"꼬리 쪽으로 길게 / 짧게.",x:24,y:1478,w:704,h:60},{label:"↕️ 눈썹 두께",note:"위아래 굵기.",x:24,y:1715,w:704,h:60}]},{name:"07d-brow-peak",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 위치",note:"앞머리와 꼬리는 그대로 두고 눈썹산만 앞(앞머리 쪽) · 뒤(꼬리 쪽)로 옮깁니다.",x:24,y:1405,w:704,h:60},{label:"눈동자 끝 · 눈꼬리 기준선",note:"조절바를 움직이는 동안 기준선과 지금 산 자리(금색 점)가 잠깐 보입니다.",x:0,y:333,w:824,h:1497}]},{name:"07g-brow-arch",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 두께",note:"앞머리 · 아랫선은 그대로, 앞머리에서 산까지 윗선 경사만 올라가며 두꺼워집니다.",x:24,y:1439,w:704,h:60},{label:"🔺 눈썹산 각진 정도",note:"왼쪽 둥글게 · 오른쪽 각지게.",x:24,y:1706,w:704,h:60}]},{name:"07e-brow-side",w:824,h:1830,marks:[{label:"왼쪽 (또는 오른쪽)",note:"누르면 조절바가 그쪽 눈썹만 바꿉니다. 짝짝이 눈썹을 맞출 때 씁니다.",x:286,y:186,w:181,h:63},{label:"지금 한쪽만 조절 중",note:"이 안내가 보이는 동안은 한쪽만 바뀝니다. [함께] 를 누르면 다시 양쪽을 같이 바꿉니다.",x:20,y:1338,w:784,h:109}]},{name:"15-carry",w:824,h:1830,marks:[{label:"이어서 편집합니다",note:"앞서 한 작업이 있을 때만 나옵니다. 어느 사진 위에서 이어갈지 고르라는 안내입니다.",x:36,y:956,w:752,h:71},{label:"밑그림 고르기",note:"앞 작업이 얹힌 사진과 맨얼굴 중에서 고릅니다. 둘 다 보여드리려면 앞 작업이 얹힌 쪽을 고르세요.",x:36,y:1043,w:752,h:247},{label:"이 사진으로 편집하기",note:"고른 사진 위에서 다음 부위를 시작합니다.",x:36,y:1309,w:752,h:96}]},{name:"16-both",w:824,h:1830,marks:[]},{name:"08-lip-quick",w:824,h:1830,marks:[{label:"시술선",note:"예정선을 켜고 끕니다. 고객님께 보여드릴 땐 꺼야 결과만 깔끔합니다.",x:292,y:194,w:253,h:63},{label:"틴트 채움",note:"선 안쪽에 색을 채울지 정합니다.",x:16,y:267,w:354,h:58},{label:"재추출",note:"입술선이 어긋났을 때 다시 인식시킵니다.",x:341,y:335,w:164,h:63},{label:"원본복원",note:"인식 직후 선으로 되돌립니다.",x:514,y:335,w:254,h:63}]},{name:"09-lip-manual",w:824,h:1830,marks:[{label:"메뉴얼 탭 4개",note:"윗입술 · 아랫입술 · 색상 · 저장.",x:0,y:1338,w:824,h:139}]},{name:"04b-standard-lip",w:824,h:1830,marks:[{label:"기본 입술선으로 시작",note:"입술 인식이 안 되는 기기에서 켜세요. 표준 입술선을 얼굴 위에 놓고 끌어서 맞춥니다. 한 번 켜두면 계속 유지됩니다.",x:36,y:1396,w:752,h:230},{label:"메뉴얼을 골랐을 때만",note:"입술 + 메뉴얼 을 고르셔야 이 선택이 나타납니다. 퀵에는 없습니다.",x:420,y:1257,w:368,h:115}]},{name:"10-version",w:824,h:1830,marks:[{label:"현재 버전",note:"지금 깔린 판 번호입니다.",x:416,y:509,w:294,h:38},{label:"새 버전 확인",note:"올라온 판이 있는지 봅니다. 있으면 받아서 설치 버튼이 나타납니다.",x:86,y:701,w:652,h:70},{label:"결제 · 환불 규정",note:"언제든 다시 읽어 보실 수 있습니다.",x:86,y:1087,w:652,h:96},{label:"업데이트 내역",note:"펼치면 판마다 언제 무엇이 바뀌었는지 나옵니다.",x:86,y:1195,w:652,h:62},{label:"기기 진단",note:"눈썹이나 입술이 안 보일 때 펼쳐서 캡처해 보내주세요.",x:86,y:1269,w:652,h:62}]}]},ru:{shots:[{name:"01k-kakao",w:824,h:1830,marks:[{label:"상호 · 성함 · 연락처",note:"체험을 시작할 때 상호 · 원장님 성함 · 연락처를 한 번 적습니다. 구매하시면 이 정보로 바로 등록 키를 발급해 드립니다.",x:74,y:592,w:676,h:98},{label:"담당 엠버서더",note:"소개해 주신 엠버서더 원장님을 고릅니다. 따로 없으면 맨 아래 「엠버서더 없음」을 고르세요. 엠버서더가 보낸 링크로 들어오면 미리 골라져 있습니다.",x:74,y:1258,w:676,h:139},{label:"어디서 보고 오셨나요?",note:"PMUS 를 알게 된 곳을 눌러 고릅니다. 여러 개 골라도 됩니다.",x:74,y:1417,w:676,h:526}]},{name:"01a-trial",w:824,h:1830,marks:[{label:"체험 끝나는 날",note:"처음 연 때부터 30일입니다. 그동안 모든 기능을 쓰실 수 있습니다.",x:344,y:790,w:171,h:32},{label:"결제 · 환불 규정",note:"30일 뒤 버전 선택 · 환불 규정이 있습니다. 버전 화면에서도 다시 볼 수 있습니다.",x:86,y:1046,w:318,h:100},{label:"시작하기",note:"누르면 바로 사진 넣는 화면으로 갑니다.",x:420,y:1046,w:318,h:100}]},{name:"01c-policy",w:824,h:1830,marks:[{label:"결제 · 환불 규정",note:"30일 무료 이용, 구매 후 환불, 유료 이용권 중도 해지 계산, 문의처가 모두 여기 있습니다.",x:86,y:170,w:652,h:1420},{label:"닫기",note:"읽은 뒤 닫습니다.",x:86,y:1590,w:652,h:70}]},{name:"01-license",w:824,h:1830,marks:[{label:"무료 기간이 끝났습니다",note:"30일 무료 체험이 끝나면 이 화면으로 바뀝니다. 등록 키를 받으셨다면 여기에 넣습니다.",x:74,y:593,w:676,h:42},{label:"기기 코드",note:"이 코드를 판매처로 보내면 등록 키를 받습니다. 기기마다 다릅니다.",x:253,y:1033,w:247,h:38},{label:"복사",note:"눌러서 복사한 뒤 카톡으로 붙여넣어 보내세요.",x:521,y:1017,w:208,h:70},{label:"등록 키 넣는 칸",note:"받은 키를 그대로 붙여넣습니다.",x:74,y:1408,w:676,h:201},{label:"등록하기",note:"누르면 바로 쓸 수 있습니다.",x:74,y:1645,w:676,h:90}]},{name:"02-photo-empty",w:824,h:1830,marks:[{label:"버전",note:"새 버전 확인과 기기 진단이 여기 있습니다.",x:264,y:35,w:125,h:54},{label:"카메라로 촬영",note:"격자와 얼굴 타원이 있는 촬영 화면이 열립니다.",x:78,y:595,w:668,h:90},{label:"앨범에서 선택",note:"이미 찍어 둔 사진을 고릅니다.",x:78,y:703,w:668,h:90}]},{name:"02b-camera",w:824,h:1830,marks:[{label:"앞/뒤 전환",note:"전면 카메라와 후면 카메라를 바꿉니다.",x:394,y:20,w:232,h:100},{label:"촬영",note:"눌러서 직접 찍습니다. 기울어진 사진은 수평을 자동으로 맞춥니다.",x:344,y:1658,w:136,h:136},{label:"닫기",note:"찍지 않고 나갑니다.",x:642,y:35,w:158,h:70}]},{name:"03-photo-loaded",w:824,h:1830,marks:[{label:"얼굴 인식 완료",note:"초록색으로 바뀌면 준비 끝입니다. 빨간색이면 사진을 다시 찍어 주세요.",x:523,y:802,w:235,h:48},{label:"사진 크기",note:"너무 작으면 결과가 거칠어집니다.",x:66,y:811,w:136,h:30},{label:"다른 사진 선택",note:"마음에 안 들면 여기서 바꿉니다.",x:62,y:874,w:329,h:70}]},{name:"04-mode",w:824,h:1830,marks:[{label:"눈썹",note:"눈썹 시술을 볼 때.",x:50,y:860,w:354,h:78},{label:"입술",note:"입술 시술을 볼 때. 눈썹을 먼저 하고 넘어와도 사진은 그대로 쓰입니다.",x:420,y:860,w:354,h:78},{label:"퀵",note:"고객님 앞에서 바로 조절할 때. 자주 쓰는 값만 크게 나옵니다.",x:36,y:1084,w:368,h:145},{label:"메뉴얼",note:"디자인을 고르고 세부까지 맞출 때.",x:420,y:1084,w:368,h:145},{label:"아이라인 · 헤어라인 (준비 중)",note:"곧 추가될 시뮬레이터입니다. 완성되면 업데이트로 바로 열립니다.",x:50,y:954,w:354,h:96}]},{name:"05-brow-designs",w:824,h:1830,marks:[{label:"디자인 탭",note:"자연결 · 그라데이션 · 콤보(각 일자 · 세미아치 · 아치), 남성, 내 디자인. 탭을 고르고 디자인을 누르면 바로 편집 화면으로 넘어갑니다.",x:36,y:1589,w:752,h:204}]},{name:"11-design-add",w:824,h:1830,marks:[{label:"종이 배경이 지워진 모습",note:"종이에 그린 눈썹을 찍어 올리면 종이를 지우고 눈썹만 남깁니다. 배경이 투명한 PNG 도 그대로 됩니다.",x:108,y:418,w:608,h:195},{label:"디자인 이름",note:"나중에 목록에서 알아보실 이름. 예) 원장님 시그니처 아치",x:86,y:1209,w:652,h:89},{label:"좌우 뒤집기",note:"올린 그림이 오른쪽 눈썹이면 눌러서 왼쪽으로 뒤집습니다.",x:86,y:1342,w:652,h:70},{label:"등록",note:"누르면 [내 디자인] 탭에 들어가고 바로 쓰실 수 있습니다.",x:420,y:1428,w:318,h:70}]},{name:"11b-design-applied",w:824,h:1830,marks:[]},{name:"11c-design-mine",w:824,h:1830,marks:[{label:"디자인 탭 (인덱스)",note:"자연결 · 그라데이션 · 콤보 · 남성 · 내 디자인. 탭을 누르면 그 묶음만 보입니다.",x:36,y:1337,w:752,h:72},{label:"등록한 내 디자인",note:"누르면 바로 편집 화면으로 넘어갑니다. 오른쪽 위 × 로 지울 수 있습니다.",x:62,y:1435,w:221,h:165}]},{name:"06-brow-manual",w:824,h:1830,marks:[]},{name:"12-brow-color",w:824,h:1830,marks:[{label:"색상 프리셋",note:"기본 여섯 가지와 맨 아래 사용자 선택이 있습니다.",x:54,y:1717,w:297,h:84},{label:"임의 색상 선택",note:"누르면 색을 직접 집는 판이 열립니다. 쓰시는 색소에 맞춰 정확히 맞추실 때.",x:469,y:1579,w:229,h:69},{label:"지금 색과 값",note:"고른 색과 그 값(HEX·RGB)이 바로 보입니다. 같은 색을 다음에 다시 쓰실 때 적어두세요.",x:397,y:1698,w:72,h:72}]},{name:"07h-brow-map",w:824,h:1830,marks:[{label:"🧭 얼굴 기준 브로우 매핑",note:"켜면 콧방울에서 앞머리 · 눈썹산 · 꼬리 세 줄과 수평선이 사진 위에 그려집니다.",x:74,y:1501,w:40,h:40},{label:"디자인 잠깐 숨기기",note:"눈썹을 얹기 전 맨얼굴 위에서 자리를 먼저 잡아 볼 때.",x:78,y:1565,w:40,h:40}]},{name:"13-save",w:824,h:1830,marks:[{label:"변형된 예상 디자인 고화질 저장 (PNG)",note:"지금 화면 그대로 폰 사진첩에 들어갑니다. 평소에 쓰시는 저장은 이것입니다.",x:24,y:1673,w:776,h:84},{label:"Before / After 2분할 비교 저장 (PNG)",note:"시술 전과 예상 디자인을 한 장에 나란히 담아 저장합니다. 고객님께 보내드릴 때 좋습니다.",x:24,y:1781,w:776,h:84}]},{name:"13b-history",w:824,h:1830,marks:[{label:"몇 장 저장했는지",note:"이번 상담에서 저장한 장수입니다. 여러 디자인을 저장해 두고 골라 보여드리세요.",x:76,y:1633,w:215,h:52},{label:"전체 비우기",note:"손님이 바뀔 때 히스토리만 비웁니다. 사진첩에 저장한 것은 그대로 남습니다.",x:76,y:1701,w:266,h:80}]},{name:"14-compare",w:824,h:1830,marks:[{label:"시술 전 · 예상 디자인 · 비교",note:"고객님께 보여드릴 때 이 셋을 오갑니다. 비교를 누르면 한 화면에서 나눠 보입니다.",x:16,y:92,w:547,h:64},{label:"가운데 선을 끌어서",note:"선을 좌우로 끌면 왼쪽은 시술 전, 오른쪽은 예상 디자인이 됩니다. 고객님이 직접 끌어보시게 하면 반응이 좋습니다.",x:0,y:333,w:824,h:1497}]},{name:"07-brow-quick",w:824,h:1830,marks:[{label:"디자인 넘겨 고르기",note:"좌우로 밀어서 바꿉니다. 설정 화면까지 되돌아가지 않아도 됩니다.",x:42,y:1540,w:668,h:147}]},{name:"07c-brow-natfade",w:824,h:1830,marks:[{label:"기존 눈썹 진하기",note:"100 은 사진 그대로, 0 은 원래 눈썹 자리에 피부만 보입니다. 눈썹이 진한 고객님은 먼저 낮추세요.",x:24,y:1601,w:704,h:60},{label:"원래 눈썹이 흐려진 모습",note:"그 위에 고른 디자인만 또렷하게 보여 차이를 설명하기 쉽습니다.",x:0,y:333,w:824,h:1497}]},{name:"07f-brow-heal",w:824,h:1830,marks:[{label:"🩹 기존 눈썹 잔흔 지우기",note:"누르면 노랗게 켜집니다. 켜 둔 동안은 눈썹이 끌리지 않고, 문지른 자리가 주변 피부로 메워집니다. 다 하면 한 번 더 눌러 끕니다.",x:24,y:1544,w:704,h:108},{label:"남은 자국을 문지르기",note:"기존 눈썹 진하기를 낮춰도 남는 회색 그림자 · 털 자국 위를 손가락으로 문지릅니다. '시술 전' 사진은 원본 그대로입니다.",x:0,y:333,w:824,h:1497}]},{name:"07b-brow-shape",w:824,h:1830,marks:[{label:"↔️ 길이",note:"꼬리 쪽으로 길게 / 짧게.",x:24,y:1440,w:704,h:60},{label:"↕️ 눈썹 두께",note:"위아래 굵기.",x:24,y:1638,w:704,h:60}]},{name:"07d-brow-peak",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 위치",note:"앞머리와 꼬리는 그대로 두고 눈썹산만 앞(앞머리 쪽) · 뒤(꼬리 쪽)로 옮깁니다.",x:24,y:1405,w:704,h:60},{label:"눈동자 끝 · 눈꼬리 기준선",note:"조절바를 움직이는 동안 기준선과 지금 산 자리(금색 점)가 잠깐 보입니다.",x:0,y:333,w:824,h:1497}]},{name:"07g-brow-arch",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 두께",note:"앞머리 · 아랫선은 그대로, 앞머리에서 산까지 윗선 경사만 올라가며 두꺼워집니다.",x:24,y:1439,w:704,h:60},{label:"🔺 눈썹산 각진 정도",note:"왼쪽 둥글게 · 오른쪽 각지게.",x:24,y:1667,w:704,h:60}]},{name:"07e-brow-side",w:824,h:1830,marks:[{label:"왼쪽 (또는 오른쪽)",note:"누르면 조절바가 그쪽 눈썹만 바꿉니다. 짝짝이 눈썹을 맞출 때 씁니다.",x:319,y:186,w:136,h:63}]},{name:"15-carry",w:824,h:1830,marks:[{label:"이어서 편집합니다",note:"앞서 한 작업이 있을 때만 나옵니다. 어느 사진 위에서 이어갈지 고르라는 안내입니다.",x:36,y:880,w:752,h:71},{label:"밑그림 고르기",note:"앞 작업이 얹힌 사진과 맨얼굴 중에서 고릅니다. 둘 다 보여드리려면 앞 작업이 얹힌 쪽을 고르세요.",x:36,y:967,w:752,h:247},{label:"이 사진으로 편집하기",note:"고른 사진 위에서 다음 부위를 시작합니다.",x:36,y:1233,w:752,h:96}]},{name:"16-both",w:824,h:1830,marks:[]},{name:"08-lip-quick",w:824,h:1830,marks:[{label:"시술선",note:"예정선을 켜고 끕니다. 고객님께 보여드릴 땐 꺼야 결과만 깔끔합니다.",x:311,y:194,w:327,h:63},{label:"틴트 채움",note:"선 안쪽에 색을 채울지 정합니다.",x:16,y:267,w:322,h:58},{label:"재추출",note:"입술선이 어긋났을 때 다시 인식시킵니다.",x:312,y:335,w:281,h:63},{label:"원본복원",note:"인식 직후 선으로 되돌립니다.",x:602,y:335,w:173,h:63}]},{name:"09-lip-manual",w:824,h:1830,marks:[{label:"메뉴얼 탭 4개",note:"윗입술 · 아랫입술 · 색상 · 저장.",x:0,y:1338,w:824,h:139}]},{name:"04b-standard-lip",w:824,h:1830,marks:[{label:"기본 입술선으로 시작",note:"입술 인식이 안 되는 기기에서 켜세요. 표준 입술선을 얼굴 위에 놓고 끌어서 맞춥니다. 한 번 켜두면 계속 유지됩니다.",x:36,y:1322,w:752,h:304},{label:"메뉴얼을 골랐을 때만",note:"입술 + 메뉴얼 을 고르셔야 이 선택이 나타납니다. 퀵에는 없습니다.",x:420,y:1153,w:368,h:145}]},{name:"10-version",w:824,h:1830,marks:[{label:"현재 버전",note:"지금 깔린 판 번호입니다.",x:311,y:490,w:399,h:76},{label:"새 버전 확인",note:"올라온 판이 있는지 봅니다. 있으면 받아서 설치 버튼이 나타납니다.",x:86,y:720,w:652,h:70},{label:"결제 · 환불 규정",note:"언제든 다시 읽어 보실 수 있습니다.",x:86,y:1106,w:652,h:96},{label:"업데이트 내역",note:"펼치면 판마다 언제 무엇이 바뀌었는지 나옵니다.",x:86,y:1214,w:652,h:62},{label:"기기 진단",note:"눈썹이나 입술이 안 보일 때 펼쳐서 캡처해 보내주세요.",x:86,y:1288,w:652,h:62}]}]},ar:{shots:[{name:"01k-kakao",w:824,h:1830,marks:[{label:"상호 · 성함 · 연락처",note:"체험을 시작할 때 상호 · 원장님 성함 · 연락처를 한 번 적습니다. 구매하시면 이 정보로 바로 등록 키를 발급해 드립니다.",x:74,y:509,w:676,h:98},{label:"담당 엠버서더",note:"소개해 주신 엠버서더 원장님을 고릅니다. 따로 없으면 맨 아래 「엠버서더 없음」을 고르세요. 엠버서더가 보낸 링크로 들어오면 미리 골라져 있습니다.",x:74,y:1133,w:676,h:139},{label:"어디서 보고 오셨나요?",note:"PMUS 를 알게 된 곳을 눌러 고릅니다. 여러 개 골라도 됩니다.",x:74,y:1292,w:676,h:445}]},{name:"01a-trial",w:824,h:1830,marks:[{label:"체험 끝나는 날",note:"처음 연 때부터 30일입니다. 그동안 모든 기능을 쓰실 수 있습니다.",x:287,y:794,w:205,h:32},{label:"결제 · 환불 규정",note:"30일 뒤 버전 선택 · 환불 규정이 있습니다. 버전 화면에서도 다시 볼 수 있습니다.",x:86,y:1006,w:318,h:108},{label:"시작하기",note:"누르면 바로 사진 넣는 화면으로 갑니다.",x:420,y:1006,w:318,h:108}]},{name:"01c-policy",w:824,h:1830,marks:[{label:"결제 · 환불 규정",note:"30일 무료 이용, 구매 후 환불, 유료 이용권 중도 해지 계산, 문의처가 모두 여기 있습니다.",x:86,y:170,w:652,h:1416},{label:"닫기",note:"읽은 뒤 닫습니다.",x:86,y:1586,w:652,h:74}]},{name:"01-license",w:824,h:1830,marks:[{label:"무료 기간이 끝났습니다",note:"30일 무료 체험이 끝나면 이 화면으로 바뀝니다. 등록 키를 받으셨다면 여기에 넣습니다.",x:74,y:593,w:676,h:44},{label:"기기 코드",note:"이 코드를 판매처로 보내면 등록 키를 받습니다. 기기마다 다릅니다.",x:214,y:909,w:381,h:38},{label:"복사",note:"눌러서 복사한 뒤 카톡으로 붙여넣어 보내세요.",x:614,y:891,w:106,h:74},{label:"등록 키 넣는 칸",note:"받은 키를 그대로 붙여넣습니다.",x:74,y:1294,w:676,h:201},{label:"등록하기",note:"누르면 바로 쓸 수 있습니다.",x:74,y:1531,w:676,h:96}]},{name:"02-photo-empty",w:824,h:1830,marks:[{label:"버전",note:"새 버전 확인과 기기 진단이 여기 있습니다.",x:418,y:35,w:107,h:54},{label:"카메라로 촬영",note:"격자와 얼굴 타원이 있는 촬영 화면이 열립니다.",x:78,y:562,w:668,h:96},{label:"앨범에서 선택",note:"이미 찍어 둔 사진을 고릅니다.",x:78,y:676,w:668,h:96}]},{name:"02b-camera",w:824,h:1830,marks:[{label:"앞/뒤 전환",note:"전면 카메라와 후면 카메라를 바꿉니다.",x:437,y:20,w:240,h:72},{label:"촬영",note:"눌러서 직접 찍습니다. 기울어진 사진은 수평을 자동으로 맞춥니다.",x:344,y:1658,w:136,h:136},{label:"닫기",note:"찍지 않고 나갑니다.",x:694,y:20,w:106,h:72}]},{name:"03-photo-loaded",w:824,h:1830,marks:[{label:"얼굴 인식 완료",note:"초록색으로 바뀌면 준비 끝입니다. 빨간색이면 사진을 다시 찍어 주세요.",x:521,y:802,w:237,h:50},{label:"사진 크기",note:"너무 작으면 결과가 거칠어집니다.",x:66,y:812,w:136,h:30},{label:"다른 사진 선택",note:"마음에 안 들면 여기서 바꿉니다.",x:62,y:876,w:240,h:74}]},{name:"04-mode",w:824,h:1830,marks:[{label:"눈썹",note:"눈썹 시술을 볼 때.",x:50,y:872,w:354,h:84},{label:"입술",note:"입술 시술을 볼 때. 눈썹을 먼저 하고 넘어와도 사진은 그대로 쓰입니다.",x:420,y:872,w:354,h:84},{label:"퀵",note:"고객님 앞에서 바로 조절할 때. 자주 쓰는 값만 크게 나옵니다.",x:36,y:1110,w:368,h:117},{label:"메뉴얼",note:"디자인을 고르고 세부까지 맞출 때.",x:420,y:1110,w:368,h:117},{label:"아이라인 · 헤어라인 (준비 중)",note:"곧 추가될 시뮬레이터입니다. 완성되면 업데이트로 바로 열립니다.",x:50,y:972,w:354,h:104}]},{name:"05-brow-designs",w:824,h:1830,marks:[{label:"디자인 탭",note:"자연결 · 그라데이션 · 콤보(각 일자 · 세미아치 · 아치), 남성, 내 디자인. 탭을 고르고 디자인을 누르면 바로 편집 화면으로 넘어갑니다.",x:36,y:1589,w:752,h:204}]},{name:"11-design-add",w:824,h:1830,marks:[{label:"종이 배경이 지워진 모습",note:"종이에 그린 눈썹을 찍어 올리면 종이를 지우고 눈썹만 남깁니다. 배경이 투명한 PNG 도 그대로 됩니다.",x:108,y:473,w:608,h:195},{label:"디자인 이름",note:"나중에 목록에서 알아보실 이름. 예) 원장님 시그니처 아치",x:86,y:1148,w:652,h:89},{label:"좌우 뒤집기",note:"올린 그림이 오른쪽 눈썹이면 눌러서 왼쪽으로 뒤집습니다.",x:86,y:1282,w:652,h:74},{label:"등록",note:"누르면 [내 디자인] 탭에 들어가고 바로 쓰실 수 있습니다.",x:420,y:1372,w:318,h:74}]},{name:"11b-design-applied",w:824,h:1830,marks:[]},{name:"11c-design-mine",w:824,h:1830,marks:[{label:"디자인 탭 (인덱스)",note:"자연결 · 그라데이션 · 콤보 · 남성 · 내 디자인. 탭을 누르면 그 묶음만 보입니다.",x:36,y:1347,w:752,h:74},{label:"등록한 내 디자인",note:"누르면 바로 편집 화면으로 넘어갑니다. 오른쪽 위 × 로 지울 수 있습니다.",x:62,y:1447,w:221,h:152}]},{name:"06-brow-manual",w:824,h:1830,marks:[]},{name:"12-brow-color",w:824,h:1830,marks:[{label:"색상 프리셋",note:"기본 여섯 가지와 맨 아래 사용자 선택이 있습니다.",x:54,y:1721,w:297,h:84},{label:"임의 색상 선택",note:"누르면 색을 직접 집는 판이 열립니다. 쓰시는 색소에 맞춰 정확히 맞추실 때.",x:397,y:1583,w:301,h:69},{label:"지금 색과 값",note:"고른 색과 그 값(HEX·RGB)이 바로 보입니다. 같은 색을 다음에 다시 쓰실 때 적어두세요.",x:397,y:1702,w:72,h:72}]},{name:"07h-brow-map",w:824,h:1830,marks:[{label:"🧭 얼굴 기준 브로우 매핑",note:"켜면 콧방울에서 앞머리 · 눈썹산 · 꼬리 세 줄과 수평선이 사진 위에 그려집니다.",x:74,y:1503,w:40,h:40},{label:"디자인 잠깐 숨기기",note:"눈썹을 얹기 전 맨얼굴 위에서 자리를 먼저 잡아 볼 때.",x:78,y:1567,w:40,h:40}]},{name:"13-save",w:824,h:1830,marks:[{label:"💾 저장 탭",note:"메뉴얼 탭 맨 오른쪽입니다. 저장과 히스토리가 모두 여기 있습니다.",x:722,y:1348,w:86,h:113},{label:"변형된 예상 디자인 고화질 저장 (PNG)",note:"지금 화면 그대로 폰 사진첩에 들어갑니다. 평소에 쓰시는 저장은 이것입니다.",x:24,y:1677,w:776,h:84},{label:"Before / After 2분할 비교 저장 (PNG)",note:"시술 전과 예상 디자인을 한 장에 나란히 담아 저장합니다. 고객님께 보내드릴 때 좋습니다.",x:24,y:1785,w:776,h:84}]},{name:"13b-history",w:824,h:1830,marks:[{label:"몇 장 저장했는지",note:"이번 상담에서 저장한 장수입니다. 여러 디자인을 저장해 두고 골라 보여드리세요.",x:76,y:1599,w:147,h:56},{label:"전체 비우기",note:"손님이 바뀔 때 히스토리만 비웁니다. 사진첩에 저장한 것은 그대로 남습니다.",x:76,y:1671,w:176,h:80}]},{name:"14-compare",w:824,h:1830,marks:[{label:"시술 전 · 예상 디자인 · 비교",note:"고객님께 보여드릴 때 이 셋을 오갑니다. 비교를 누르면 한 화면에서 나눠 보입니다.",x:16,y:94,w:429,h:66},{label:"가운데 선을 끌어서",note:"선을 좌우로 끌면 왼쪽은 시술 전, 오른쪽은 예상 디자인이 됩니다. 고객님이 직접 끌어보시게 하면 반응이 좋습니다.",x:0,y:275,w:824,h:1555}]},{name:"07-brow-quick",w:824,h:1830,marks:[{label:"디자인 넘겨 고르기",note:"좌우로 밀어서 바꿉니다. 설정 화면까지 되돌아가지 않아도 됩니다.",x:42,y:1520,w:668,h:147},{label:"대표 색상 4종",note:"현장에서 자주 쓰는 넷만. 나머지는 메뉴얼 색상 탭에 있습니다.",x:24,y:1751,w:704,h:132}]},{name:"07c-brow-natfade",w:824,h:1830,marks:[{label:"기존 눈썹 진하기",note:"100 은 사진 그대로, 0 은 원래 눈썹 자리에 피부만 보입니다. 눈썹이 진한 고객님은 먼저 낮추세요.",x:24,y:1601,w:704,h:60},{label:"원래 눈썹이 흐려진 모습",note:"그 위에 고른 디자인만 또렷하게 보여 차이를 설명하기 쉽습니다.",x:0,y:275,w:824,h:1555}]},{name:"07f-brow-heal",w:824,h:1830,marks:[{label:"🩹 기존 눈썹 잔흔 지우기",note:"누르면 노랗게 켜집니다. 켜 둔 동안은 눈썹이 끌리지 않고, 문지른 자리가 주변 피부로 메워집니다. 다 하면 한 번 더 눌러 끕니다.",x:24,y:1545,w:704,h:84},{label:"남은 자국을 문지르기",note:"기존 눈썹 진하기를 낮춰도 남는 회색 그림자 · 털 자국 위를 손가락으로 문지릅니다. '시술 전' 사진은 원본 그대로입니다.",x:0,y:275,w:824,h:1555}]},{name:"07b-brow-shape",w:824,h:1830,marks:[{label:"↔️ 길이",note:"꼬리 쪽으로 길게 / 짧게.",x:24,y:1432,w:704,h:60},{label:"↕️ 눈썹 두께",note:"위아래 굵기.",x:24,y:1620,w:704,h:60}]},{name:"07d-brow-peak",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 위치",note:"앞머리와 꼬리는 그대로 두고 눈썹산만 앞(앞머리 쪽) · 뒤(꼬리 쪽)로 옮깁니다.",x:24,y:1408,w:704,h:60},{label:"눈동자 끝 · 눈꼬리 기준선",note:"조절바를 움직이는 동안 기준선과 지금 산 자리(금색 점)가 잠깐 보입니다.",x:0,y:275,w:824,h:1555}]},{name:"07g-brow-arch",w:824,h:1830,marks:[{label:"⛰️ 눈썹산 두께",note:"앞머리 · 아랫선은 그대로, 앞머리에서 산까지 윗선 경사만 올라가며 두꺼워집니다.",x:24,y:1442,w:704,h:60},{label:"🔺 눈썹산 각진 정도",note:"왼쪽 둥글게 · 오른쪽 각지게.",x:24,y:1672,w:704,h:60}]},{name:"07e-brow-side",w:824,h:1830,marks:[{label:"왼쪽 (또는 오른쪽)",note:"누르면 조절바가 그쪽 눈썹만 바꿉니다. 짝짝이 눈썹을 맞출 때 씁니다.",x:261,y:190,w:113,h:70},{label:"지금 한쪽만 조절 중",note:"이 안내가 보이는 동안은 한쪽만 바뀝니다. [함께] 를 누르면 다시 양쪽을 같이 바꿉니다.",x:20,y:1340,w:784,h:74}]},{name:"15-carry",w:824,h:1830,marks:[{label:"이어서 편집합니다",note:"앞서 한 작업이 있을 때만 나옵니다. 어느 사진 위에서 이어갈지 고르라는 안내입니다.",x:36,y:948,w:752,h:71},{label:"밑그림 고르기",note:"앞 작업이 얹힌 사진과 맨얼굴 중에서 고릅니다. 둘 다 보여드리려면 앞 작업이 얹힌 쪽을 고르세요.",x:36,y:1035,w:752,h:247},{label:"이 사진으로 편집하기",note:"고른 사진 위에서 다음 부위를 시작합니다.",x:36,y:1301,w:752,h:97}]},{name:"16-both",w:824,h:1830,marks:[]},{name:"08-lip-quick",w:824,h:1830,marks:[{label:"시술선",note:"예정선을 켜고 끕니다. 고객님께 보여드릴 땐 꺼야 결과만 깔끔합니다.",x:239,y:198,w:209,h:63},{label:"틴트 채움",note:"선 안쪽에 색을 채울지 정합니다.",x:457,y:198,w:210,h:63},{label:"재추출",note:"입술선이 어긋났을 때 다시 인식시킵니다.",x:414,y:271,w:185,h:63},{label:"원본복원",note:"인식 직후 선으로 되돌립니다.",x:608,y:271,w:170,h:63}]},{name:"09-lip-manual",w:824,h:1830,marks:[{label:"메뉴얼 탭 4개",note:"윗입술 · 아랫입술 · 색상 · 저장.",x:0,y:1340,w:824,h:139},{label:"윗입술 조절",note:"상하 · 좌우 · 가로 길이감 · 전체 두께 순으로 맞추면 수월합니다.",x:36,y:1747,w:680,h:60}]},{name:"04b-standard-lip",w:824,h:1830,marks:[{label:"기본 입술선으로 시작",note:"입술 인식이 안 되는 기기에서 켜세요. 표준 입술선을 얼굴 위에 놓고 끌어서 맞춥니다. 한 번 켜두면 계속 유지됩니다.",x:36,y:1391,w:752,h:234},{label:"메뉴얼을 골랐을 때만",note:"입술 + 메뉴얼 을 고르셔야 이 선택이 나타납니다. 퀵에는 없습니다.",x:420,y:1250,w:368,h:117}]},{name:"10-version",w:824,h:1830,marks:[{label:"현재 버전",note:"지금 깔린 판 번호입니다.",x:383,y:499,w:327,h:40},{label:"새 버전 확인",note:"올라온 판이 있는지 봅니다. 있으면 받아서 설치 버튼이 나타납니다.",x:86,y:692,w:652,h:74},{label:"결제 · 환불 규정",note:"언제든 다시 읽어 보실 수 있습니다.",x:86,y:1089,w:652,h:99},{label:"업데이트 내역",note:"펼치면 판마다 언제 무엇이 바뀌었는지 나옵니다.",x:86,y:1200,w:652,h:64},{label:"기기 진단",note:"눈썹이나 입술이 안 보일 때 펼쳐서 캡처해 보내주세요.",x:86,y:1276,w:652,h:64}]}]}}};(function(){"use strict";var v={};SHOT_DATA.shots.forEach(function(e){v[e.name]=e});var i="ko";try{i=localStorage.getItem("pmus.lang")||"ko"}catch{}var d={},E=SHOT_DATA.langs&&SHOT_DATA.langs[i];E&&E.shots.forEach(function(e){d[e.name]=e}),document.getElementById("buildtag").textContent="Build "+SHOT_DATA.build+" 화면",document.getElementById("foot").textContent="PMUS — Permanent Makeup Simulator";var C="http://www.w3.org/2000/svg";function r(e,l){var a=document.createElementNS(C,e);for(var n in l)a.setAttribute(n,l[n]);return a}document.querySelectorAll(".fig[data-shot]").forEach(function(e){var l=e.getAttribute("data-shot"),a=d[l]||v[l];if(!a){e.remove();return}var n=document.createElement("div");n.className="shot";var t=document.createElement("img");d[l]&&(l=i+"/"+l),t.src="shots/"+l+".webp",t.alt=e.getAttribute("data-cap")||"앱 화면",t.loading="lazy",n.appendChild(t);var s=r("svg",{viewBox:"0 0 "+a.w+" "+a.h,"aria-hidden":"true"});a.marks.forEach(function(w,g){var h=7;s.appendChild(r("rect",{x:w.x-h,y:w.y-h,width:w.w+h*2,height:w.h+h*2,rx:12,fill:"none",stroke:"var(--mark)","stroke-width":5}));var o=22,b=Math.max(o+3,Math.min(a.w-o-3,w.x-h+3)),x=Math.max(o+3,Math.min(a.h-o-3,w.y-h+3));s.appendChild(r("circle",{cx:b,cy:x,r:o,fill:"var(--mark)"}));var m=r("text",{x:b,y:x,fill:"#fff","font-size":26,"font-weight":700,"font-family":"IBM Plex Mono, monospace","text-anchor":"middle","dominant-baseline":"central"});m.textContent=String(g+1),s.appendChild(m)}),n.appendChild(s);var u=document.createElement("div");u.className="legend";var q=document.createElement("ol");a.marks.forEach(function(w,g){var h=document.createElement("li"),o=document.createElement("span");o.className="n",o.textContent=String(g+1);var b=document.createElement("div"),x=document.createElement("b");x.textContent=w.label;var m=document.createElement("span");m.textContent=w.note,b.appendChild(x),b.appendChild(m),h.appendChild(o),h.appendChild(b),q.appendChild(h)}),u.appendChild(q);var f=document.createElement("div");f.className="fig-title",f.textContent=e.getAttribute("data-cap")||"";var k=document.createElement("div");k.className="fig-body",k.appendChild(n),k.appendChild(u),e.appendChild(f),e.appendChild(k)});var y=Array.prototype.slice.call(document.querySelectorAll("section[data-sec]")),S=document.getElementById("toc"),B=document.getElementById("navrow");y.forEach(function(e){[S,B].forEach(function(l){var a=document.createElement("a");a.href="#"+e.id,a.textContent=e.getAttribute("data-sec"),a.setAttribute("data-for",e.id),l.appendChild(a)})});var M=Array.prototype.slice.call(document.querySelectorAll("[data-for]"));function G(e){M.forEach(function(l){l.classList.toggle("on",l.getAttribute("data-for")===e)})}if("IntersectionObserver"in window){var I=new IntersectionObserver(function(e){e.forEach(function(l){l.isIntersecting&&G(l.target.id)})},{rootMargin:"-130px 0px -70% 0px"});y.forEach(function(e){I.observe(e)})}G(y[0].id);var P=Array.prototype.slice.call(document.querySelectorAll("[data-search]")).map(function(e){return{el:e,hay:(e.textContent+" "+e.getAttribute("data-search")).toLowerCase()}}),c=document.getElementById("q"),N=document.getElementById("noresult");function A(){var e=c.value.trim().toLowerCase();if(!e){P.forEach(function(a){a.el.removeAttribute("data-hit")}),y.forEach(function(a){a.removeAttribute("data-hit")}),document.querySelectorAll("details.qa[open]").forEach(function(a){a.open=!1}),N.hidden=!0;return}var l=0;P.forEach(function(a){var n=a.hay.indexOf(e)>=0;if(a.el.setAttribute("data-hit",n?"1":"0"),n){l++;var t=a.el.closest?a.el.closest("details"):null;t&&(t.open=!0)}}),y.forEach(function(a){a.setAttribute("data-hit",a.querySelector('[data-search][data-hit="1"]')?"1":"0")}),N.hidden=l>0}var p=null;c.addEventListener("input",function(){p&&clearTimeout(p),p=setTimeout(A,120)}),c.addEventListener("search",A)})();</script>
+
+<script>(function(){"use strict";if(window.__lineIcons)return;var p={"✨":"wand-sparkles","📍":"map-pin","🔗":"link","🩹":"bandage","🖼":"image","🎨":"palette","👈":"arrow-left","👉":"arrow-right","↔":"arrow-left-right","⇔":"arrow-left-right","📐":"ruler","🔄":"refresh-cw","🔍":"search","📥":"download","↺":"rotate-ccw","↕":"arrow-up-down","🌓":"contrast","💾":"save","⚠":"triangle-alert","⚖":"scale","🧽":"eraser","🌙":"moon","🎚":"sliders-horizontal","💋":"@lips","💄":"@lips","😊":"smile","😌":"smile","✕":"x","🔒":"lock","🔓":"lock-open","🕒":"clock","✅":"circle-check","↗":"arrow-up-right","↘":"arrow-down-right","🔅":"sun-dim","📏":"ruler","🔻":"chevron-down","🔺":"chevron-up","📄":"file-text","🔔":"bell","📷":"camera","📸":"camera","✋":"hand","↩":"undo-2","↪":"redo-2","↶":"undo-2","↷":"redo-2","⛰":"mountain","👁":"eye","👀":"eye","📋":"clipboard-list","⚡":"zap","💧":"droplet","✏":"pencil","📦":"package","⚙":"settings","👤":"user","🖱":"mouse-pointer","🎛":"sliders-vertical","✥":"move","🌱":"sprout","🖌":"brush","〰":"spline","🎯":"crosshair","🗂":"folders","🗑":"trash-2","🌿":"leaf","🟡":"@dot","⚪":"@dot","💖":"heart","📌":"pin","🎁":"gift","📂":"folder-open","📲":"smartphone","🔧":"wrench","💡":"lightbulb","🪞":"flip-horizontal-2","☀":"sun","🎲":"dices","🌟":"star","🎀":"gift","🌸":"flower-2","🌫":"cloud-fog","⬇":"arrow-down","⬆":"arrow-up","✓":"check","✔":"check","★":"star","⭐":"star","❤":"heart","👄":"@lips","📖":"book-open","📜":"scroll-text","📱":"smartphone","🔘":"circle-dot","🔬":"microscope","🔲":"square","🚀":"rocket","🧩":"puzzle","🎓":"graduation-cap","👆":"pointer","📅":"calendar-days","🗓":"calendar-days","📊":"chart-column","📤":"upload"},A={"calendar-days":'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',"chart-column":'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',"graduation-cap":'<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',pointer:'<path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',"wand-sparkles":'<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/>',"map-pin":'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',bandage:'<path d="M10 10.01h.01"/><path d="M10 14.01h.01"/><path d="M14 10.01h.01"/><path d="M14 14.01h.01"/><path d="M18 6v11.5"/><path d="M6 6v12"/><rect x="2" y="6" width="20" height="12" rx="2"/>',image:'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',palette:'<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',"arrow-left":'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',"arrow-right":'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',"arrow-left-right":'<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',ruler:'<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>',"refresh-cw":'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',"rotate-ccw":'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',"arrow-up-down":'<path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/>',contrast:'<circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/>',save:'<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',"triangle-alert":'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',scale:'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',eraser:'<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>',moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',"sliders-horizontal":'<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',"@lips":'<path d="M2 12c2.6-3.3 5-4.8 7-4.8 1.3 0 2.2.7 3 1.6.8-.9 1.7-1.6 3-1.6 2 0 4.4 1.5 7 4.8-2.6 3.6-6 5.6-10 5.6S4.6 15.6 2 12z"/><path d="M2 12h20"/>',smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',"lock-open":'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',"circle-check":'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',"arrow-up-right":'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',"arrow-down-right":'<path d="m7 7 10 10"/><path d="M17 7v10H7"/>',"sun-dim":'<circle cx="12" cy="12" r="4"/><path d="M12 4h.01"/><path d="M20 12h.01"/><path d="M12 20h.01"/><path d="M4 12h.01"/><path d="M17.657 6.343h.01"/><path d="M17.657 17.657h.01"/><path d="M6.343 17.657h.01"/><path d="M6.343 6.343h.01"/>',"chevron-down":'<path d="m6 9 6 6 6-6"/>',"chevron-up":'<path d="m18 15-6-6-6 6"/>',"file-text":'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',hand:'<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',"undo-2":'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>',"redo-2":'<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/>',mountain:'<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',eye:'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',"clipboard-list":'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',zap:'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',droplet:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',pencil:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',package:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/>',settings:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',"mouse-pointer":'<path d="M12.586 12.586 19 19"/><path d="M3.688 3.037a.497.497 0 0 0-.651.651l6.5 15.999a.501.501 0 0 0 .947-.062l1.569-6.083a2 2 0 0 1 1.448-1.479l6.124-1.579a.5.5 0 0 0 .063-.947z"/>',"sliders-vertical":'<line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/>',move:'<path d="M12 2v20"/><path d="m15 19-3 3-3-3"/><path d="m19 9 3 3-3 3"/><path d="M2 12h20"/><path d="m5 9-3 3 3 3"/><path d="m9 5 3-3 3 3"/>',sprout:'<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',brush:'<path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/>',spline:'<circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M5 17A12 12 0 0 1 17 5"/>',crosshair:'<circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/>',folders:'<path d="M20 17a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3.9a2 2 0 0 1-1.69-.9l-.81-1.2a2 2 0 0 0-1.67-.9H8a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2Z"/><path d="M2 8v11a2 2 0 0 0 2 2h14"/>',"trash-2":'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',"@dot":'<circle cx="12" cy="12" r="4"/>',heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',pin:'<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',"folder-open":'<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',smartphone:'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',lightbulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',"flip-horizontal-2":'<path d="m3 7 5 5-5 5V7"/><path d="m21 7-5 5 5 5V7"/><path d="M12 20v2"/><path d="M12 14v2"/><path d="M12 8v2"/><path d="M12 2v2"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',dices:'<rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/>',star:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',"flower-2":'<path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"/><circle cx="12" cy="8" r="2"/><path d="M12 10v12"/><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"/><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"/>',"cloud-fog":'<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7"/><path d="M17 21H9"/>',"arrow-down":'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',"arrow-up":'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',check:'<path d="M20 6 9 17l-5-5"/>',"book-open":'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',"scroll-text":'<path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>',"circle-dot":'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/>',microscope:'<path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>',square:'<rect width="18" height="18" x="3" y="3" rx="2"/>',rocket:'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',puzzle:'<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>'},r=/(?:[\u{1F300}-\u{1FAFF}]|[\u2600-\u27BF]|[\u2B00-\u2BFF]|[\u3030]|[\u2190-\u21FF](?=\uFE0F)|[\u21BA\u21B6\u21B7\u21C4\u21D4\u2194\u2195\u2197\u2198\u21A9\u21AA])\uFE0F?(?:\u200D(?:[\u{1F300}-\u{1FAFF}]|[\u2600-\u27BF])\uFE0F?)*/gu,f={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,CANVAS:1,svg:1,SVG:1,OPTION:1,TITLE:1};function c(t){return t.replace(/[\uFE0F\u200D]/g,"")}function H(t){var a=p[c(t)]||p[Array.from(c(t))[0]];if(!a)return null;var e=document.createElementNS("http://www.w3.org/2000/svg","svg");return e.setAttribute("viewBox","0 0 24 24"),e.setAttribute("aria-hidden","true"),e.setAttribute("class","li li-"+a.replace("@","")),e.innerHTML=A[a],e}function o(t){return String(t).replace(r,function(a){return p[c(a)]||p[Array.from(c(a))[0]]?"":a}).replace(/^\s+/,"")}function y(t){var a=t.nodeValue;if(r.lastIndex=0,!(!a||!r.test(a))){var e=t.parentNode;if(!(!e||f[e.nodeName]||e.closest&&e.closest("[data-no-icon]"))){if(e.nodeName==="OPTION"||e.nodeName==="TITLE"){t.nodeValue=o(a);return}r.lastIndex=0;for(var h=!1,i;i=r.exec(a);)if(p[c(i[0])]||p[Array.from(c(i[0]))[0]]){h=!0;break}if(h){var d=document.createDocumentFragment(),n=0,l;for(r.lastIndex=0;l=r.exec(a);){l.index>n&&d.appendChild(document.createTextNode(a.slice(n,l.index)));var m=H(l[0]),u=l.index+l[0].length;m?(l.index>0&&a.charAt(l.index-1)!==" "&&m.classList.add("li-mid"),d.appendChild(m),a.charAt(u)===" "&&u++):d.appendChild(document.createTextNode(l[0])),n=u,r.lastIndex=u}n<a.length&&d.appendChild(document.createTextNode(a.slice(n)));var x=document.createElement("li-t");x.appendChild(d),x.textContent.trim()||x.classList.add("li-solo"),e.replaceChild(x,t)}}}}var M=["title","placeholder","aria-label","alt"];function v(t){for(var a=0;a<M.length;a++){var e=t.getAttribute&&t.getAttribute(M[a]);r.lastIndex=0,e&&r.test(e)&&t.setAttribute(M[a],o(e))}}function s(t){if(t){if(t.nodeType===3){y(t);return}if(!(t.nodeType!==1||f[t.nodeName])){if(t.nodeName==="SELECT"){for(var a=0;a<t.options.length;a++)r.lastIndex=0,r.test(t.options[a].text)&&(t.options[a].text=o(t.options[a].text));return}v(t);for(var e=document.createTreeWalker(t,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,null),h=[],i;i=e.nextNode();)h.push(i);for(var d=0;d<h.length;d++)h[d].nodeType===3?y(h[d]):h[d].nodeName==="SELECT"?s(h[d]):v(h[d])}}}var g=document.createElement("style");g.textContent="svg.li{width:1.15em;height:1.15em;flex:none;vertical-align:-0.2em;margin-right:.38em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}li-t{display:inline-flex;align-items:center}li-t.li-solo svg.li{margin-right:0}svg.li.li-mid{margin:0 .2em}svg.li-dot{fill:currentColor;stroke:none}",(document.head||document.documentElement).appendChild(g);function w(){s(document.body),new MutationObserver(function(t){for(var a=0;a<t.length;a++){var e=t[a];if(e.type==="characterData")y(e.target);else if(e.type==="attributes")v(e.target);else for(var h=0;h<e.addedNodes.length;h++)s(e.addedNodes[h])}}).observe(document.body,{childList:!0,subtree:!0,characterData:!0,attributes:!0,attributeFilter:M})}window.__lineIcons={strip:o,walk:s},document.body?w():document.addEventListener("DOMContentLoaded",w)})();</script>
